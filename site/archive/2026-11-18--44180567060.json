@@ -221,7 +221,7 @@
       "reading_status": {
         "paper_id": "b043295cb826",
         "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T13:59:45.313327+00:00",
+        "updated_at": "2026-11-29T00:33:23.539015+00:00",
         "basis": "abstract",
         "article_state": "complete",
         "article_stage": "",
@@ -443,7 +443,7 @@
       "reading_status": {
         "paper_id": "cd9e8cd994f3",
         "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:02:48.733103+00:00",
+        "updated_at": "2026-11-29T00:40:34.782550+00:00",
         "basis": "abstract",
         "article_state": "complete",
         "article_stage": "",
@@ -676,7 +676,7 @@
       "reading_status": {
         "paper_id": "b291aa51f98f",
         "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:05:24.382735+00:00",
+        "updated_at": "2026-11-29T00:47:55.657385+00:00",
         "basis": "abstract",
         "article_state": "complete",
         "article_stage": "",
@@ -908,15 +908,15 @@
       "analysis_issues": [],
       "reading_status": {
         "paper_id": "1c8768f06c92",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:15:00.891543+00:00",
-        "basis": "abstract",
+        "state": "failed",
+        "updated_at": "2026-11-29T03:19:32.746115+00:00",
+        "basis": "full_text",
         "article_state": "complete",
         "article_stage": "",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
+        "reason": "",
+        "total": 20,
+        "covered": 20,
+        "pdf_available": true,
         "issues": []
       }
     },
@@ -948,7 +948,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "【论文摘要】本文针对 GRPO 在长时程智能体任务中难以定位关键决策的问题，提出 TRACE-GRPO，利用教师语言模型反馈，在样本、轮次和词元三个层级分配训练信用，并以 CAPA 复用轨迹 KV 缓存以降低相关前向计算开销。在摘要报告的两个环境中，该方法优于所比较的智能体强化学习基线；具体实验设置和结果适用范围仍需查阅全文。[摘要]",
+      "summary": "本文针对长时程智能体中稀疏奖励难以定位关键决策的问题，利用教师评分和评语，在样本、轮次与 token 三个层次细化 GRPO 优势，并用 CAPA 复用缓存以降低条件前向开销。实验报告了多个文本任务上的收益，但不同指标和任务难度下的效果并不一致；教师偏差、标注成本及跨领域泛化仍需关注。[P1][P2][P7][P10]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -1009,24 +1009,24 @@
       ],
       "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "推荐关注长时程智能体强化学习、信用分配或训练效率的读者阅读：摘要同时给出了分层信用机制、计算优化和实验比较，但具体研究方向未提供，不能确认个性化匹配程度。[摘要]",
+      "recommendation": "适合研究智能体强化学习、长时程信用分配或训练效率的读者重点阅读；建议同时核对分层消融、评估不确定性和包含教师调用的端到端成本。[P7][P13][P14]",
       "deep_read": {
-        "problem": "【论文摘要】研究问题是 GRPO 的轨迹级优势不适合长时程信用分配：奖励同质的 rollout 组产生零优势，而其他情况下单一标量统一缩放所有词元，使决定结果的具体决策难以辨识。摘要原文称其会“obscuring which decisions determine the outcome”。[摘要]",
-        "method": "【论文摘要】TRACE-GRPO 将教师模型反馈转为分层信用：教师评分为零方差组提供样本级回退，在轮次级重加权轨迹优势，再利用教师评议条件下策略对数概率的变化，将轮次信用重新分配到词元级；该方法无需词元级标注或学习型评论器。[摘要]",
-        "innovation": "【论文摘要】作者提出的设计包括教师反馈驱动的三个信用分配层级，以及复用轨迹 KV 缓存的 Critique-Aware Paged Attention（CAPA）。摘要称前者提供“dense training-time credit”；但摘要未充分说明与各类已有方法的差异，不能仅凭此断定创新程度。[摘要]",
-        "findings": "【论文摘要】使用 Qwen2.5-7B-Instruct 时，TRACE-GRPO 在 ALFWorld 和 ScienceWorld 的成功率分别为 96.3% 和 73.4%，优于文中所比较的强智能体强化学习基线。摘要还称三个信用层级带来累积收益，且与教师成功样本上的监督微调比较显示收益不止来自模仿。[摘要]",
-        "limitations": "【论文摘要】当前仅有摘要，未提供完整实验配置、基线明细或结果不确定性，因此无法核验具体比较过程，也不能判断结果在其他模型与环境中的普遍性。摘要未明确报告方法局限；以上是资料范围的限制，而非声称作者已证实的缺陷。[摘要]",
-        "connection": "【解读】分层信用分配关注长任务中哪些决策影响最终结果，概念上可供智能运维多步骤决策的归因研究参考；但摘要实验对象是 ALFWorld 和 ScienceWorld，并未报告智能运维、结构设计或可靠性场景的验证，不能直接推定迁移效果。[摘要]",
-        "next_steps": "【建议】若研究涉及智能运维，可先查阅全文核对教师反馈生成方式、基线和计算成本的统计口径，再考虑在具有可验证任务结果的运维流程中评估信用分配。对结构设计或可靠性应用，还应另行检验反馈可信度与安全约束；这些均非论文已报告结论。[摘要]"
+        "problem": "长时程任务的终局奖励难以指出哪些中间决策促成或妨碍成功。GRPO 在组内奖励同质时优势为零；存在奖励差异时，又将同一轨迹优势广播给所有响应 token，不能区分关键动作与格式文字。[P1][P3]",
+        "method": "方法以教师决策质量乘置信度形成轮次信号：同质奖励组经一致性门控启用回退，其余情况下按方向一致性调节轮次权重；再利用评语条件下的对数概率变化重分配 token 信用，并以行均值归一化控制尺度。[P3][P4][P5]",
+        "innovation": "作者将教师反馈组织成样本级回退、轮次级调制和 token 级再分配，不依赖 token 标注或学习式 token 评价器。CAPA 复用轨迹前缀 KV 页并打包各轮查询，减少重复条件前向；其额外收益须与教师调用成本分开核算。[P2][P5][P15]",
+        "findings": "在 Qwen2.5-7B-Instruct 实验中，完整方法的 ALFWorld 成功率为 96.3%，ScienceWorld 得分为 70.6、成功率为 73.4%。加入 L3 后，ScienceWorld 得分从 50.8 上升，但成功率从 80.5% 降至 73.4%；难度分层结果也并非全部提升。[P6][P7][P8]",
+        "limitations": "教师判断并非因果真值，保护机制也不能消除系统偏差；实验主要覆盖文本环境，尚不能证明对多模态或网页智能体的泛化。三次评估反映解码变异而非训练种子变异。逐页核对记录仅列提取错误，未报告原文件缺项。[P3][P6][P9][P10]",
+        "connection": "解读：长时程信用分配与智能运维中的多步诊断或处置有方法层面的相似性，均可能需要区分结果与中间决策质量；但所给资料未提供运维、结构设计或可靠性任务实验，不能据此认定方法可直接迁移或带来同等收益。[P1][P10]",
+        "next_steps": "建议先在目标领域建立可审计的状态、动作和结果记录，检验教师评语是否有证据支撑，再比较分层消融、不同教师和多训练种子结果；同时报告教师费用及端到端耗时。这些是迁移设想，并非论文已验证的结论。[P3][P6][P13][P14]"
       },
       "recommended_direction": "direction_7a61b97a",
       "title_zh": "TRACE-GRPO：面向长时程智能体强化学习的教师精炼优势信用估计",
-      "analysis_basis": "abstract",
+      "analysis_basis": "full_text",
       "analysis_kind": "model",
       "analysis_sources": [
-        "https://aclanthology.org/2026.emnlp-main.1522/"
+        "https://aclanthology.org/2026.emnlp-main.1522.pdf"
       ],
-      "analyzed_at": "2026-11-27T14:09:05.636338+00:00",
+      "analyzed_at": "2026-11-29T01:10:33.115247+00:00",
       "llm_model": "gpt-6.1-terra",
       "article": {
         "version": 3,
@@ -1149,21 +1149,79 @@
       },
       "article_updated_at": "2026-11-27T14:10:24.300385+00:00",
       "article_profile": "e56ff3e2b1f1b2dcb3f343ff230ae298cbee9e84dcc9d753d55d3d66ec6ea894",
-      "analysis_references": {},
-      "analysis_material_version": "79e552a94d3d5055e87dfe447ab989aebb89d2d4b4d90b5a48e2f2f580a22651",
-      "analysis_issues": [],
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P3"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P5",
+          "P15"
+        ],
+        "findings": [
+          "P6",
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P3",
+          "P6",
+          "P9",
+          "P10"
+        ],
+        "connection": [
+          "P1",
+          "P10"
+        ],
+        "next_steps": [
+          "P3",
+          "P6",
+          "P13",
+          "P14"
+        ]
+      },
+      "analysis_material_version": "26a57fd35d637fb6f797dac99cbb31b84ba38d8fe237dc3ac6ddc94971c0f978",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P8",
+          "detail": "文字提取遗漏了图6的图内数据。原图6(a)显示难、中、易任务上 L1+L2 得分分别为 20、63、78，完整方法分别为 78、51、75；因此不能仅凭整体得分上升推断 L3 在所有难度层均有提升。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P9",
+          "detail": "文字提取遗漏图7图内数据：每步总耗时依次为基础 GRPO 173 秒、朴素计算 351 秒、Prefix-KV 255 秒、FlexAttn 208 秒、CAPA 187 秒；相应 L3 额外前向耗时为 178、82、35、14 秒。图中展示的是分阶段工程优化，最终加速不包含教师推理。"
+        }
+      ],
       "reading_status": {
         "paper_id": "b53b1b3a8f87",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:10:24.300386+00:00",
-        "basis": "abstract",
-        "article_state": "complete",
-        "article_stage": "",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
-        "issues": []
+        "state": "published",
+        "updated_at": "2026-11-29T01:10:33.143248+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 20,
+        "covered": 20,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P8",
+            "detail": "文字提取遗漏了图6的图内数据。原图6(a)显示难、中、易任务上 L1+L2 得分分别为 20、63、78，完整方法分别为 78、51、75；因此不能仅凭整体得分上升推断 L3 在所有难度层均有提升。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P9",
+            "detail": "文字提取遗漏图7图内数据：每步总耗时依次为基础 GRPO 173 秒、朴素计算 351 秒、Prefix-KV 255 秒、FlexAttn 208 秒、CAPA 187 秒；相应 L3 额外前向耗时为 178、82、35、14 秒。图中展示的是分阶段工程优化，最终加速不包含教师推理。"
+          }
+        ]
       }
     },
     {
@@ -1186,7 +1244,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "【摘要】论文关注大语言模型辅助填写在线调查对研究有效性的影响，提出覆盖多种使用策略的基准数据集 ASURRE，并将生成回答与真实人类回答配对。评估显示，模仿完整受访者的角色设定智能体使现有检测器表现接近随机，但其行为仍留下可辨识痕迹。作者据此采用无需训练的少样本线索聚合方法，在智能体场景下的平均 AUROC 比最佳现有检测器高 0.14。[摘要]",
+      "summary": "论文研究在线调查中难以识别的人工智能辅助作答，构建覆盖三项调查、三种使用策略的ASURRE基准，并提出受访者层面的行为线索聚合方法SPABD。[P1][P2] 在12种智能体作答设置中，该方法有11种优于对应最强现有检测器，平均AUROC从0.61提高至0.75。[P4] 方法仍依赖同一调查的可信人类参考，低误报率下的检出能力、跨语言适用性及针对性攻击韧性均有局限。[P4][P6][P12]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -1247,24 +1305,24 @@
       ],
       "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "【本站解读】建议关注调查数据质量、机器生成文本检测和智能体行为识别的读者阅读：摘要同时提供了基准构建思路、检测难点及可量化的改进结果，但具体实验细节仍需核对全文。[摘要]",
+      "recommendation": "推荐关注生成式AI内容检测、调查数据质量或人机行为差异的研究者阅读：论文同时提供基准、可解释的少样本方法及多方面消融；但其与智能运维、结构设计或工程可靠性的直接关联有限。[P2][P3][P13]",
       "deep_read": {
-        "problem": "【摘要】论文研究在线调查中大语言模型辅助作答的检测问题。摘要指出此类使用会影响调查研究的有效性，而检测仍“under-explored”。重点不仅是识别机器生成文字，也包括识别模仿受访者参与过程的智能体行为。[摘要]",
-        "method": "【摘要】作者构建 ASURRE 基准，覆盖完整生成、修订及基于角色设定的智能体作答等策略；使用多个大语言模型在不同学科的三项真实调查上生成回答，并与真实人类回答配对，再评估现有检测器及行为线索聚合方法。[摘要]",
-        "innovation": "【摘要】论文提出覆盖多种辅助作答策略的初步基准，并利用受访者层面的行为线索开展检测；聚合方法具有“few-shot, training-free”特点。【本站解读】其相对于既有研究的完整新颖性边界，摘要不足以确认。[摘要]",
-        "findings": "【摘要】简单使用人工智能较易被现有检测器发现，而模仿完整受访者的智能体使检测性能接近随机。行为线索聚合方法在智能体场景下的平均 AUROC 比最佳现有检测器提高 0.14；摘要未给出各场景的具体结果。[摘要]",
-        "limitations": "【摘要】单个行为线索可被针对性提示规避，说明线索本身并非可靠的固定判据；作者也将 ASURRE 称为“initial benchmark”。【本站解读】摘要未报告样本规模、统计显著性或跨场景泛化细节，不能据此判断这些方面的表现。[摘要]",
-        "connection": "【本站解读】论文以行为线索补充文本检测的思路，可能启发可靠性研究中的异常行为识别；但在线调查作答与工程系统运行之间存在场景差异。当前资料未展示其在智能运维、结构设计或工程可靠性任务中的应用证据。[摘要]",
-        "next_steps": "【建议】如需评估该方法的可迁移性，可先查阅全文中的行为线索定义、数据划分及各智能体场景结果，再考察针对性提示下的稳健性。若用于工程场景，还应单独验证数据条件和误报风险；这些均为研究建议，而非作者已证实的结论。[摘要]"
+        "problem": "在线调查中的参与者可能借助大模型润色或生成回答，削弱调查数据的可信性。论文关注的问题是：当智能体依据人物画像连续模仿同一受访者时，传统逐条文本检测还能否识别AI参与，以及跨回答行为是否留下可利用的差异。[P1][P2]",
+        "method": "作者构建ASURRE，将三项真实调查的人类回答与润色、完全生成和画像驱动的智能体回答配对。SPABD计算最短回答长度、长度变异、问答相似度和已答字段数，以已知人类样本的中位数及中位绝对偏差为参考，按预设方向取最大标准化得分。[P2][P3]",
+        "innovation": "论文的主要方法贡献是把检测单位从单条文本扩展到完整受访者，利用回答之间的长度、覆盖和相关性线索；同时构造多策略、多调查的初始基准。该聚合器无需训练，但并非无需参考数据，其得分可以追溯到触发最高值的线索。[P2][P3][P11]",
+        "findings": "现有检测器对完全生成较有效，对画像驱动的智能体作答多数接近随机；SPABD在12种智能体设置中的11种优于对应最强现有检测器，平均AUROC从0.61升至0.75。FPR为5%时，其平均检出率为27.7%，对照为12.0%。[P4][P5]",
+        "limitations": "方法需要多个开放字段及同一调查中的可信人类参考；针对性恶意攻击和其他语言尚待充分研究。[P6][P12] 此外，[P16]图4图例两端裁切，人类组标签开头及Gemini组标签末尾和样本数缺失，故不能仅凭该图核实被裁文字及Gemini样本数。\n原文核对：[P16] 图4图例左右两端被裁切：人类组标签开头缺失，Gemini组标签末尾及其样本数未完整显示；因此不能仅凭该原图核实这些图例文字及Gemini样本数。曲线和图注的主要内容仍可识读。",
+        "connection": "解读：论文的跨回答异常线索、可信参考锚定与人工复核思路，可作为智能运维中多记录行为筛查的类比，而非已验证的工程方法。现有资料未展示结构设计或工程可靠性任务上的实验，因此不能据此判断其在这些方向的实际效果。[P3][P6]",
+        "next_steps": "建议在目标场景先建立经过核验的同域参考集，再比较单条与跨记录线索，并报告低误报率下的检出率和人工复核成本。进一步开展针对性规避、跨语言及群体误报评估；这些是基于论文局限提出的研究设想，并非作者已完成的验证。[P5][P6][P12][P15]"
       },
       "recommended_direction": "direction_7a61b97a",
       "title_zh": "面向在线调查中人工智能辅助回答的检测",
-      "analysis_basis": "abstract",
+      "analysis_basis": "full_text",
       "analysis_kind": "model",
       "analysis_sources": [
-        "https://aclanthology.org/2026.emnlp-main.370/"
+        "https://aclanthology.org/2026.emnlp-main.370.pdf"
       ],
-      "analyzed_at": "2026-11-27T14:12:10.957456+00:00",
+      "analyzed_at": "2026-11-29T01:16:48.892228+00:00",
       "llm_model": "gpt-6.1-terra",
       "article": {
         "version": 3,
@@ -1379,21 +1437,66 @@
       },
       "article_updated_at": "2026-11-27T14:13:35.087714+00:00",
       "article_profile": "f2b37ea7c2cb887696d08e0088d1db508e06e079b97e616432f34fe7adadb6f7",
-      "analysis_references": {},
-      "analysis_material_version": "282bd07d74af105692d580e2ad3b68cb7e44ac7bb0fe41fa4e6f9597c4c184ca",
-      "analysis_issues": [],
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P2",
+          "P3"
+        ],
+        "innovation": [
+          "P2",
+          "P3",
+          "P11"
+        ],
+        "findings": [
+          "P4",
+          "P5"
+        ],
+        "limitations": [
+          "P6",
+          "P12",
+          "P16"
+        ],
+        "connection": [
+          "P3",
+          "P6"
+        ],
+        "next_steps": [
+          "P5",
+          "P6",
+          "P12",
+          "P15"
+        ]
+      },
+      "analysis_material_version": "102a8c3a21d7e376c89a016b8a1a03ee26ab47b9d5b61ea6735d32ddf3c7c01f",
+      "analysis_issues": [
+        {
+          "kind": "source_defect",
+          "page": "P16",
+          "detail": "图4图例左右两端被裁切：人类组标签开头缺失，Gemini组标签末尾及其样本数未完整显示；因此不能仅凭该原图核实这些图例文字及Gemini样本数。曲线和图注的主要内容仍可识读。"
+        }
+      ],
       "reading_status": {
         "paper_id": "a88fa24509bb",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:13:35.089722+00:00",
-        "basis": "abstract",
-        "article_state": "complete",
-        "article_stage": "",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
-        "issues": []
+        "state": "published",
+        "updated_at": "2026-11-29T01:16:48.918232+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 21,
+        "covered": 21,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "source_defect",
+            "page": "P16",
+            "detail": "图4图例左右两端被裁切：人类组标签开头缺失，Gemini组标签末尾及其样本数未完整显示；因此不能仅凭该原图核实这些图例文字及Gemini样本数。曲线和图注的主要内容仍可识读。"
+          }
+        ]
       }
     }
   ],
@@ -1616,7 +1719,7 @@
       "reading_status": {
         "paper_id": "b043295cb826",
         "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T13:59:45.313327+00:00",
+        "updated_at": "2026-11-29T00:33:23.539015+00:00",
         "basis": "abstract",
         "article_state": "complete",
         "article_stage": "",
@@ -1838,7 +1941,7 @@
       "reading_status": {
         "paper_id": "cd9e8cd994f3",
         "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:02:48.733103+00:00",
+        "updated_at": "2026-11-29T00:40:34.782550+00:00",
         "basis": "abstract",
         "article_state": "complete",
         "article_stage": "",
@@ -2071,7 +2174,7 @@
       "reading_status": {
         "paper_id": "b291aa51f98f",
         "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:05:24.382735+00:00",
+        "updated_at": "2026-11-29T00:47:55.657385+00:00",
         "basis": "abstract",
         "article_state": "complete",
         "article_stage": "",
@@ -2303,15 +2406,15 @@
       "analysis_issues": [],
       "reading_status": {
         "paper_id": "1c8768f06c92",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:15:00.891543+00:00",
-        "basis": "abstract",
+        "state": "failed",
+        "updated_at": "2026-11-29T03:19:32.746115+00:00",
+        "basis": "full_text",
         "article_state": "complete",
         "article_stage": "",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
+        "reason": "",
+        "total": 20,
+        "covered": 20,
+        "pdf_available": true,
         "issues": []
       }
     },
@@ -2343,7 +2446,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "【论文摘要】本文针对 GRPO 在长时程智能体任务中难以定位关键决策的问题，提出 TRACE-GRPO，利用教师语言模型反馈，在样本、轮次和词元三个层级分配训练信用，并以 CAPA 复用轨迹 KV 缓存以降低相关前向计算开销。在摘要报告的两个环境中，该方法优于所比较的智能体强化学习基线；具体实验设置和结果适用范围仍需查阅全文。[摘要]",
+      "summary": "本文针对长时程智能体中稀疏奖励难以定位关键决策的问题，利用教师评分和评语，在样本、轮次与 token 三个层次细化 GRPO 优势，并用 CAPA 复用缓存以降低条件前向开销。实验报告了多个文本任务上的收益，但不同指标和任务难度下的效果并不一致；教师偏差、标注成本及跨领域泛化仍需关注。[P1][P2][P7][P10]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -2404,24 +2507,24 @@
       ],
       "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "推荐关注长时程智能体强化学习、信用分配或训练效率的读者阅读：摘要同时给出了分层信用机制、计算优化和实验比较，但具体研究方向未提供，不能确认个性化匹配程度。[摘要]",
+      "recommendation": "适合研究智能体强化学习、长时程信用分配或训练效率的读者重点阅读；建议同时核对分层消融、评估不确定性和包含教师调用的端到端成本。[P7][P13][P14]",
       "deep_read": {
-        "problem": "【论文摘要】研究问题是 GRPO 的轨迹级优势不适合长时程信用分配：奖励同质的 rollout 组产生零优势，而其他情况下单一标量统一缩放所有词元，使决定结果的具体决策难以辨识。摘要原文称其会“obscuring which decisions determine the outcome”。[摘要]",
-        "method": "【论文摘要】TRACE-GRPO 将教师模型反馈转为分层信用：教师评分为零方差组提供样本级回退，在轮次级重加权轨迹优势，再利用教师评议条件下策略对数概率的变化，将轮次信用重新分配到词元级；该方法无需词元级标注或学习型评论器。[摘要]",
-        "innovation": "【论文摘要】作者提出的设计包括教师反馈驱动的三个信用分配层级，以及复用轨迹 KV 缓存的 Critique-Aware Paged Attention（CAPA）。摘要称前者提供“dense training-time credit”；但摘要未充分说明与各类已有方法的差异，不能仅凭此断定创新程度。[摘要]",
-        "findings": "【论文摘要】使用 Qwen2.5-7B-Instruct 时，TRACE-GRPO 在 ALFWorld 和 ScienceWorld 的成功率分别为 96.3% 和 73.4%，优于文中所比较的强智能体强化学习基线。摘要还称三个信用层级带来累积收益，且与教师成功样本上的监督微调比较显示收益不止来自模仿。[摘要]",
-        "limitations": "【论文摘要】当前仅有摘要，未提供完整实验配置、基线明细或结果不确定性，因此无法核验具体比较过程，也不能判断结果在其他模型与环境中的普遍性。摘要未明确报告方法局限；以上是资料范围的限制，而非声称作者已证实的缺陷。[摘要]",
-        "connection": "【解读】分层信用分配关注长任务中哪些决策影响最终结果，概念上可供智能运维多步骤决策的归因研究参考；但摘要实验对象是 ALFWorld 和 ScienceWorld，并未报告智能运维、结构设计或可靠性场景的验证，不能直接推定迁移效果。[摘要]",
-        "next_steps": "【建议】若研究涉及智能运维，可先查阅全文核对教师反馈生成方式、基线和计算成本的统计口径，再考虑在具有可验证任务结果的运维流程中评估信用分配。对结构设计或可靠性应用，还应另行检验反馈可信度与安全约束；这些均非论文已报告结论。[摘要]"
+        "problem": "长时程任务的终局奖励难以指出哪些中间决策促成或妨碍成功。GRPO 在组内奖励同质时优势为零；存在奖励差异时，又将同一轨迹优势广播给所有响应 token，不能区分关键动作与格式文字。[P1][P3]",
+        "method": "方法以教师决策质量乘置信度形成轮次信号：同质奖励组经一致性门控启用回退，其余情况下按方向一致性调节轮次权重；再利用评语条件下的对数概率变化重分配 token 信用，并以行均值归一化控制尺度。[P3][P4][P5]",
+        "innovation": "作者将教师反馈组织成样本级回退、轮次级调制和 token 级再分配，不依赖 token 标注或学习式 token 评价器。CAPA 复用轨迹前缀 KV 页并打包各轮查询，减少重复条件前向；其额外收益须与教师调用成本分开核算。[P2][P5][P15]",
+        "findings": "在 Qwen2.5-7B-Instruct 实验中，完整方法的 ALFWorld 成功率为 96.3%，ScienceWorld 得分为 70.6、成功率为 73.4%。加入 L3 后，ScienceWorld 得分从 50.8 上升，但成功率从 80.5% 降至 73.4%；难度分层结果也并非全部提升。[P6][P7][P8]",
+        "limitations": "教师判断并非因果真值，保护机制也不能消除系统偏差；实验主要覆盖文本环境，尚不能证明对多模态或网页智能体的泛化。三次评估反映解码变异而非训练种子变异。逐页核对记录仅列提取错误，未报告原文件缺项。[P3][P6][P9][P10]",
+        "connection": "解读：长时程信用分配与智能运维中的多步诊断或处置有方法层面的相似性，均可能需要区分结果与中间决策质量；但所给资料未提供运维、结构设计或可靠性任务实验，不能据此认定方法可直接迁移或带来同等收益。[P1][P10]",
+        "next_steps": "建议先在目标领域建立可审计的状态、动作和结果记录，检验教师评语是否有证据支撑，再比较分层消融、不同教师和多训练种子结果；同时报告教师费用及端到端耗时。这些是迁移设想，并非论文已验证的结论。[P3][P6][P13][P14]"
       },
       "recommended_direction": "direction_7a61b97a",
       "title_zh": "TRACE-GRPO：面向长时程智能体强化学习的教师精炼优势信用估计",
-      "analysis_basis": "abstract",
+      "analysis_basis": "full_text",
       "analysis_kind": "model",
       "analysis_sources": [
-        "https://aclanthology.org/2026.emnlp-main.1522/"
+        "https://aclanthology.org/2026.emnlp-main.1522.pdf"
       ],
-      "analyzed_at": "2026-11-27T14:09:05.636338+00:00",
+      "analyzed_at": "2026-11-29T01:10:33.115247+00:00",
       "llm_model": "gpt-6.1-terra",
       "article": {
         "version": 3,
@@ -2544,21 +2647,79 @@
       },
       "article_updated_at": "2026-11-27T14:10:24.300385+00:00",
       "article_profile": "e56ff3e2b1f1b2dcb3f343ff230ae298cbee9e84dcc9d753d55d3d66ec6ea894",
-      "analysis_references": {},
-      "analysis_material_version": "79e552a94d3d5055e87dfe447ab989aebb89d2d4b4d90b5a48e2f2f580a22651",
-      "analysis_issues": [],
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P3"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P5",
+          "P15"
+        ],
+        "findings": [
+          "P6",
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P3",
+          "P6",
+          "P9",
+          "P10"
+        ],
+        "connection": [
+          "P1",
+          "P10"
+        ],
+        "next_steps": [
+          "P3",
+          "P6",
+          "P13",
+          "P14"
+        ]
+      },
+      "analysis_material_version": "26a57fd35d637fb6f797dac99cbb31b84ba38d8fe237dc3ac6ddc94971c0f978",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P8",
+          "detail": "文字提取遗漏了图6的图内数据。原图6(a)显示难、中、易任务上 L1+L2 得分分别为 20、63、78，完整方法分别为 78、51、75；因此不能仅凭整体得分上升推断 L3 在所有难度层均有提升。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P9",
+          "detail": "文字提取遗漏图7图内数据：每步总耗时依次为基础 GRPO 173 秒、朴素计算 351 秒、Prefix-KV 255 秒、FlexAttn 208 秒、CAPA 187 秒；相应 L3 额外前向耗时为 178、82、35、14 秒。图中展示的是分阶段工程优化，最终加速不包含教师推理。"
+        }
+      ],
       "reading_status": {
         "paper_id": "b53b1b3a8f87",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:10:24.300386+00:00",
-        "basis": "abstract",
-        "article_state": "complete",
-        "article_stage": "",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
-        "issues": []
+        "state": "published",
+        "updated_at": "2026-11-29T01:10:33.143248+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 20,
+        "covered": 20,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P8",
+            "detail": "文字提取遗漏了图6的图内数据。原图6(a)显示难、中、易任务上 L1+L2 得分分别为 20、63、78，完整方法分别为 78、51、75；因此不能仅凭整体得分上升推断 L3 在所有难度层均有提升。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P9",
+            "detail": "文字提取遗漏图7图内数据：每步总耗时依次为基础 GRPO 173 秒、朴素计算 351 秒、Prefix-KV 255 秒、FlexAttn 208 秒、CAPA 187 秒；相应 L3 额外前向耗时为 178、82、35、14 秒。图中展示的是分阶段工程优化，最终加速不包含教师推理。"
+          }
+        ]
       }
     },
     {
@@ -2581,7 +2742,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "【摘要】论文关注大语言模型辅助填写在线调查对研究有效性的影响，提出覆盖多种使用策略的基准数据集 ASURRE，并将生成回答与真实人类回答配对。评估显示，模仿完整受访者的角色设定智能体使现有检测器表现接近随机，但其行为仍留下可辨识痕迹。作者据此采用无需训练的少样本线索聚合方法，在智能体场景下的平均 AUROC 比最佳现有检测器高 0.14。[摘要]",
+      "summary": "论文研究在线调查中难以识别的人工智能辅助作答，构建覆盖三项调查、三种使用策略的ASURRE基准，并提出受访者层面的行为线索聚合方法SPABD。[P1][P2] 在12种智能体作答设置中，该方法有11种优于对应最强现有检测器，平均AUROC从0.61提高至0.75。[P4] 方法仍依赖同一调查的可信人类参考，低误报率下的检出能力、跨语言适用性及针对性攻击韧性均有局限。[P4][P6][P12]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -2642,24 +2803,24 @@
       ],
       "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "【本站解读】建议关注调查数据质量、机器生成文本检测和智能体行为识别的读者阅读：摘要同时提供了基准构建思路、检测难点及可量化的改进结果，但具体实验细节仍需核对全文。[摘要]",
+      "recommendation": "推荐关注生成式AI内容检测、调查数据质量或人机行为差异的研究者阅读：论文同时提供基准、可解释的少样本方法及多方面消融；但其与智能运维、结构设计或工程可靠性的直接关联有限。[P2][P3][P13]",
       "deep_read": {
-        "problem": "【摘要】论文研究在线调查中大语言模型辅助作答的检测问题。摘要指出此类使用会影响调查研究的有效性，而检测仍“under-explored”。重点不仅是识别机器生成文字，也包括识别模仿受访者参与过程的智能体行为。[摘要]",
-        "method": "【摘要】作者构建 ASURRE 基准，覆盖完整生成、修订及基于角色设定的智能体作答等策略；使用多个大语言模型在不同学科的三项真实调查上生成回答，并与真实人类回答配对，再评估现有检测器及行为线索聚合方法。[摘要]",
-        "innovation": "【摘要】论文提出覆盖多种辅助作答策略的初步基准，并利用受访者层面的行为线索开展检测；聚合方法具有“few-shot, training-free”特点。【本站解读】其相对于既有研究的完整新颖性边界，摘要不足以确认。[摘要]",
-        "findings": "【摘要】简单使用人工智能较易被现有检测器发现，而模仿完整受访者的智能体使检测性能接近随机。行为线索聚合方法在智能体场景下的平均 AUROC 比最佳现有检测器提高 0.14；摘要未给出各场景的具体结果。[摘要]",
-        "limitations": "【摘要】单个行为线索可被针对性提示规避，说明线索本身并非可靠的固定判据；作者也将 ASURRE 称为“initial benchmark”。【本站解读】摘要未报告样本规模、统计显著性或跨场景泛化细节，不能据此判断这些方面的表现。[摘要]",
-        "connection": "【本站解读】论文以行为线索补充文本检测的思路，可能启发可靠性研究中的异常行为识别；但在线调查作答与工程系统运行之间存在场景差异。当前资料未展示其在智能运维、结构设计或工程可靠性任务中的应用证据。[摘要]",
-        "next_steps": "【建议】如需评估该方法的可迁移性，可先查阅全文中的行为线索定义、数据划分及各智能体场景结果，再考察针对性提示下的稳健性。若用于工程场景，还应单独验证数据条件和误报风险；这些均为研究建议，而非作者已证实的结论。[摘要]"
+        "problem": "在线调查中的参与者可能借助大模型润色或生成回答，削弱调查数据的可信性。论文关注的问题是：当智能体依据人物画像连续模仿同一受访者时，传统逐条文本检测还能否识别AI参与，以及跨回答行为是否留下可利用的差异。[P1][P2]",
+        "method": "作者构建ASURRE，将三项真实调查的人类回答与润色、完全生成和画像驱动的智能体回答配对。SPABD计算最短回答长度、长度变异、问答相似度和已答字段数，以已知人类样本的中位数及中位绝对偏差为参考，按预设方向取最大标准化得分。[P2][P3]",
+        "innovation": "论文的主要方法贡献是把检测单位从单条文本扩展到完整受访者，利用回答之间的长度、覆盖和相关性线索；同时构造多策略、多调查的初始基准。该聚合器无需训练，但并非无需参考数据，其得分可以追溯到触发最高值的线索。[P2][P3][P11]",
+        "findings": "现有检测器对完全生成较有效，对画像驱动的智能体作答多数接近随机；SPABD在12种智能体设置中的11种优于对应最强现有检测器，平均AUROC从0.61升至0.75。FPR为5%时，其平均检出率为27.7%，对照为12.0%。[P4][P5]",
+        "limitations": "方法需要多个开放字段及同一调查中的可信人类参考；针对性恶意攻击和其他语言尚待充分研究。[P6][P12] 此外，[P16]图4图例两端裁切，人类组标签开头及Gemini组标签末尾和样本数缺失，故不能仅凭该图核实被裁文字及Gemini样本数。\n原文核对：[P16] 图4图例左右两端被裁切：人类组标签开头缺失，Gemini组标签末尾及其样本数未完整显示；因此不能仅凭该原图核实这些图例文字及Gemini样本数。曲线和图注的主要内容仍可识读。",
+        "connection": "解读：论文的跨回答异常线索、可信参考锚定与人工复核思路，可作为智能运维中多记录行为筛查的类比，而非已验证的工程方法。现有资料未展示结构设计或工程可靠性任务上的实验，因此不能据此判断其在这些方向的实际效果。[P3][P6]",
+        "next_steps": "建议在目标场景先建立经过核验的同域参考集，再比较单条与跨记录线索，并报告低误报率下的检出率和人工复核成本。进一步开展针对性规避、跨语言及群体误报评估；这些是基于论文局限提出的研究设想，并非作者已完成的验证。[P5][P6][P12][P15]"
       },
       "recommended_direction": "direction_7a61b97a",
       "title_zh": "面向在线调查中人工智能辅助回答的检测",
-      "analysis_basis": "abstract",
+      "analysis_basis": "full_text",
       "analysis_kind": "model",
       "analysis_sources": [
-        "https://aclanthology.org/2026.emnlp-main.370/"
+        "https://aclanthology.org/2026.emnlp-main.370.pdf"
       ],
-      "analyzed_at": "2026-11-27T14:12:10.957456+00:00",
+      "analyzed_at": "2026-11-29T01:16:48.892228+00:00",
       "llm_model": "gpt-6.1-terra",
       "article": {
         "version": 3,
@@ -2774,21 +2935,66 @@
       },
       "article_updated_at": "2026-11-27T14:13:35.087714+00:00",
       "article_profile": "f2b37ea7c2cb887696d08e0088d1db508e06e079b97e616432f34fe7adadb6f7",
-      "analysis_references": {},
-      "analysis_material_version": "282bd07d74af105692d580e2ad3b68cb7e44ac7bb0fe41fa4e6f9597c4c184ca",
-      "analysis_issues": [],
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P2",
+          "P3"
+        ],
+        "innovation": [
+          "P2",
+          "P3",
+          "P11"
+        ],
+        "findings": [
+          "P4",
+          "P5"
+        ],
+        "limitations": [
+          "P6",
+          "P12",
+          "P16"
+        ],
+        "connection": [
+          "P3",
+          "P6"
+        ],
+        "next_steps": [
+          "P5",
+          "P6",
+          "P12",
+          "P15"
+        ]
+      },
+      "analysis_material_version": "102a8c3a21d7e376c89a016b8a1a03ee26ab47b9d5b61ea6735d32ddf3c7c01f",
+      "analysis_issues": [
+        {
+          "kind": "source_defect",
+          "page": "P16",
+          "detail": "图4图例左右两端被裁切：人类组标签开头缺失，Gemini组标签末尾及其样本数未完整显示；因此不能仅凭该原图核实这些图例文字及Gemini样本数。曲线和图注的主要内容仍可识读。"
+        }
+      ],
       "reading_status": {
         "paper_id": "a88fa24509bb",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-27T14:13:35.089722+00:00",
-        "basis": "abstract",
-        "article_state": "complete",
-        "article_stage": "",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
-        "issues": []
+        "state": "published",
+        "updated_at": "2026-11-29T01:16:48.918232+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 21,
+        "covered": 21,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "source_defect",
+            "page": "P16",
+            "detail": "图4图例左右两端被裁切：人类组标签开头缺失，Gemini组标签末尾及其样本数未完整显示；因此不能仅凭该原图核实这些图例文字及Gemini样本数。曲线和图注的主要内容仍可识读。"
+          }
+        ]
       }
     }
   ],
