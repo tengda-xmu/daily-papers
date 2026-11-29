@@ -3,151 +3,102 @@
   "fingerprint": "c7ad7468424ac1640ad4d0be1ea653b95354d8de41a81ecb5d0193b468ad8103",
   "analysis": {
     "title_zh": "面向在线调查中人工智能辅助回答的检测",
-    "summary": "【摘要】论文关注大语言模型辅助填写在线调查对研究有效性的影响，提出覆盖多种使用策略的基准数据集 ASURRE，并将生成回答与真实人类回答配对。评估显示，模仿完整受访者的角色设定智能体使现有检测器表现接近随机，但其行为仍留下可辨识痕迹。作者据此采用无需训练的少样本线索聚合方法，在智能体场景下的平均 AUROC 比最佳现有检测器高 0.14。[摘要]",
-    "recommendation": "【本站解读】建议关注调查数据质量、机器生成文本检测和智能体行为识别的读者阅读：摘要同时提供了基准构建思路、检测难点及可量化的改进结果，但具体实验细节仍需核对全文。[摘要]",
+    "summary": "论文研究在线调查中难以识别的人工智能辅助作答，构建覆盖三项调查、三种使用策略的ASURRE基准，并提出受访者层面的行为线索聚合方法SPABD。[P1][P2] 在12种智能体作答设置中，该方法有11种优于对应最强现有检测器，平均AUROC从0.61提高至0.75。[P4] 方法仍依赖同一调查的可信人类参考，低误报率下的检出能力、跨语言适用性及针对性攻击韧性均有局限。[P4][P6][P12]",
+    "recommendation": "推荐关注生成式AI内容检测、调查数据质量或人机行为差异的研究者阅读：论文同时提供基准、可解释的少样本方法及多方面消融；但其与智能运维、结构设计或工程可靠性的直接关联有限。[P2][P3][P13]",
     "deep_read": {
-      "problem": "【摘要】论文研究在线调查中大语言模型辅助作答的检测问题。摘要指出此类使用会影响调查研究的有效性，而检测仍“under-explored”。重点不仅是识别机器生成文字，也包括识别模仿受访者参与过程的智能体行为。[摘要]",
-      "method": "【摘要】作者构建 ASURRE 基准，覆盖完整生成、修订及基于角色设定的智能体作答等策略；使用多个大语言模型在不同学科的三项真实调查上生成回答，并与真实人类回答配对，再评估现有检测器及行为线索聚合方法。[摘要]",
-      "innovation": "【摘要】论文提出覆盖多种辅助作答策略的初步基准，并利用受访者层面的行为线索开展检测；聚合方法具有“few-shot, training-free”特点。【本站解读】其相对于既有研究的完整新颖性边界，摘要不足以确认。[摘要]",
-      "findings": "【摘要】简单使用人工智能较易被现有检测器发现，而模仿完整受访者的智能体使检测性能接近随机。行为线索聚合方法在智能体场景下的平均 AUROC 比最佳现有检测器提高 0.14；摘要未给出各场景的具体结果。[摘要]",
-      "limitations": "【摘要】单个行为线索可被针对性提示规避，说明线索本身并非可靠的固定判据；作者也将 ASURRE 称为“initial benchmark”。【本站解读】摘要未报告样本规模、统计显著性或跨场景泛化细节，不能据此判断这些方面的表现。[摘要]",
-      "connection": "【本站解读】论文以行为线索补充文本检测的思路，可能启发可靠性研究中的异常行为识别；但在线调查作答与工程系统运行之间存在场景差异。当前资料未展示其在智能运维、结构设计或工程可靠性任务中的应用证据。[摘要]",
-      "next_steps": "【建议】如需评估该方法的可迁移性，可先查阅全文中的行为线索定义、数据划分及各智能体场景结果，再考察针对性提示下的稳健性。若用于工程场景，还应单独验证数据条件和误报风险；这些均为研究建议，而非作者已证实的结论。[摘要]"
+      "problem": "在线调查中的参与者可能借助大模型润色或生成回答，削弱调查数据的可信性。论文关注的问题是：当智能体依据人物画像连续模仿同一受访者时，传统逐条文本检测还能否识别AI参与，以及跨回答行为是否留下可利用的差异。[P1][P2]",
+      "method": "作者构建ASURRE，将三项真实调查的人类回答与润色、完全生成和画像驱动的智能体回答配对。SPABD计算最短回答长度、长度变异、问答相似度和已答字段数，以已知人类样本的中位数及中位绝对偏差为参考，按预设方向取最大标准化得分。[P2][P3]",
+      "innovation": "论文的主要方法贡献是把检测单位从单条文本扩展到完整受访者，利用回答之间的长度、覆盖和相关性线索；同时构造多策略、多调查的初始基准。该聚合器无需训练，但并非无需参考数据，其得分可以追溯到触发最高值的线索。[P2][P3][P11]",
+      "findings": "现有检测器对完全生成较有效，对画像驱动的智能体作答多数接近随机；SPABD在12种智能体设置中的11种优于对应最强现有检测器，平均AUROC从0.61升至0.75。FPR为5%时，其平均检出率为27.7%，对照为12.0%。[P4][P5]",
+      "limitations": "方法需要多个开放字段及同一调查中的可信人类参考；针对性恶意攻击和其他语言尚待充分研究。[P6][P12] 此外，[P16]图4图例两端裁切，人类组标签开头及Gemini组标签末尾和样本数缺失，故不能仅凭该图核实被裁文字及Gemini样本数。\n原文核对：[P16] 图4图例左右两端被裁切：人类组标签开头缺失，Gemini组标签末尾及其样本数未完整显示；因此不能仅凭该原图核实这些图例文字及Gemini样本数。曲线和图注的主要内容仍可识读。",
+      "connection": "解读：论文的跨回答异常线索、可信参考锚定与人工复核思路，可作为智能运维中多记录行为筛查的类比，而非已验证的工程方法。现有资料未展示结构设计或工程可靠性任务上的实验，因此不能据此判断其在这些方向的实际效果。[P3][P6]",
+      "next_steps": "建议在目标场景先建立经过核验的同域参考集，再比较单条与跨记录线索，并报告低误报率下的检出率和人工复核成本。进一步开展针对性规避、跨语言及群体误报评估；这些是基于论文局限提出的研究设想，并非作者已完成的验证。[P5][P6][P12][P15]"
     },
     "analysis_status": "ready",
-    "analysis_basis": "abstract",
+    "analysis_basis": "full_text",
     "analysis_kind": "model",
     "analysis_sources": [
-      "https://aclanthology.org/2026.emnlp-main.370/"
+      "https://aclanthology.org/2026.emnlp-main.370.pdf"
     ],
-    "analyzed_at": "2026-11-27T14:12:10.957456+00:00",
-    "llm_model": "gpt-6.1-terra",
-    "article": {
-      "version": 3,
-      "basis": "abstract",
-      "lead": "大语言模型参与填写在线问卷，可能影响调查研究的有效性，但如何识别这种参与仍缺乏充分研究。本文通过一个初步基准考察不同使用策略，也提示读者：识别单段生成文本与识别模拟完整受访者的智能体，并不是同一个难题。",
-      "sections": [
-        {
-          "id": "context",
-          "title": "当大模型成为问卷填写者",
-          "paragraphs": [
-            "在线问卷依赖受访者的回答开展研究，而大语言模型可以参与生成或修改回答。随着参与方式从直接生成扩展到模拟受访者，调查数据中人类作答与模型辅助作答的区分也变得值得关注。",
-            "论文聚焦 AI 辅助参与问卷的识别问题，提出初步基准数据集 ASURRE。它覆盖从完整生成、修改到基于人物设定的智能体填写等策略，为比较不同参与方式下的检测表现提供材料。"
-          ]
-        },
-        {
-          "id": "method",
-          "title": "从参与策略构建 ASURRE 基准",
-          "paragraphs": [
-            "研究使用多个大语言模型，在不同学科的三个真实问卷上，按照不同使用策略生成模型辅助回答，并与真实人类回答配对。摘要将这些材料用于评估现有机器生成文本检测器。",
-            "除文本检测外，研究还关注智能体填写留下的受访者层面行为线索，并采用一种简单的少样本、无需训练的聚合器整合这些线索。摘要没有展开聚合器的具体实现。"
-          ]
-        },
-        {
-          "id": "findings",
-          "title": "模拟完整受访者让检测更难",
-          "paragraphs": [
-            "摘要报告，直接使用 AI 的方式较容易被现有检测器识别；但当基于人物设定的智能体试图模仿完整受访者时，检测器表现趋近于随机水平。这个对比说明，检测效果会随模型参与策略而变化。",
-            "研究同时发现，智能体填写不能完全复制受访者层面的行为，仍会留下有辨识度的行为痕迹。单个线索可以通过针对性提示被绕过，但在智能体设置下，线索聚合器的平均 AUROC 比表现最好的现有检测器提高了 +0.14。"
-          ]
-        },
-        {
-          "id": "limitations",
-          "title": "摘要尚未交代的样本与验证边界",
-          "paragraphs": [
-            "摘要没有给出人类受访者和回答的具体样本量、各模型及问卷的详细构成，也未列明受试检测器和行为线索的完整清单，因此无法仅凭摘要判断比较是否覆盖了所有相关场景。",
-            "摘要也未说明结果在其他问卷、人群或模型上的验证范围，以及聚合器在不同条件下的具体表现。这些是当前资料的阅读边界，不能据此认定论文没有开展相关分析。"
-          ]
-        },
-        {
-          "id": "inspiration",
-          "title": "阅读启发：从文本转向作答行为",
-          "paragraphs": [
-            "阅读启发：对于关注大语言模型的读者，可以进一步查阅论文如何定义受访者层面的行为线索，以及这些线索与文本检测结果如何互补；同时留意针对性提示为何能够绕过单个线索。"
-          ]
-        }
-      ],
-      "experiments": [],
-      "routes": [],
-      "diagrams": [
-        {
-          "kind": "study",
-          "basis": "abstract",
-          "title": "依据摘要整理的基准与检测过程",
-          "description": "仅概括摘要明确陈述的研究环节，不表达未报告的实验配置。",
-          "nodes": [
-            {
-              "id": "a",
-              "stage": 0,
-              "label": "真实问卷与参与策略",
-              "detail": "不同学科的真实问卷，以及从生成、修改到智能体填写的策略"
-            },
-            {
-              "id": "b",
-              "stage": 1,
-              "label": "生成模型辅助回答",
-              "detail": "使用多个大语言模型，按参与策略生成问卷回答"
-            },
-            {
-              "id": "c",
-              "stage": 2,
-              "label": "与人类回答配对",
-              "detail": "模型辅助回答与真实人类回答配对，构成基准材料"
-            },
-            {
-              "id": "d",
-              "stage": 3,
-              "label": "评估现有文本检测器",
-              "detail": "考察不同 AI 参与策略下的检测表现"
-            },
-            {
-              "id": "e",
-              "stage": 3,
-              "label": "聚合行为线索",
-              "detail": "使用少样本、无需训练的聚合器整合行为线索"
-            }
-          ],
-          "edges": [
-            {
-              "from": "a",
-              "to": "b",
-              "label": "按策略生成"
-            },
-            {
-              "from": "b",
-              "to": "c",
-              "label": "配对"
-            },
-            {
-              "from": "c",
-              "to": "d",
-              "label": "评估检测"
-            },
-            {
-              "from": "c",
-              "to": "e",
-              "label": "考察行为"
-            }
-          ]
-        }
-      ],
-      "figure_groups": []
-    },
-    "article_updated_at": "2026-11-27T14:13:35.087714+00:00",
-    "article_profile": "f2b37ea7c2cb887696d08e0088d1db508e06e079b97e616432f34fe7adadb6f7"
+    "analyzed_at": "2026-11-29T01:16:48.892228+00:00",
+    "llm_model": "gpt-6.1-terra"
   },
   "evaluation": {
     "direction_fit": false,
     "research_value": true,
-    "evidence_sufficient": false,
-    "reason": "摘要明确提出调查作答基准，并报告行为线索聚合方法相对现有检测器的量化改进，因此具有进一步阅读价值。但资料仅给出无法释义的方向标签，未提供具体研究方向，不能确认方向切合；也无法充分评估实验可靠性与工程场景适用性。",
-    "evidence": "While individual cues can be circumvented by targeted prompting, a simple few-shot, training-free aggregator over these cues improves mean AUROC by +0.14 over the best existing detector across agentic settings."
+    "evidence_sufficient": true,
+    "reason": "论文具有明确的调查回答检测基准、行为聚合方法和实验结果，值得相关研究者阅读；但给定方向仅以未解释的标签表示，结合智能运维、结构设计和可靠性背景，也只能看出方法类比，缺少直接领域应用证据，故不能确认方向切合。",
+    "evidence": "SPABD,\na simple aggregator over four behavioural cues\ncomputed across a respondent’s answers, which\nrequires no training and only a few reference re-\nsponses, and improves mean AUROC from 0.61 to\n0.75 in agentic settings."
   },
   "material": {
-    "version": "282bd07d74af105692d580e2ad3b68cb7e44ac7bb0fe41fa4e6f9597c4c184ca",
-    "total": 1,
-    "covered": 1,
-    "references": {},
-    "excerpt": "While individual cues can be circumvented by targeted prompting, a simple few-shot, training-free aggregator over these cues improves mean AUROC by +0.14 over the best existing detector across agentic settings."
+    "version": "102a8c3a21d7e376c89a016b8a1a03ee26ab47b9d5b61ea6735d32ddf3c7c01f",
+    "total": 21,
+    "covered": 21,
+    "references": {
+      "problem": [
+        "P1",
+        "P2"
+      ],
+      "method": [
+        "P2",
+        "P3"
+      ],
+      "innovation": [
+        "P2",
+        "P3",
+        "P11"
+      ],
+      "findings": [
+        "P4",
+        "P5"
+      ],
+      "limitations": [
+        "P6",
+        "P12",
+        "P16"
+      ],
+      "connection": [
+        "P3",
+        "P6"
+      ],
+      "next_steps": [
+        "P5",
+        "P6",
+        "P12",
+        "P15"
+      ]
+    },
+    "excerpt": "SPABD,\na simple aggregator over four behavioural cues\ncomputed across a respondent’s answers, which\nrequires no training and only a few reference re-\nsponses, and improves mean AUROC from 0.61 to\n0.75 in agentic settings.",
+    "reader_version": 2,
+    "covered_labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21"
+    ],
+    "issues": [
+      {
+        "kind": "source_defect",
+        "page": "P16",
+        "detail": "图4图例左右两端被裁切：人类组标签开头缺失，Gemini组标签末尾及其样本数未完整显示；因此不能仅凭该原图核实这些图例文字及Gemini样本数。曲线和图注的主要内容仍可识读。"
+      }
+    ]
   }
 }
