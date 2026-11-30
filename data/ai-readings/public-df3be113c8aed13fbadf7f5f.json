@@ -1,18 +1,19 @@
 {
   "id": "public-df3be113c8aed13fbadf7f5f",
-  "content_version": "866e8ee742d860be74704e44b9e68da1088643a2b9d6848bd3c5b9dbe86cf275",
+  "content_version": "7e32cb9c86384606d36fcd275af317a0794ea1d5f3a8cd2543ce64384998a744",
   "analysis": {
-    "title_zh": "单张 RTX PRO 6000 上的 Inkling 2 Mini 推理优化",
-    "summary": "所给文章称，Inkling 2 Mini 已于上周发布，约有260亿总参数，每个词元激活约30亿参数，支持多模态输入及100万词元上下文。原文报告其在所对比的48项基准中有32项领先，并将编码、工具使用和推理列为适用方向。标题聚焦单张 RTX PRO 6000 上的推理优化，但摘录在架构介绍处截断，未提供优化操作、显存需求或速度数据，不能据此判断实际部署收益。",
-    "application": "建议：科研迁移可考虑评估其在科研代码生成、长篇文献处理和工具调用任务中的适用性；这些属于迁移建议，并非原文已验证效果。所给原文报告的是通用基准表现，未提供科研任务或智能运维、结构设计、可靠性研究的验证结果。",
-    "requirements": "标题明确讨论单张 RTX PRO 6000 的推理场景，但未说明它是否为最低硬件要求；版本限制、账号、API、费用及具体部署条件未明确，使用条件见官方文档。",
+    "title_zh": "在单张 RTX PRO 6000 上优化 Inkling 2 Mini 推理",
+    "summary": "Hugging Face 博文介绍了近期发布的 Inkling 2 Mini：该模型约有 260 亿总参数，每个 token 激活 30 亿参数，支持多模态输入和 100 万 token 上下文。博文称其在所列基准测试中表现突出，适用于本地编码、工具使用和推理任务。所给正文在架构介绍处截断，未提供具体推理优化方法或实测过程。[摘要]",
+    "application": "建议：科研中可探索将 Inkling 2 Mini 用于智能运维中的长上下文资料分析或工具调用；这是迁移设想，不是原文已验证的效果。博文报告了基准测试表现，但所给内容未提供实验细节，不能据此认定其在上述科研任务中的效果。[摘要]",
+    "requirements": "使用条件见官方文档。",
     "steps": [],
     "evidence": [
-      "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
-      "Inkling 2 Mini came out last week and sets a new state of the art for local AI and smaller open-source models.",
-      "With ~26B total parameters (3B active per token), multimodal inputs, and a 1M-token context window, it leads its weight class on the Artificial Analysis Intelligence Index v5 and across 32 of 48 benchmarks against models like Gemma 4 31B and Qwen3.8-27B, making it a strong open option for coding, tool use, and reasoning on modest hardware."
+      "With ~26B total parameters (3B active per token), multimodal inputs, and a 1M-token context window",
+      "across 32 of 48 benchmarks against models like Gemma 4 31B and Qwen3.8-27B",
+      "making it a strong open option for coding, tool use, and reasoning on modest hardware",
+      "Inkling 2 Mini is a looped Mixture-of-Experts (MoE) model"
     ],
     "basis_url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb"
   },
-  "analyzed_at": "2026-11-28T09:08:21.322003+00:00"
+  "analyzed_at": "2026-11-30T05:55:45.201042+00:00"
 }
