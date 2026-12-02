@@ -1,0 +1,40 @@
+{
+  "paper_id": "13953388241d",
+  "fingerprint": "0e33b418a36d8dd2174216ccf5c3953b4f36530066babe4d46fb3956e99317f5",
+  "analysis": {
+    "title_zh": "RAAS：基于GRPO的大语言模型智能体系统架构搜索",
+    "summary": "【摘要】论文针对智能体架构搜索中，绝对评分混入查询难度、单次执行受到随机性干扰的问题，提出稳健架构自适应搜索方法RAAS。该方法通过相同查询下的候选架构组内比较获得质量信号，并汇总多次独立试验以降低执行方差。摘要称，六项基准实验中该方法优于强基线，其中HumanEval的pass@1由92.23%升至96.31%，MATH准确率由52.08%升至60.87%。但摘要未提供完整实验设置，具体适用范围仍需核查。[摘要]",
+    "recommendation": "【摘要】如果关注智能体工作流的自动设计及其评估稳定性，值得阅读：论文将相同查询下的组内比较与多次独立试验结合，并报告了基准改进；但当前仅有摘要，尚不能判断实现细节和结果的普遍性。[摘要]",
+    "deep_read": {
+      "problem": "【摘要】论文关注大语言模型智能体系统的架构设计成本，以及概率架构空间搜索中的评估不稳定性。绝对性能分数会混合架构质量与查询难度，单次执行又可能反映随机性，使简单查询高估弱设计、困难查询压低强设计的评价。[摘要]",
+      "method": "【摘要】RAAS包含两项协同机制：上下文架构编排（CAO）让候选架构组回答相同查询，再通过组内比较得到上下文相关的质量信号；多次试验评估综合（MTAS）汇总多次独立试验的表现，以降低执行方差并估计能力。[摘要]",
+      "innovation": "【摘要】论文提出的特点是将查询条件一致的候选架构比较，与多次独立执行的结果汇总结合，用两类机制分别应对任务难度混杂和执行随机性。【解读】这一设计把评估信号的可靠性作为架构发现的重要环节；其相对既有方法的新颖程度仍需查阅全文。[摘要]",
+      "findings": "【摘要】作者称，覆盖数学推理、代码生成和一项多步工具使用任务的六项基准中，RAAS持续优于强基线，并保持实际效率。摘要报告HumanEval的pass@1从92.23%升至96.31%，MATH准确率从52.08%升至60.87%；其他基准的具体数值未列出。[摘要]",
+      "limitations": "【摘要】现有材料仅为摘要，未说明六项基准各自的完整结果、多次试验的次数、计算成本细节或统计检验方式，也未展开基线设置。【解读】因此，无法独立判断改进是否具有统计显著性，也不能仅凭摘要推断方法适用于所有智能体任务。[摘要]",
+      "connection": "【解读】若将智能运维流程视为由多个智能体协作完成的工作流，论文中的同查询比较和重复执行思路可能有助于评估候选流程的稳定性；它也可作为比较复杂系统设计方案的参考。但摘要未报告智能运维、工程结构设计或可靠性场景的实证结果。[摘要]",
+      "next_steps": "【建议】阅读全文时，可优先核查候选架构如何采样和更新、GRPO在搜索中的具体作用、独立试验次数，以及效率和基线的衡量方式。若面向智能运维迁移，可在相同故障任务上比较候选工作流并重复运行，但应另行验证成本与可靠性。"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "abstract",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/html/Yang_RAAS_LLM_Agentic_System_Architecture_Search_with_GRPO_CVPR_2026_paper.html"
+    ],
+    "analyzed_at": "2026-12-02T01:11:21.442346+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "【摘要】论文明确提出架构组内比较与多次试验汇总，并报告基准改进，具有进一步阅读价值。但给出的研究方向仅为无法解释的标签，无法判断是否切合；摘要也不足以核验完整实验，因此证据充分性判为否。[摘要]",
+    "evidence": "Contextual Architecture Orchestration (CAO) disentangles quality from task difficulty by evaluating cohorts of candidate architectures on identical queries, deriving context-aware merit signals through peer-group comparison."
+  },
+  "material": {
+    "version": "7e23f0e82bbea892eae42ec9774dd760b68610a14c453316c495e005687a1f2b",
+    "total": 1,
+    "covered": 1,
+    "references": {},
+    "excerpt": "Contextual Architecture Orchestration (CAO) disentangles quality from task difficulty by evaluating cohorts of candidate architectures on identical queries, deriving context-aware merit signals through peer-group comparison."
+  }
+}
