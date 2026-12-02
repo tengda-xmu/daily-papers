@@ -74,7 +74,31 @@
       "method": "原文未提供摘要，基于标题生成",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "generative_design"
+      "recommended_direction": "generative_design",
+      "reading_status": {
+        "paper_id": "5046406259e3",
+        "state": "failed",
+        "updated_at": "2026-12-02T05:09:51.791427+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "total": 12,
+        "covered": 12,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "文字提取漏掉原页的在线发表日期：Published online: 30 November 2026；不影响方法或性能结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "正文所引文献的体素离散单元为 50³，提取文本写成“503”；该处描述既有研究，不是本文自身模型的单元尺度。"
+          }
+        ]
+      }
     },
     {
       "source": "Crossref",
@@ -387,7 +411,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Unifying image clustering across different clustering scenarios remains challenging due to fundamental gaps among tasks. We introduce a Guideline-Driven Image Clustering Agent, the first universal framework that bridges these gaps through textual guidelines. To incorporate complex guidelines without task-specific training, we propose Generative Concept Proxy Modeling, which generates guideline-aware embeddings via concept proxy extraction. For scenarios requiring automatic cluster discovery, we introduce LLM Traversal based on Minimum Spanning Tree that selectively applies LLM reasoning for co…",
+      "summary": "论文研究如何用自然语言指南统一不同图像聚类任务。方法先通过多模态模型生成突出指定属性的概念描述，再编码为指南相关嵌入；在簇数未知时，以密度聚类和最小生成树筛选候选簇对，交由大语言模型判断合并。[P2][P4] 实验覆盖通用、多视角、细粒度及长尾任务，部分结果显示合并可提高召回率，但并非所有配置均有提升，跨工业领域的效果仍待验证。[P5][P7][P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -442,11 +466,74 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注语言规则驱动的视觉分组和大模型推理成本控制的读者阅读；其方法链条与多任务实验较完整，但应核对细粒度结果及比较条件，不宜直接视为工业部署证据。",
+      "deep_read": {
+        "problem": "论文关注不同图像聚类任务之间的割裂：通用分类、细粒度区分、多视角准则和长尾分布往往需要不同方案。作者希望用文本指南表达单项或复合分组要求，同时减少针对新任务重新训练的需要。[P1][P2]",
+        "method": "生成式概念代理建模先让多模态模型提取指南相关属性描述，再通过指令感知模型编码。已知簇数时使用K-Means；未知时先用HDBSCAN，再按Ward距离构建最小生成树，由LLM选择性判断簇对合并。[P2][P4]",
+        "innovation": "作者将概念代理描述作为视觉输入与指南相关嵌入之间的中间环节，以突出目标属性；同时用最小生成树筛选待判断簇对并缓存拒绝结果，结合嵌入计算与语义推理。作者还构建了长尾商品聚类数据集ABO-LC。[P3][P4][P5]",
+        "findings": "已知簇数时，GCPM-G在ImageNet-10上的ACC为98.8%。ABO-LC上，GCPM-E经MST遍历后ARI由28.2升至51.5；ImageNet-10的BCubed召回率提高，同时精确率下降。作者据此认为方法能改善簇合并。[P6][P8]",
+        "limitations": "作者指出指南可能含糊，LLM也可能难辨细微差异。[P8] 表4中Stanford Dogs的一个配置经遍历后NMI下降，不能笼统认为所有配置均改善；正文还跨嵌入器比较了两个ARI数值。[P6][P7] 本资料未报告经原页核实的文件缺项。",
+        "connection": "解读：将自然语言指南转为视觉属性描述，可能为智能运维中的设备图像分组提供思路，尤其适用于分组准则变化或类别数量未知的情况。但论文所列实验并非工业可靠性验证，不能据此确认故障识别或结构设计效果。[P2][P5]",
+        "next_steps": "建议选取有专家标注的设备图像，以明确的运维规则构造聚类指南，分别测试已知和未知簇数；同时报告精确率、召回率、簇数与模型调用成本。还应检验指南歧义和长尾类别对结果的影响，再判断部署可行性。[P5][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "通过混合大语言模型智能体实现通用指南驱动图像聚类",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhong_Universal_Guideline-Driven_Image_Clustering_via_a_Hybrid_LLM_Agent_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-01T07:24:46.531630+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P2",
+          "P4"
+        ],
+        "innovation": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P8"
+        ],
+        "limitations": [
+          "P6",
+          "P7",
+          "P8"
+        ],
+        "connection": [
+          "P2",
+          "P5"
+        ],
+        "next_steps": [
+          "P5",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "9798e8af8e282ada708b650178e138bd5a4612e8f3e2dd8212bdf45a27e012e5",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "a821c9f9e324",
+        "state": "published",
+        "updated_at": "2026-12-01T07:24:46.559618+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 12,
+        "covered": 12,
+        "pdf_available": true,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -473,7 +560,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Cognitive science suggests that spatial ability develops progressively--from perception to reasoning and interaction. Yet in multimodal LLMs (MLLMs), this hierarchy remains poorly understood, as most studies focus on a narrow set of tasks. We introduce SpatialTree, a cognitive-science-inspired hierarchy that organizes spatial abilities into four levels: low-level perception (L1), mental mapping (L2), simulation (L3), and agentic competence (L4). Based on this taxonomy, we construct the first capability-centric hierarchical benchmark, thoroughly evaluating mainstream MLLMs across 27 sub-abiliti…",
+      "summary": "【摘要】论文借鉴认知科学，将多模态大语言模型的空间能力划分为感知、心理映射、模拟和智能体能力四个层级，并据此构建覆盖27项子能力的分层基准。[摘要] 作者报告，低层感知技能大体正交，高层技能相关性较强；定向监督微调呈现层内负迁移和跨层正迁移。针对强化学习中复杂推理与直觉感知的表现差异，论文提出抑制不必要思考的自动思考策略。当前仅有摘要，具体实验设置和结果幅度尚不可核对。",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -528,11 +615,147 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "【解读】建议关注多模态模型空间能力评测与能力迁移的读者优先阅读，但由于未提供具体研究方向及全文，不能确认其方向匹配度，也无法核验实验细节。[摘要]",
+      "deep_read": {
+        "problem": "【摘要】论文关注多模态大语言模型空间能力的层级结构：现有研究多聚焦范围较窄的任务，因此不同空间能力如何组织、关联及相互影响仍不清楚。作者以认知科学中能力渐进发展的观点作为研究切入点。[摘要]",
+        "method": "【摘要】作者提出四层空间能力分类：低层感知、心理映射、模拟和智能体能力，并据此构建覆盖27项子能力的分层基准。研究还使用定向监督微调考察迁移，以及强化学习和自动思考策略考察整体能力提升。[摘要]",
+        "innovation": "【摘要】论文提出以能力为中心的空间能力层级，并将评测、能力迁移和训练策略放在同一框架下考察。摘要称该基准是首个此类分层基准；【解读】这一首创性表述目前只能归于作者，尚无法独立核实。[摘要]",
+        "findings": "【摘要】作者报告低层感知技能大体正交，高层技能相关性较强；定向监督微调在低层内部出现负迁移，从低层到高层则有较强迁移。自动思考策略使强化学习在各层均有提升，但摘要未给出具体幅度。[摘要]",
+        "limitations": "【摘要】当前资料仅为摘要，未提供基准任务构成、受测模型、实验指标或结果数值，因此无法判断结论的统计稳健性和适用边界。摘要也未系统陈述研究局限；以上是现有证据的不足，并非作者明确报告的缺陷。[摘要]",
+        "connection": "【解读】分层评测和跨能力迁移的思路，可能为智能运维中涉及空间理解的任务设计评测维度提供参考；但摘要未研究智能运维、结构设计或可靠性，不能据此认定方法已在这些领域有效。[摘要]",
+        "next_steps": "【建议】取得全文后，可先核对27项子能力的定义、模型与指标，再检查迁移实验的设置和各层结果，特别是自动思考策略的适用条件。若考虑领域应用，应另行构建任务与验证方案，不能直接沿用摘要结论。[摘要]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "SpatialTree：多模态大语言模型的空间智能如何分支发展",
+      "analysis_basis": "abstract",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Xiao_SpatialTree_How_Spatial_Intelligence_Branches_Out_in_MLLMs_CVPR_2026_paper.html"
+      ],
+      "analyzed_at": "2026-12-02T02:36:56.773469+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "article": {
+        "version": 3,
+        "basis": "abstract",
+        "lead": "多模态大语言模型的空间能力并非单一技能：感知、推理与交互之间如何关联，训练又会带来怎样的迁移？SpatialTree 试图用分层评测回答这些问题，为理解和提升模型的空间能力提供一个概念验证框架。",
+        "sections": [
+          {
+            "id": "context",
+            "title": "从单项空间任务转向能力层级",
+            "paragraphs": [
+              "认知科学认为，空间能力会从感知逐步发展到推理和交互。但在多模态大语言模型中，由于多数研究聚焦范围较窄的任务，这种能力层级仍缺乏清晰认识。",
+              "SpatialTree 借鉴这一思路，将空间能力组织为低级感知、心智映射、模拟和智能体能力四个层级，分别记为 L1 至 L4。这样的划分旨在把不同任务放进共同的能力框架中考察。"
+            ]
+          },
+          {
+            "id": "method",
+            "title": "以能力分类构建分层评测",
+            "paragraphs": [
+              "研究基于上述分类构建以能力为中心的分层基准，对主流多模态大语言模型的 27 项子能力进行评测，并通过有针对性的监督微调考察能力之间的迁移。",
+              "在探索整体能力提升时，作者还研究了强化学习中的思考方式，并提出 auto-think 策略，以抑制不必要的思考。摘要未说明该策略的具体实现。"
+            ]
+          },
+          {
+            "id": "findings",
+            "title": "能力相关性与训练迁移并不相同",
+            "paragraphs": [
+              "评测显示，L1 技能之间大体正交，而更高层级的技能具有较强相关性，表明随着层级升高，能力之间的相互依赖增强。",
+              "监督微调呈现出另一种值得注意的关系：L1 内部出现负迁移，但从低层到高层存在较强的跨层迁移，并表现出明显的协同效应。因此，单项能力的提升与整个层级的变化不能简单等同。",
+              "摘要还报告，鼓励大量“思考”的直接强化学习方法并不可靠：它有助于复杂推理，却会损害直觉式感知。auto-think 抑制不必要的思考后，使强化学习在各层级均取得稳定的性能提升。"
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "摘要尚不足以判断验证边界",
+            "paragraphs": [
+              "摘要没有给出评测样本的构成与规模、具体模型名单、基线比较细节或结果数值，也未说明不同场景下的验证范围。因此，仅凭摘要无法判断各项结论对其他模型、任务或数据分布的适用程度。",
+              "摘要同样没有展开子能力的具体定义、监督微调配置和 auto-think 的实现细节。这些信息需要查阅论文相关部分后，才能进一步理解结果的适用条件。"
+            ]
+          },
+          {
+            "id": "inspiration",
+            "title": "阅读启发：关注空间能力的层级与代价",
+            "paragraphs": [
+              "阅读启发：评估多模态大模型时，可以留意不同空间能力是否被分别衡量，以及复杂推理的改善是否伴随感知能力的变化，而不只看汇总表现。",
+              "进一步阅读时，建议重点查看各层级及子能力的定义、迁移结果的比较方式，以及 auto-think 如何判断何时需要思考，从而理解摘要结论的具体边界。"
+            ]
+          }
+        ],
+        "experiments": [],
+        "routes": [],
+        "diagrams": [
+          {
+            "kind": "study",
+            "basis": "abstract",
+            "title": "依据摘要整理的 SpatialTree 研究过程",
+            "description": "仅概括摘要明确陈述的分类、评测与能力提升环节，不代表论文原图。",
+            "nodes": [
+              {
+                "id": "a",
+                "stage": 0,
+                "label": "空间能力分层",
+                "detail": "将空间能力组织为从 L1 到 L4 的四个层级"
+              },
+              {
+                "id": "b",
+                "stage": 1,
+                "label": "构建分层基准",
+                "detail": "基于能力分类评测主流多模态大语言模型"
+              },
+              {
+                "id": "c",
+                "stage": 2,
+                "label": "监督微调",
+                "detail": "通过有针对性的微调考察能力迁移"
+              },
+              {
+                "id": "d",
+                "stage": 2,
+                "label": "强化学习与 auto-think",
+                "detail": "探索抑制不必要思考的整体能力提升策略"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "基于分类"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "label": "考察迁移"
+              },
+              {
+                "from": "b",
+                "to": "d",
+                "label": "探索能力提升"
+              }
+            ]
+          }
+        ],
+        "figure_groups": []
+      },
+      "article_updated_at": "2026-12-02T03:02:44.518336+00:00",
+      "article_profile": "208825189b8d37cece2e4cc327922e594c619cc0c0ade2ab85d559414899e02e",
+      "analysis_references": {},
+      "analysis_material_version": "d2174545257f6e6f4916dfd1e14952382d3b82e59d4fe244a6115e1cab244d3d",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "a7848010b80b",
+        "state": "awaiting_fulltext",
+        "updated_at": "2026-12-02T03:02:44.519346+00:00",
+        "basis": "abstract",
+        "article_state": "complete",
+        "article_stage": "",
+        "reason": "network",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -563,7 +786,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Multimodal large language models (MLLMs) are increasingly deployed in real-world, agentic settings where outputs must not only be correct, but also conform to pre-defined data schemas. Despite recent progress in structured generation in textual domain, there is still no benchmark that systematically evaluates schema-grounded information extraction and reasoning over visual inputs. In this work, we conduct a comprehensive study of visual structural output capabilities for MLLMs with our carefully designed SO-BENCH benchmark. Covering four visual domains, including UI screens, natural images, do…",
+      "summary": "【摘要】论文关注多模态大语言模型在视觉输入下生成符合预定义数据模式的结构化输出能力。作者提出 SO-BENCH，覆盖界面截图、自然图像、文档和图表四类视觉场景；基准包含超过 6.5K 个 JSON 模式和 1.8K 个人工核验质量的图像—模式对。摘要报告，开源及前沿专有模型在输出准确性和模式合规性方面仍有差距，训练实验则显著改善了模型的结构化输出能力。由于本次仅提供摘要，具体评测指标、训练方式和结果数值尚无法核对。[摘要]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -623,11 +846,151 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议将其作为多模态视觉信息抽取与 JSON 结构化输出评测的候选阅读材料：摘要给出了基准构成、模型评测及训练实验方向。不过，当前未说明研究方向标签的具体含义，尚不能确认与给定方向的匹配程度。[摘要]",
+      "deep_read": {
+        "problem": "【摘要】论文关注智能体实际应用中的一个要求：模型输出不仅要正确，还须符合“pre-defined data schemas”。作者指出，针对视觉输入、系统评估模式约束下信息抽取和推理的基准仍有缺口。摘要未进一步说明其与已有视觉评测的具体边界。[摘要]",
+        "method": "【摘要】作者构建 SO-BENCH，覆盖 UI 界面、自然图像、文档和图表，使用超过 6.5K 个 JSON 模式及 1.8K 个人工核验质量的图像—模式对，并评测开源和前沿专有模型。摘要未交代数据构造流程、评分指标或训练细节。[摘要]",
+        "innovation": "【摘要】作者提出以视觉输入和数据模式共同约束的信息抽取与推理基准，而非只讨论文本领域的结构化生成；其覆盖四种视觉域和多样化 JSON 模式。解读：这为考察视觉理解与输出结构要求的结合提供了评测材料，但具体新颖性仍需与相关工作比较。[摘要]",
+        "findings": "【摘要】基准实验显示，被测模型在产生准确且符合模式的输出方面仍存在持续差距；作者还报告，训练实验在很大程度上改善了结构化输出能力。摘要没有提供各模型得分、改进幅度或统计检验，因此无法比较具体模型或量化训练收益。[摘要]",
+        "limitations": "【摘要】本次资料仅有摘要，不能据此核查任务划分、样本来源、人工核验标准、模型名单和评测指标，也无法判断训练结果的稳定性或泛化范围。解读：这些是当前证据的限制，并非已被论文证明存在的缺陷；论文自身讨论的局限在摘要中未说明。[摘要]",
+        "connection": "【解读】若智能运维系统需要从设备界面、文档或图表中提取信息并写入固定数据结构，本研究的视觉输入与模式合规评测思路可能具有参考价值。摘要未直接涉及运维、结构设计或可靠性任务，也未证明其基准能够评估这些领域的实际表现。[摘要]",
+        "next_steps": "【建议】后续可查阅论文全文，核对图像—模式对的构造、评分方式、训练配置及分领域结果，再判断是否适合迁移到目标任务。若研究涉及智能运维，可另行设计领域数据验证输出准确性与模式合规性；这属于研究建议，并非作者已报告的实验。[摘要]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "SO-Bench：多模态大语言模型结构化输出评测",
+      "analysis_basis": "abstract",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Feng_SO-Bench_A_Structural_Output_Evaluation_of_Multimodal_LLM_CVPR_2026_paper.html"
+      ],
+      "analyzed_at": "2026-12-02T03:29:10.447138+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "article": {
+        "version": 3,
+        "basis": "abstract",
+        "lead": "多模态大模型不仅要看懂图片，还要按预先定义的数据模式输出正确结果。SO-BENCH 聚焦这一要求，为理解模型的视觉结构化输出能力提供了评测视角。",
+        "sections": [
+          {
+            "id": "context",
+            "title": "看懂图像之后，还要符合输出模式",
+            "paragraphs": [
+              "多模态大语言模型正越来越多地用于真实世界的智能体场景。在这些场景中，回答内容正确只是要求之一，输出还需要符合预先定义的数据模式。",
+              "摘要指出，文本领域的结构化生成已有进展，但面向视觉输入、系统评估基于模式的信息提取与推理的基准仍有空缺。SO-BENCH 围绕这一问题展开研究。"
+            ]
+          },
+          {
+            "id": "method",
+            "title": "以图像和 JSON 模式构建基准",
+            "paragraphs": [
+              "SO-BENCH 覆盖 UI 屏幕、自然图像、文档和图表四类视觉领域，基于超过 6.5K 个多样化的 JSON 模式和 1.8K 个经过整理的图像—模式配对构建，配对质量经过人工验证。",
+              "研究者使用该基准评测开源模型和前沿专有模型；除基准评测外，还开展了训练实验。摘要没有进一步说明评测指标或训练方案。"
+            ]
+          },
+          {
+            "id": "findings",
+            "title": "准确性与模式合规性仍有差距",
+            "paragraphs": [
+              "基准评测显示，模型在生成既准确又符合模式要求的输出方面仍存在持续差距。这提示多模态结构化推理能力仍有提升空间。",
+              "摘要还报告，训练实验大幅提升了模型的结构化输出能力，但没有给出具体提升数值或不同模型的结果。研究者表示已公开该基准。"
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "摘要尚不能回答哪些评测细节",
+            "paragraphs": [
+              "摘要给出了模式和图像—模式配对的规模，但未说明图像的独立样本数量、各视觉领域的具体分布，也未列出参与评测的模型及其逐项比较结果。",
+              "人工验证的具体方式、训练与评测数据的关系，以及结果在其他场景中的验证范围，均无法仅凭摘要判断。这些是阅读完整论文时需要进一步核对的信息，并不意味着论文没有开展相关工作。"
+            ]
+          },
+          {
+            "id": "inspiration",
+            "title": "阅读启发：同时关注内容与结构",
+            "paragraphs": [
+              "阅读启发：对关注多模态大模型的读者，值得进一步了解 SO-BENCH 如何区分内容准确与模式合规，以及这两类要求如何体现在评测中。也可继续查阅训练实验的具体设置和结果，理解摘要所述提升的适用范围。"
+            ]
+          }
+        ],
+        "experiments": [],
+        "routes": [],
+        "diagrams": [
+          {
+            "kind": "study",
+            "basis": "abstract",
+            "title": "依据摘要整理的研究内容示意",
+            "description": "概括摘要明确陈述的基准构建、模型评测和训练实验；不表示评测与训练之间存在流程依赖。",
+            "nodes": [
+              {
+                "id": "a",
+                "stage": 0,
+                "label": "JSON 模式与图像—模式配对",
+                "detail": "涵盖四类视觉领域，配对质量经过人工验证"
+              },
+              {
+                "id": "b",
+                "stage": 1,
+                "label": "构建 SO-BENCH",
+                "detail": "用于研究多模态模型的视觉结构化输出能力"
+              },
+              {
+                "id": "c",
+                "stage": 2,
+                "label": "基准评测",
+                "detail": "评测开源模型和前沿专有模型"
+              },
+              {
+                "id": "d",
+                "stage": 0,
+                "label": "结构化输出能力研究",
+                "detail": "摘要还报告开展了训练实验"
+              },
+              {
+                "id": "e",
+                "stage": 1,
+                "label": "训练实验",
+                "detail": "摘要报告模型的结构化输出能力大幅提升"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "构建基准"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "label": "用于评测"
+              },
+              {
+                "from": "d",
+                "to": "e",
+                "label": "开展训练实验"
+              }
+            ]
+          }
+        ],
+        "figure_groups": []
+      },
+      "article_updated_at": "2026-12-02T04:44:39.386580+00:00",
+      "article_profile": "710432d76fef748c9f947fbc0a2da0f270fa758ccbf7864ee991253cf7268f38",
+      "analysis_references": {},
+      "analysis_material_version": "cc09da44e031e67bc7afd96b688781e3098c1ec33721705bd1795e7b9a188b05",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "3f4ab45ea79f",
+        "state": "awaiting_fulltext",
+        "updated_at": "2026-12-02T04:44:39.386580+00:00",
+        "basis": "abstract",
+        "article_state": "complete",
+        "article_stage": "",
+        "reason": "network",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -650,7 +1013,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Large Language Model (LLM) agentic systems solve complex tasks through coordinated workflows, but designing them remains labor-intensive. The Agentic Supernet paradigm automates this by optimizing a probabilistic architecture space, yet suffers from critical evaluation instabilities: absolute performance scores entangle architectural merit with query difficulty, while single-execution protocols capture execution randomness rather than true capability. These instabilities lead to unreliable search dynamics where simple queries inflate weak designs and challenging queries suppress strong ones.We…",
+      "summary": "【摘要】论文针对智能体架构搜索中，绝对评分混入查询难度、单次执行受到随机性干扰的问题，提出稳健架构自适应搜索方法RAAS。该方法通过相同查询下的候选架构组内比较获得质量信号，并汇总多次独立试验以降低执行方差。摘要称，六项基准实验中该方法优于强基线，其中HumanEval的pass@1由92.23%升至96.31%，MATH准确率由52.08%升至60.87%。但摘要未提供完整实验设置，具体适用范围仍需核查。[摘要]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -705,11 +1068,149 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "【摘要】如果关注智能体工作流的自动设计及其评估稳定性，值得阅读：论文将相同查询下的组内比较与多次独立试验结合，并报告了基准改进；但当前仅有摘要，尚不能判断实现细节和结果的普遍性。[摘要]",
+      "deep_read": {
+        "problem": "【摘要】论文关注大语言模型智能体系统的架构设计成本，以及概率架构空间搜索中的评估不稳定性。绝对性能分数会混合架构质量与查询难度，单次执行又可能反映随机性，使简单查询高估弱设计、困难查询压低强设计的评价。[摘要]",
+        "method": "【摘要】RAAS包含两项协同机制：上下文架构编排（CAO）让候选架构组回答相同查询，再通过组内比较得到上下文相关的质量信号；多次试验评估综合（MTAS）汇总多次独立试验的表现，以降低执行方差并估计能力。[摘要]",
+        "innovation": "【摘要】论文提出的特点是将查询条件一致的候选架构比较，与多次独立执行的结果汇总结合，用两类机制分别应对任务难度混杂和执行随机性。【解读】这一设计把评估信号的可靠性作为架构发现的重要环节；其相对既有方法的新颖程度仍需查阅全文。[摘要]",
+        "findings": "【摘要】作者称，覆盖数学推理、代码生成和一项多步工具使用任务的六项基准中，RAAS持续优于强基线，并保持实际效率。摘要报告HumanEval的pass@1从92.23%升至96.31%，MATH准确率从52.08%升至60.87%；其他基准的具体数值未列出。[摘要]",
+        "limitations": "【摘要】现有材料仅为摘要，未说明六项基准各自的完整结果、多次试验的次数、计算成本细节或统计检验方式，也未展开基线设置。【解读】因此，无法独立判断改进是否具有统计显著性，也不能仅凭摘要推断方法适用于所有智能体任务。[摘要]",
+        "connection": "【解读】若将智能运维流程视为由多个智能体协作完成的工作流，论文中的同查询比较和重复执行思路可能有助于评估候选流程的稳定性；它也可作为比较复杂系统设计方案的参考。但摘要未报告智能运维、工程结构设计或可靠性场景的实证结果。[摘要]",
+        "next_steps": "【建议】阅读全文时，可优先核查候选架构如何采样和更新、GRPO在搜索中的具体作用、独立试验次数，以及效率和基线的衡量方式。若面向智能运维迁移，可在相同故障任务上比较候选工作流并重复运行，但应另行验证成本与可靠性。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "RAAS：基于GRPO的大语言模型智能体系统架构搜索",
+      "analysis_basis": "abstract",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Yang_RAAS_LLM_Agentic_System_Architecture_Search_with_GRPO_CVPR_2026_paper.html"
+      ],
+      "analyzed_at": "2026-12-02T01:11:21.442346+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "article": {
+        "version": 3,
+        "basis": "abstract",
+        "lead": "大语言模型智能体可以通过协同工作流解决复杂任务，但自动搜索其架构时，如何公平、稳定地评价候选方案？RAAS 将关注点放在评估信号上，为理解智能体架构搜索提供了一个值得关注的视角。",
+        "sections": [
+          {
+            "id": "context",
+            "title": "架构搜索为何会被评估噪声干扰",
+            "paragraphs": [
+              "设计智能体工作流需要大量人工投入。Agentic Supernet 通过优化概率化的架构空间实现自动搜索，但摘要指出，其评估过程存在两类关键不稳定性。",
+              "绝对性能分数会把架构优劣与查询难度混在一起：简单查询可能抬高较弱设计的评价，困难查询则可能压低较强设计的评价。单次执行的结果还可能反映运行随机性，而非架构的真实能力。"
+            ]
+          },
+          {
+            "id": "method",
+            "title": "用同题比较与多次试验改善评价",
+            "paragraphs": [
+              "RAAS 即稳健架构自适应搜索，包含两个相互配合的机制。上下文架构编排（CAO）让一组候选架构回答相同查询，再通过组内比较形成考虑查询上下文的评价信号，以区分架构质量与任务难度。",
+              "多试验评估综合（MTAS）汇总多次独立试验的表现，以降低执行方差并估计架构能力。摘要认为，两种机制共同为架构发现提供更可靠的信号。"
+            ]
+          },
+          {
+            "id": "findings",
+            "title": "基准测试中的性能表现",
+            "paragraphs": [
+              "摘要报告，研究在六个基准上开展实验，涉及数学推理、代码生成及一个多步工具使用基准。RAAS 在这些测试中持续优于强基线，同时保持了实用效率。",
+              "其中，HumanEval 的 pass@1 从 92.23% 提升至 96.31%，MATH 的准确率从 52.08% 提升至 60.87%。这些结果支持在所研究场景中重视评估稳健性，但不宜直接外推到所有智能体任务。"
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "摘要尚未交代哪些比较细节",
+            "paragraphs": [
+              "摘要没有说明各基准的样本规模、强基线的具体构成，也没有给出独立试验次数、效率的具体指标或统计检验细节。因此，仅凭摘要难以判断比较设置和验证范围的充分程度；这不等于论文未开展相关分析。"
+            ]
+          },
+          {
+            "id": "inspiration",
+            "title": "阅读启发：先看评价信号，再看搜索结果",
+            "paragraphs": [
+              "阅读启发：评价智能体架构时，值得区分查询难度造成的差异与执行随机性造成的波动。进一步阅读可关注同题组内比较如何形成评价信号，以及多次试验的汇总方式和效率成本是否适用于目标任务。"
+            ]
+          }
+        ],
+        "experiments": [],
+        "routes": [],
+        "diagrams": [
+          {
+            "kind": "study",
+            "basis": "abstract",
+            "title": "依据摘要整理的 RAAS 评价过程",
+            "description": "示意图仅概括摘要明确描述的评价机制及其与架构发现的关系，不代表论文原图。",
+            "nodes": [
+              {
+                "id": "a",
+                "stage": 0,
+                "label": "候选架构组",
+                "detail": "一组候选架构接受评价"
+              },
+              {
+                "id": "b",
+                "stage": 1,
+                "label": "相同查询与组内比较",
+                "detail": "CAO 通过同题比较形成上下文相关的评价信号"
+              },
+              {
+                "id": "c",
+                "stage": 1,
+                "label": "多次独立试验",
+                "detail": "MTAS 汇总多次独立试验的表现"
+              },
+              {
+                "id": "d",
+                "stage": 2,
+                "label": "架构发现信号",
+                "detail": "两种机制共同为架构发现提供更可靠的信号"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "同题评价"
+              },
+              {
+                "from": "a",
+                "to": "c",
+                "label": "独立试验"
+              },
+              {
+                "from": "b",
+                "to": "d",
+                "label": "组内比较"
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "label": "汇总表现"
+              }
+            ]
+          }
+        ],
+        "figure_groups": []
+      },
+      "article_updated_at": "2026-12-02T01:13:03.094521+00:00",
+      "article_profile": "462edf8d904d375569d3d10abf7998a7449e0297744c2165daf60e5d1c02c5f3",
+      "analysis_references": {},
+      "analysis_material_version": "7e23f0e82bbea892eae42ec9774dd760b68610a14c453316c495e005687a1f2b",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "13953388241d",
+        "state": "awaiting_fulltext",
+        "updated_at": "2026-12-02T01:13:03.096530+00:00",
+        "basis": "abstract",
+        "article_state": "complete",
+        "article_stage": "",
+        "reason": "network",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     }
   ],
   "extended": [],
@@ -784,7 +1285,31 @@
       "method": "原文未提供摘要，基于标题生成",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "generative_design"
+      "recommended_direction": "generative_design",
+      "reading_status": {
+        "paper_id": "5046406259e3",
+        "state": "failed",
+        "updated_at": "2026-12-02T05:09:51.791427+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "total": 12,
+        "covered": 12,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "文字提取漏掉原页的在线发表日期：Published online: 30 November 2026；不影响方法或性能结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "正文所引文献的体素离散单元为 50³，提取文本写成“503”；该处描述既有研究，不是本文自身模型的单元尺度。"
+          }
+        ]
+      }
     },
     {
       "source": "Crossref",
@@ -1097,7 +1622,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Unifying image clustering across different clustering scenarios remains challenging due to fundamental gaps among tasks. We introduce a Guideline-Driven Image Clustering Agent, the first universal framework that bridges these gaps through textual guidelines. To incorporate complex guidelines without task-specific training, we propose Generative Concept Proxy Modeling, which generates guideline-aware embeddings via concept proxy extraction. For scenarios requiring automatic cluster discovery, we introduce LLM Traversal based on Minimum Spanning Tree that selectively applies LLM reasoning for co…",
+      "summary": "论文研究如何用自然语言指南统一不同图像聚类任务。方法先通过多模态模型生成突出指定属性的概念描述，再编码为指南相关嵌入；在簇数未知时，以密度聚类和最小生成树筛选候选簇对，交由大语言模型判断合并。[P2][P4] 实验覆盖通用、多视角、细粒度及长尾任务，部分结果显示合并可提高召回率，但并非所有配置均有提升，跨工业领域的效果仍待验证。[P5][P7][P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -1152,11 +1677,74 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注语言规则驱动的视觉分组和大模型推理成本控制的读者阅读；其方法链条与多任务实验较完整，但应核对细粒度结果及比较条件，不宜直接视为工业部署证据。",
+      "deep_read": {
+        "problem": "论文关注不同图像聚类任务之间的割裂：通用分类、细粒度区分、多视角准则和长尾分布往往需要不同方案。作者希望用文本指南表达单项或复合分组要求，同时减少针对新任务重新训练的需要。[P1][P2]",
+        "method": "生成式概念代理建模先让多模态模型提取指南相关属性描述，再通过指令感知模型编码。已知簇数时使用K-Means；未知时先用HDBSCAN，再按Ward距离构建最小生成树，由LLM选择性判断簇对合并。[P2][P4]",
+        "innovation": "作者将概念代理描述作为视觉输入与指南相关嵌入之间的中间环节，以突出目标属性；同时用最小生成树筛选待判断簇对并缓存拒绝结果，结合嵌入计算与语义推理。作者还构建了长尾商品聚类数据集ABO-LC。[P3][P4][P5]",
+        "findings": "已知簇数时，GCPM-G在ImageNet-10上的ACC为98.8%。ABO-LC上，GCPM-E经MST遍历后ARI由28.2升至51.5；ImageNet-10的BCubed召回率提高，同时精确率下降。作者据此认为方法能改善簇合并。[P6][P8]",
+        "limitations": "作者指出指南可能含糊，LLM也可能难辨细微差异。[P8] 表4中Stanford Dogs的一个配置经遍历后NMI下降，不能笼统认为所有配置均改善；正文还跨嵌入器比较了两个ARI数值。[P6][P7] 本资料未报告经原页核实的文件缺项。",
+        "connection": "解读：将自然语言指南转为视觉属性描述，可能为智能运维中的设备图像分组提供思路，尤其适用于分组准则变化或类别数量未知的情况。但论文所列实验并非工业可靠性验证，不能据此确认故障识别或结构设计效果。[P2][P5]",
+        "next_steps": "建议选取有专家标注的设备图像，以明确的运维规则构造聚类指南，分别测试已知和未知簇数；同时报告精确率、召回率、簇数与模型调用成本。还应检验指南歧义和长尾类别对结果的影响，再判断部署可行性。[P5][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "通过混合大语言模型智能体实现通用指南驱动图像聚类",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhong_Universal_Guideline-Driven_Image_Clustering_via_a_Hybrid_LLM_Agent_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-01T07:24:46.531630+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P2",
+          "P4"
+        ],
+        "innovation": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P8"
+        ],
+        "limitations": [
+          "P6",
+          "P7",
+          "P8"
+        ],
+        "connection": [
+          "P2",
+          "P5"
+        ],
+        "next_steps": [
+          "P5",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "9798e8af8e282ada708b650178e138bd5a4612e8f3e2dd8212bdf45a27e012e5",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "a821c9f9e324",
+        "state": "published",
+        "updated_at": "2026-12-01T07:24:46.559618+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 12,
+        "covered": 12,
+        "pdf_available": true,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -1183,7 +1771,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Cognitive science suggests that spatial ability develops progressively--from perception to reasoning and interaction. Yet in multimodal LLMs (MLLMs), this hierarchy remains poorly understood, as most studies focus on a narrow set of tasks. We introduce SpatialTree, a cognitive-science-inspired hierarchy that organizes spatial abilities into four levels: low-level perception (L1), mental mapping (L2), simulation (L3), and agentic competence (L4). Based on this taxonomy, we construct the first capability-centric hierarchical benchmark, thoroughly evaluating mainstream MLLMs across 27 sub-abiliti…",
+      "summary": "【摘要】论文借鉴认知科学，将多模态大语言模型的空间能力划分为感知、心理映射、模拟和智能体能力四个层级，并据此构建覆盖27项子能力的分层基准。[摘要] 作者报告，低层感知技能大体正交，高层技能相关性较强；定向监督微调呈现层内负迁移和跨层正迁移。针对强化学习中复杂推理与直觉感知的表现差异，论文提出抑制不必要思考的自动思考策略。当前仅有摘要，具体实验设置和结果幅度尚不可核对。",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -1238,11 +1826,147 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "【解读】建议关注多模态模型空间能力评测与能力迁移的读者优先阅读，但由于未提供具体研究方向及全文，不能确认其方向匹配度，也无法核验实验细节。[摘要]",
+      "deep_read": {
+        "problem": "【摘要】论文关注多模态大语言模型空间能力的层级结构：现有研究多聚焦范围较窄的任务，因此不同空间能力如何组织、关联及相互影响仍不清楚。作者以认知科学中能力渐进发展的观点作为研究切入点。[摘要]",
+        "method": "【摘要】作者提出四层空间能力分类：低层感知、心理映射、模拟和智能体能力，并据此构建覆盖27项子能力的分层基准。研究还使用定向监督微调考察迁移，以及强化学习和自动思考策略考察整体能力提升。[摘要]",
+        "innovation": "【摘要】论文提出以能力为中心的空间能力层级，并将评测、能力迁移和训练策略放在同一框架下考察。摘要称该基准是首个此类分层基准；【解读】这一首创性表述目前只能归于作者，尚无法独立核实。[摘要]",
+        "findings": "【摘要】作者报告低层感知技能大体正交，高层技能相关性较强；定向监督微调在低层内部出现负迁移，从低层到高层则有较强迁移。自动思考策略使强化学习在各层均有提升，但摘要未给出具体幅度。[摘要]",
+        "limitations": "【摘要】当前资料仅为摘要，未提供基准任务构成、受测模型、实验指标或结果数值，因此无法判断结论的统计稳健性和适用边界。摘要也未系统陈述研究局限；以上是现有证据的不足，并非作者明确报告的缺陷。[摘要]",
+        "connection": "【解读】分层评测和跨能力迁移的思路，可能为智能运维中涉及空间理解的任务设计评测维度提供参考；但摘要未研究智能运维、结构设计或可靠性，不能据此认定方法已在这些领域有效。[摘要]",
+        "next_steps": "【建议】取得全文后，可先核对27项子能力的定义、模型与指标，再检查迁移实验的设置和各层结果，特别是自动思考策略的适用条件。若考虑领域应用，应另行构建任务与验证方案，不能直接沿用摘要结论。[摘要]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "SpatialTree：多模态大语言模型的空间智能如何分支发展",
+      "analysis_basis": "abstract",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Xiao_SpatialTree_How_Spatial_Intelligence_Branches_Out_in_MLLMs_CVPR_2026_paper.html"
+      ],
+      "analyzed_at": "2026-12-02T02:36:56.773469+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "article": {
+        "version": 3,
+        "basis": "abstract",
+        "lead": "多模态大语言模型的空间能力并非单一技能：感知、推理与交互之间如何关联，训练又会带来怎样的迁移？SpatialTree 试图用分层评测回答这些问题，为理解和提升模型的空间能力提供一个概念验证框架。",
+        "sections": [
+          {
+            "id": "context",
+            "title": "从单项空间任务转向能力层级",
+            "paragraphs": [
+              "认知科学认为，空间能力会从感知逐步发展到推理和交互。但在多模态大语言模型中，由于多数研究聚焦范围较窄的任务，这种能力层级仍缺乏清晰认识。",
+              "SpatialTree 借鉴这一思路，将空间能力组织为低级感知、心智映射、模拟和智能体能力四个层级，分别记为 L1 至 L4。这样的划分旨在把不同任务放进共同的能力框架中考察。"
+            ]
+          },
+          {
+            "id": "method",
+            "title": "以能力分类构建分层评测",
+            "paragraphs": [
+              "研究基于上述分类构建以能力为中心的分层基准，对主流多模态大语言模型的 27 项子能力进行评测，并通过有针对性的监督微调考察能力之间的迁移。",
+              "在探索整体能力提升时，作者还研究了强化学习中的思考方式，并提出 auto-think 策略，以抑制不必要的思考。摘要未说明该策略的具体实现。"
+            ]
+          },
+          {
+            "id": "findings",
+            "title": "能力相关性与训练迁移并不相同",
+            "paragraphs": [
+              "评测显示，L1 技能之间大体正交，而更高层级的技能具有较强相关性，表明随着层级升高，能力之间的相互依赖增强。",
+              "监督微调呈现出另一种值得注意的关系：L1 内部出现负迁移，但从低层到高层存在较强的跨层迁移，并表现出明显的协同效应。因此，单项能力的提升与整个层级的变化不能简单等同。",
+              "摘要还报告，鼓励大量“思考”的直接强化学习方法并不可靠：它有助于复杂推理，却会损害直觉式感知。auto-think 抑制不必要的思考后，使强化学习在各层级均取得稳定的性能提升。"
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "摘要尚不足以判断验证边界",
+            "paragraphs": [
+              "摘要没有给出评测样本的构成与规模、具体模型名单、基线比较细节或结果数值，也未说明不同场景下的验证范围。因此，仅凭摘要无法判断各项结论对其他模型、任务或数据分布的适用程度。",
+              "摘要同样没有展开子能力的具体定义、监督微调配置和 auto-think 的实现细节。这些信息需要查阅论文相关部分后，才能进一步理解结果的适用条件。"
+            ]
+          },
+          {
+            "id": "inspiration",
+            "title": "阅读启发：关注空间能力的层级与代价",
+            "paragraphs": [
+              "阅读启发：评估多模态大模型时，可以留意不同空间能力是否被分别衡量，以及复杂推理的改善是否伴随感知能力的变化，而不只看汇总表现。",
+              "进一步阅读时，建议重点查看各层级及子能力的定义、迁移结果的比较方式，以及 auto-think 如何判断何时需要思考，从而理解摘要结论的具体边界。"
+            ]
+          }
+        ],
+        "experiments": [],
+        "routes": [],
+        "diagrams": [
+          {
+            "kind": "study",
+            "basis": "abstract",
+            "title": "依据摘要整理的 SpatialTree 研究过程",
+            "description": "仅概括摘要明确陈述的分类、评测与能力提升环节，不代表论文原图。",
+            "nodes": [
+              {
+                "id": "a",
+                "stage": 0,
+                "label": "空间能力分层",
+                "detail": "将空间能力组织为从 L1 到 L4 的四个层级"
+              },
+              {
+                "id": "b",
+                "stage": 1,
+                "label": "构建分层基准",
+                "detail": "基于能力分类评测主流多模态大语言模型"
+              },
+              {
+                "id": "c",
+                "stage": 2,
+                "label": "监督微调",
+                "detail": "通过有针对性的微调考察能力迁移"
+              },
+              {
+                "id": "d",
+                "stage": 2,
+                "label": "强化学习与 auto-think",
+                "detail": "探索抑制不必要思考的整体能力提升策略"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "基于分类"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "label": "考察迁移"
+              },
+              {
+                "from": "b",
+                "to": "d",
+                "label": "探索能力提升"
+              }
+            ]
+          }
+        ],
+        "figure_groups": []
+      },
+      "article_updated_at": "2026-12-02T03:02:44.518336+00:00",
+      "article_profile": "208825189b8d37cece2e4cc327922e594c619cc0c0ade2ab85d559414899e02e",
+      "analysis_references": {},
+      "analysis_material_version": "d2174545257f6e6f4916dfd1e14952382d3b82e59d4fe244a6115e1cab244d3d",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "a7848010b80b",
+        "state": "awaiting_fulltext",
+        "updated_at": "2026-12-02T03:02:44.519346+00:00",
+        "basis": "abstract",
+        "article_state": "complete",
+        "article_stage": "",
+        "reason": "network",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -1273,7 +1997,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Multimodal large language models (MLLMs) are increasingly deployed in real-world, agentic settings where outputs must not only be correct, but also conform to pre-defined data schemas. Despite recent progress in structured generation in textual domain, there is still no benchmark that systematically evaluates schema-grounded information extraction and reasoning over visual inputs. In this work, we conduct a comprehensive study of visual structural output capabilities for MLLMs with our carefully designed SO-BENCH benchmark. Covering four visual domains, including UI screens, natural images, do…",
+      "summary": "【摘要】论文关注多模态大语言模型在视觉输入下生成符合预定义数据模式的结构化输出能力。作者提出 SO-BENCH，覆盖界面截图、自然图像、文档和图表四类视觉场景；基准包含超过 6.5K 个 JSON 模式和 1.8K 个人工核验质量的图像—模式对。摘要报告，开源及前沿专有模型在输出准确性和模式合规性方面仍有差距，训练实验则显著改善了模型的结构化输出能力。由于本次仅提供摘要，具体评测指标、训练方式和结果数值尚无法核对。[摘要]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -1333,11 +2057,151 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议将其作为多模态视觉信息抽取与 JSON 结构化输出评测的候选阅读材料：摘要给出了基准构成、模型评测及训练实验方向。不过，当前未说明研究方向标签的具体含义，尚不能确认与给定方向的匹配程度。[摘要]",
+      "deep_read": {
+        "problem": "【摘要】论文关注智能体实际应用中的一个要求：模型输出不仅要正确，还须符合“pre-defined data schemas”。作者指出，针对视觉输入、系统评估模式约束下信息抽取和推理的基准仍有缺口。摘要未进一步说明其与已有视觉评测的具体边界。[摘要]",
+        "method": "【摘要】作者构建 SO-BENCH，覆盖 UI 界面、自然图像、文档和图表，使用超过 6.5K 个 JSON 模式及 1.8K 个人工核验质量的图像—模式对，并评测开源和前沿专有模型。摘要未交代数据构造流程、评分指标或训练细节。[摘要]",
+        "innovation": "【摘要】作者提出以视觉输入和数据模式共同约束的信息抽取与推理基准，而非只讨论文本领域的结构化生成；其覆盖四种视觉域和多样化 JSON 模式。解读：这为考察视觉理解与输出结构要求的结合提供了评测材料，但具体新颖性仍需与相关工作比较。[摘要]",
+        "findings": "【摘要】基准实验显示，被测模型在产生准确且符合模式的输出方面仍存在持续差距；作者还报告，训练实验在很大程度上改善了结构化输出能力。摘要没有提供各模型得分、改进幅度或统计检验，因此无法比较具体模型或量化训练收益。[摘要]",
+        "limitations": "【摘要】本次资料仅有摘要，不能据此核查任务划分、样本来源、人工核验标准、模型名单和评测指标，也无法判断训练结果的稳定性或泛化范围。解读：这些是当前证据的限制，并非已被论文证明存在的缺陷；论文自身讨论的局限在摘要中未说明。[摘要]",
+        "connection": "【解读】若智能运维系统需要从设备界面、文档或图表中提取信息并写入固定数据结构，本研究的视觉输入与模式合规评测思路可能具有参考价值。摘要未直接涉及运维、结构设计或可靠性任务，也未证明其基准能够评估这些领域的实际表现。[摘要]",
+        "next_steps": "【建议】后续可查阅论文全文，核对图像—模式对的构造、评分方式、训练配置及分领域结果，再判断是否适合迁移到目标任务。若研究涉及智能运维，可另行设计领域数据验证输出准确性与模式合规性；这属于研究建议，并非作者已报告的实验。[摘要]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "SO-Bench：多模态大语言模型结构化输出评测",
+      "analysis_basis": "abstract",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Feng_SO-Bench_A_Structural_Output_Evaluation_of_Multimodal_LLM_CVPR_2026_paper.html"
+      ],
+      "analyzed_at": "2026-12-02T03:29:10.447138+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "article": {
+        "version": 3,
+        "basis": "abstract",
+        "lead": "多模态大模型不仅要看懂图片，还要按预先定义的数据模式输出正确结果。SO-BENCH 聚焦这一要求，为理解模型的视觉结构化输出能力提供了评测视角。",
+        "sections": [
+          {
+            "id": "context",
+            "title": "看懂图像之后，还要符合输出模式",
+            "paragraphs": [
+              "多模态大语言模型正越来越多地用于真实世界的智能体场景。在这些场景中，回答内容正确只是要求之一，输出还需要符合预先定义的数据模式。",
+              "摘要指出，文本领域的结构化生成已有进展，但面向视觉输入、系统评估基于模式的信息提取与推理的基准仍有空缺。SO-BENCH 围绕这一问题展开研究。"
+            ]
+          },
+          {
+            "id": "method",
+            "title": "以图像和 JSON 模式构建基准",
+            "paragraphs": [
+              "SO-BENCH 覆盖 UI 屏幕、自然图像、文档和图表四类视觉领域，基于超过 6.5K 个多样化的 JSON 模式和 1.8K 个经过整理的图像—模式配对构建，配对质量经过人工验证。",
+              "研究者使用该基准评测开源模型和前沿专有模型；除基准评测外，还开展了训练实验。摘要没有进一步说明评测指标或训练方案。"
+            ]
+          },
+          {
+            "id": "findings",
+            "title": "准确性与模式合规性仍有差距",
+            "paragraphs": [
+              "基准评测显示，模型在生成既准确又符合模式要求的输出方面仍存在持续差距。这提示多模态结构化推理能力仍有提升空间。",
+              "摘要还报告，训练实验大幅提升了模型的结构化输出能力，但没有给出具体提升数值或不同模型的结果。研究者表示已公开该基准。"
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "摘要尚不能回答哪些评测细节",
+            "paragraphs": [
+              "摘要给出了模式和图像—模式配对的规模，但未说明图像的独立样本数量、各视觉领域的具体分布，也未列出参与评测的模型及其逐项比较结果。",
+              "人工验证的具体方式、训练与评测数据的关系，以及结果在其他场景中的验证范围，均无法仅凭摘要判断。这些是阅读完整论文时需要进一步核对的信息，并不意味着论文没有开展相关工作。"
+            ]
+          },
+          {
+            "id": "inspiration",
+            "title": "阅读启发：同时关注内容与结构",
+            "paragraphs": [
+              "阅读启发：对关注多模态大模型的读者，值得进一步了解 SO-BENCH 如何区分内容准确与模式合规，以及这两类要求如何体现在评测中。也可继续查阅训练实验的具体设置和结果，理解摘要所述提升的适用范围。"
+            ]
+          }
+        ],
+        "experiments": [],
+        "routes": [],
+        "diagrams": [
+          {
+            "kind": "study",
+            "basis": "abstract",
+            "title": "依据摘要整理的研究内容示意",
+            "description": "概括摘要明确陈述的基准构建、模型评测和训练实验；不表示评测与训练之间存在流程依赖。",
+            "nodes": [
+              {
+                "id": "a",
+                "stage": 0,
+                "label": "JSON 模式与图像—模式配对",
+                "detail": "涵盖四类视觉领域，配对质量经过人工验证"
+              },
+              {
+                "id": "b",
+                "stage": 1,
+                "label": "构建 SO-BENCH",
+                "detail": "用于研究多模态模型的视觉结构化输出能力"
+              },
+              {
+                "id": "c",
+                "stage": 2,
+                "label": "基准评测",
+                "detail": "评测开源模型和前沿专有模型"
+              },
+              {
+                "id": "d",
+                "stage": 0,
+                "label": "结构化输出能力研究",
+                "detail": "摘要还报告开展了训练实验"
+              },
+              {
+                "id": "e",
+                "stage": 1,
+                "label": "训练实验",
+                "detail": "摘要报告模型的结构化输出能力大幅提升"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "构建基准"
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "label": "用于评测"
+              },
+              {
+                "from": "d",
+                "to": "e",
+                "label": "开展训练实验"
+              }
+            ]
+          }
+        ],
+        "figure_groups": []
+      },
+      "article_updated_at": "2026-12-02T04:44:39.386580+00:00",
+      "article_profile": "710432d76fef748c9f947fbc0a2da0f270fa758ccbf7864ee991253cf7268f38",
+      "analysis_references": {},
+      "analysis_material_version": "cc09da44e031e67bc7afd96b688781e3098c1ec33721705bd1795e7b9a188b05",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "3f4ab45ea79f",
+        "state": "awaiting_fulltext",
+        "updated_at": "2026-12-02T04:44:39.386580+00:00",
+        "basis": "abstract",
+        "article_state": "complete",
+        "article_stage": "",
+        "reason": "network",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -1360,7 +2224,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Large Language Model (LLM) agentic systems solve complex tasks through coordinated workflows, but designing them remains labor-intensive. The Agentic Supernet paradigm automates this by optimizing a probabilistic architecture space, yet suffers from critical evaluation instabilities: absolute performance scores entangle architectural merit with query difficulty, while single-execution protocols capture execution randomness rather than true capability. These instabilities lead to unreliable search dynamics where simple queries inflate weak designs and challenging queries suppress strong ones.We…",
+      "summary": "【摘要】论文针对智能体架构搜索中，绝对评分混入查询难度、单次执行受到随机性干扰的问题，提出稳健架构自适应搜索方法RAAS。该方法通过相同查询下的候选架构组内比较获得质量信号，并汇总多次独立试验以降低执行方差。摘要称，六项基准实验中该方法优于强基线，其中HumanEval的pass@1由92.23%升至96.31%，MATH准确率由52.08%升至60.87%。但摘要未提供完整实验设置，具体适用范围仍需核查。[摘要]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -1415,11 +2279,149 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "【摘要】如果关注智能体工作流的自动设计及其评估稳定性，值得阅读：论文将相同查询下的组内比较与多次独立试验结合，并报告了基准改进；但当前仅有摘要，尚不能判断实现细节和结果的普遍性。[摘要]",
+      "deep_read": {
+        "problem": "【摘要】论文关注大语言模型智能体系统的架构设计成本，以及概率架构空间搜索中的评估不稳定性。绝对性能分数会混合架构质量与查询难度，单次执行又可能反映随机性，使简单查询高估弱设计、困难查询压低强设计的评价。[摘要]",
+        "method": "【摘要】RAAS包含两项协同机制：上下文架构编排（CAO）让候选架构组回答相同查询，再通过组内比较得到上下文相关的质量信号；多次试验评估综合（MTAS）汇总多次独立试验的表现，以降低执行方差并估计能力。[摘要]",
+        "innovation": "【摘要】论文提出的特点是将查询条件一致的候选架构比较，与多次独立执行的结果汇总结合，用两类机制分别应对任务难度混杂和执行随机性。【解读】这一设计把评估信号的可靠性作为架构发现的重要环节；其相对既有方法的新颖程度仍需查阅全文。[摘要]",
+        "findings": "【摘要】作者称，覆盖数学推理、代码生成和一项多步工具使用任务的六项基准中，RAAS持续优于强基线，并保持实际效率。摘要报告HumanEval的pass@1从92.23%升至96.31%，MATH准确率从52.08%升至60.87%；其他基准的具体数值未列出。[摘要]",
+        "limitations": "【摘要】现有材料仅为摘要，未说明六项基准各自的完整结果、多次试验的次数、计算成本细节或统计检验方式，也未展开基线设置。【解读】因此，无法独立判断改进是否具有统计显著性，也不能仅凭摘要推断方法适用于所有智能体任务。[摘要]",
+        "connection": "【解读】若将智能运维流程视为由多个智能体协作完成的工作流，论文中的同查询比较和重复执行思路可能有助于评估候选流程的稳定性；它也可作为比较复杂系统设计方案的参考。但摘要未报告智能运维、工程结构设计或可靠性场景的实证结果。[摘要]",
+        "next_steps": "【建议】阅读全文时，可优先核查候选架构如何采样和更新、GRPO在搜索中的具体作用、独立试验次数，以及效率和基线的衡量方式。若面向智能运维迁移，可在相同故障任务上比较候选工作流并重复运行，但应另行验证成本与可靠性。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "RAAS：基于GRPO的大语言模型智能体系统架构搜索",
+      "analysis_basis": "abstract",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/html/Yang_RAAS_LLM_Agentic_System_Architecture_Search_with_GRPO_CVPR_2026_paper.html"
+      ],
+      "analyzed_at": "2026-12-02T01:11:21.442346+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "article": {
+        "version": 3,
+        "basis": "abstract",
+        "lead": "大语言模型智能体可以通过协同工作流解决复杂任务，但自动搜索其架构时，如何公平、稳定地评价候选方案？RAAS 将关注点放在评估信号上，为理解智能体架构搜索提供了一个值得关注的视角。",
+        "sections": [
+          {
+            "id": "context",
+            "title": "架构搜索为何会被评估噪声干扰",
+            "paragraphs": [
+              "设计智能体工作流需要大量人工投入。Agentic Supernet 通过优化概率化的架构空间实现自动搜索，但摘要指出，其评估过程存在两类关键不稳定性。",
+              "绝对性能分数会把架构优劣与查询难度混在一起：简单查询可能抬高较弱设计的评价，困难查询则可能压低较强设计的评价。单次执行的结果还可能反映运行随机性，而非架构的真实能力。"
+            ]
+          },
+          {
+            "id": "method",
+            "title": "用同题比较与多次试验改善评价",
+            "paragraphs": [
+              "RAAS 即稳健架构自适应搜索，包含两个相互配合的机制。上下文架构编排（CAO）让一组候选架构回答相同查询，再通过组内比较形成考虑查询上下文的评价信号，以区分架构质量与任务难度。",
+              "多试验评估综合（MTAS）汇总多次独立试验的表现，以降低执行方差并估计架构能力。摘要认为，两种机制共同为架构发现提供更可靠的信号。"
+            ]
+          },
+          {
+            "id": "findings",
+            "title": "基准测试中的性能表现",
+            "paragraphs": [
+              "摘要报告，研究在六个基准上开展实验，涉及数学推理、代码生成及一个多步工具使用基准。RAAS 在这些测试中持续优于强基线，同时保持了实用效率。",
+              "其中，HumanEval 的 pass@1 从 92.23% 提升至 96.31%，MATH 的准确率从 52.08% 提升至 60.87%。这些结果支持在所研究场景中重视评估稳健性，但不宜直接外推到所有智能体任务。"
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "摘要尚未交代哪些比较细节",
+            "paragraphs": [
+              "摘要没有说明各基准的样本规模、强基线的具体构成，也没有给出独立试验次数、效率的具体指标或统计检验细节。因此，仅凭摘要难以判断比较设置和验证范围的充分程度；这不等于论文未开展相关分析。"
+            ]
+          },
+          {
+            "id": "inspiration",
+            "title": "阅读启发：先看评价信号，再看搜索结果",
+            "paragraphs": [
+              "阅读启发：评价智能体架构时，值得区分查询难度造成的差异与执行随机性造成的波动。进一步阅读可关注同题组内比较如何形成评价信号，以及多次试验的汇总方式和效率成本是否适用于目标任务。"
+            ]
+          }
+        ],
+        "experiments": [],
+        "routes": [],
+        "diagrams": [
+          {
+            "kind": "study",
+            "basis": "abstract",
+            "title": "依据摘要整理的 RAAS 评价过程",
+            "description": "示意图仅概括摘要明确描述的评价机制及其与架构发现的关系，不代表论文原图。",
+            "nodes": [
+              {
+                "id": "a",
+                "stage": 0,
+                "label": "候选架构组",
+                "detail": "一组候选架构接受评价"
+              },
+              {
+                "id": "b",
+                "stage": 1,
+                "label": "相同查询与组内比较",
+                "detail": "CAO 通过同题比较形成上下文相关的评价信号"
+              },
+              {
+                "id": "c",
+                "stage": 1,
+                "label": "多次独立试验",
+                "detail": "MTAS 汇总多次独立试验的表现"
+              },
+              {
+                "id": "d",
+                "stage": 2,
+                "label": "架构发现信号",
+                "detail": "两种机制共同为架构发现提供更可靠的信号"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "同题评价"
+              },
+              {
+                "from": "a",
+                "to": "c",
+                "label": "独立试验"
+              },
+              {
+                "from": "b",
+                "to": "d",
+                "label": "组内比较"
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "label": "汇总表现"
+              }
+            ]
+          }
+        ],
+        "figure_groups": []
+      },
+      "article_updated_at": "2026-12-02T01:13:03.094521+00:00",
+      "article_profile": "462edf8d904d375569d3d10abf7998a7449e0297744c2165daf60e5d1c02c5f3",
+      "analysis_references": {},
+      "analysis_material_version": "7e23f0e82bbea892eae42ec9774dd760b68610a14c453316c495e005687a1f2b",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "13953388241d",
+        "state": "awaiting_fulltext",
+        "updated_at": "2026-12-02T01:13:03.096530+00:00",
+        "basis": "abstract",
+        "article_state": "complete",
+        "article_stage": "",
+        "reason": "network",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     }
   ],
   "source_status": {
@@ -2241,13 +3243,13 @@
     "unavailable": 46
   },
   "analysis_status": {
-    "ready_core": 1,
+    "ready_core": 5,
     "target_core": 6,
     "ready_extended": 0,
     "target_extended": 0,
     "llm_configured": false,
     "llm_attempts": 0,
-    "pending": 5
+    "pending": 1
   },
   "edition": {
     "id": "46571749646",

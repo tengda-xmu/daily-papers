@@ -531,16 +531,33 @@
       "analysis_issues": [],
       "reading_status": {
         "paper_id": "a366c01ef5c9",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-28T23:22:14.280209+00:00",
-        "basis": "abstract",
+        "state": "retry",
+        "updated_at": "2026-12-02T06:55:48.875773+00:00",
+        "basis": "full_text",
         "article_state": "failed",
         "article_stage": "writing",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
-        "issues": []
+        "reason": "",
+        "next_retry_at": "2026-12-02T07:00:48.875773+00:00",
+        "total": 16,
+        "covered": 14,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "source_defect",
+            "page": "P8",
+            "detail": "图3图注称包含图像相似度的上方两个面板及底部可读性面板，但原页仅显示一个可读性柱状图，未见所述两个图像相似度面板。图3中对应的图像相似度成对比较无法从该页核对；不影响阅读表3所列平均相似度及表4的可读性计数。"
+          },
+          {
+            "kind": "unreadable",
+            "page": "P15",
+            "detail": "图5、图6和图7的部分示例节点及连线标签在细读截图中仍过小或模糊，无法可靠识别。图注和总体布局可读，但不能逐项核对示例语义及修复前后的全部细节。"
+          },
+          {
+            "kind": "unreadable",
+            "page": "P16",
+            "detail": "图8中各方法输出缩略图的部分节点、公式和连线标签过小或模糊，细读截图仍不足以可靠识别；因此无法逐项核验各输出的语义内容及局部可读性缺陷。方法行、黑叉和图注可读。"
+          }
+        ]
       }
     },
     {
@@ -765,15 +782,17 @@
       "analysis_issues": [],
       "reading_status": {
         "paper_id": "1fd0ac39303b",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-28T23:36:13.119417+00:00",
-        "basis": "abstract",
+        "state": "retry",
+        "updated_at": "2026-12-02T10:30:30.769395+00:00",
+        "basis": "full_text",
         "article_state": "complete",
         "article_stage": "",
-        "reason": "network",
-        "total": 0,
+        "reason": "",
+        "error_code": "codex_connection",
+        "next_retry_at": "2026-12-02T10:35:30.769395+00:00",
+        "total": 47,
         "covered": 0,
-        "pdf_available": false,
+        "pdf_available": true,
         "issues": []
       }
     },
@@ -807,7 +826,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "【摘要】论文研究大语言模型智能体能否判断上游依赖中的已知漏洞是否影响下游项目。作者提出 VEX-Bench，收集 75 个由安全专家标注的 GitHub 真实案例，覆盖 Python、Java 和 Go，并在三种智能体运行框架下评测九个模型。摘要报告，部分模型的二元漏洞状态分类 F1 约为 80%，但细粒度理由分类仍更具挑战。当前仅依据摘要，无法核查数据划分、标注细节及完整实验结果。[摘要]",
+      "summary": "本文研究如何判断上游依赖中的已知漏洞是否真正影响下游项目，构建了包含75个真实案例的VEX-Bench，并对9种模型与智能体框架配置进行评估。任务要求结合外部漏洞信息和项目代码，输出受影响状态及细粒度理由。结果显示，模型的状态分类表现普遍好于理由分类；作者同时分析了成本、语言、仓库规模和框架的影响，并指出静态证据、类别覆盖与单标签评价的局限。[P1][P3][P6][P9]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -868,24 +887,24 @@
       ],
       "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "推荐关注软件供应链安全或智能体安全评测的读者阅读：该研究提供真实案例基准，并区分状态判断与理由识别，可作为研究漏洞告警研判能力的参考。[摘要] 但给定资料未解释研究方向标签，不能确认与用户具体方向的契合程度。",
+      "recommendation": "推荐关注软件供应链安全、漏洞分诊和智能体可靠性评测的读者重点阅读：论文提供真实案例、人工标注流程、传统工具基线及细粒度错误分析，但其结果不宜直接外推到所有部署环境。[P4][P7][P8][P9]",
       "deep_read": {
-        "problem": "【摘要】现有依赖漏洞告警可能因粗粒度匹配产生大量误报，安全分析人员需要逐案判断漏洞是否真正可利用。论文关注的关键问题是：上游依赖中的已知漏洞，是否能在具体下游项目中被利用，而不是发现未知漏洞。[摘要]",
-        "method": "【摘要】作者提出 VEX-Bench，从 GitHub 挖掘 75 个真实案例，由安全专家标注，覆盖 Python、Java 和 Go；评测涉及九个模型和三种智能体运行框架。摘要未交代案例筛选、标注流程及评测实现细节，暂无法判断其具体设计。[摘要]",
-        "innovation": "【摘要】论文将评测重点放在跨仓库推理：判断已知上游漏洞在下游项目中的可利用性，并考察细粒度理由分类。摘要称该基准为这一任务上的首个基准；【解读】这一首创性主张尚不能仅凭所给摘要独立核实。[摘要]",
-        "findings": "【摘要】GPT-5.5 和 Claude Opus 4.6 在二元漏洞状态分类上的 F1 约为 80%；在细粒度理由分类上，仅 GPT-5.5 的 macro-F1 超过 70%。作者据此指出，从二元判断走向具体可利用性理由识别仍有挑战。[摘要]",
-        "limitations": "【摘要】可见证据限于 75 个案例、三种语言及所报告的模型和框架；摘要没有提供数据划分、各类别分布、标注一致性或误差分析。【解读】因此暂不能判断结果对其他语言、项目或真实运维流程的适用程度，也不能将未报告事项视为实验缺陷。[摘要]",
-        "connection": "【解读】该任务与智能运维中的依赖漏洞告警分诊、可靠性风险识别存在联系：系统不仅要判断风险状态，还需给出可供核查的理由。摘要并未研究结构设计，也未报告部署后的人力节省或可靠性收益，不能直接推断实际效果。[摘要]",
-        "next_steps": "【建议】若将其用于研究，可先查阅完整论文与公开数据，核对案例构成、标注标准及评测流程，再分析智能体的判断理由能否被安全人员复核。进一步研究可考察不同项目环境下的告警分诊表现；这些是研究设想，并非作者已验证的结论。"
+        "problem": "传统依赖扫描主要依据包名和版本匹配，容易将存在漏洞依赖误判为项目实际受影响。本文关注的不是发现未知漏洞，而是结合上游已知漏洞证据与下游代码，判断漏洞能否在特定项目中被利用；仅有调用可达性也不足以排除配置和环境限制。[P1][P2]",
+        "method": "作者从GitHub挖掘候选案例，经规则过滤和安全人员标注，形成涵盖三种语言、75个案例的基准。智能体获得项目代码和CVE编号，自行检索外部信息并定位代码路径，输出状态、理由及推理；评估同时采用状态分类和细粒度理由指标。[P3][P4][P6]",
+        "innovation": "论文将跨仓库的依赖漏洞可利用性判断组织为可评测任务，并在二分类之外区分代码不存在、代码不可达、所需配置及所需环境四类理由。其任务不提供预选漏洞文件或预计算调用图切片，以考察智能体独立整合漏洞与项目证据的能力。[P3][P12]",
+        "findings": "三次运行的结果显示，GPT-5.5状态准确率为89.3%，理由分类macro-F1为73.5%；Claude Opus 4.6状态F1为81.6%。全部九种配置的理由准确率都低于状态准确率。作者据此认为，只报告受影响与否会掩盖细粒度分析的不足。[P6]",
+        "limitations": "作者指出，基准仅有75例，部分理由类别样本稀少，且未覆盖JavaScript等生态；单标签优先规则可能遗漏其他有效解释。静态仓库快照也无法完全反映动态输入和部署环境。给定阅读笔记未报告经原页核实的原文件缺项，因此无可列明的缺失公式及影响。[P8][P9]",
+        "connection": "解读：对智能运维和软件可靠性研究，论文可作为依赖风险分诊的评测参照，启发研究者分别检查依赖、调用路径、配置和环境，并保留判断证据。本文并未验证该方法在实际运维系统中的效果，也未涉及结构设计，因此不宜将其结论直接推广到这些场景。[P3][P9][P12]",
+        "next_steps": "建议在后续研究中扩充语言生态与少数类别样本，并探索允许多个有证据支持的理由并存的评价方式，以减少单标签规则造成的误判。还可结合实际部署信息检验静态判断的适用性，并共同报告推理成本、超时和理由质量；这些均是建议，不是作者已完成的实验。[P8][P9][P17]"
       },
       "recommended_direction": "direction_7a61b97a",
       "title_zh": "VEX-Bench：评测大语言模型智能体对软件供应链漏洞可利用性的判断能力",
-      "analysis_basis": "abstract",
+      "analysis_basis": "full_text",
       "analysis_kind": "model",
       "analysis_sources": [
-        "https://aclanthology.org/2026.emnlp-main.2615/"
+        "https://aclanthology.org/2026.emnlp-main.2615.pdf"
       ],
-      "analyzed_at": "2026-11-27T13:38:49.562852+00:00",
+      "analyzed_at": "2026-12-02T09:05:16.155750+00:00",
       "llm_model": "gpt-6.1-terra",
       "article": {
         "version": 3,
@@ -1000,20 +1019,51 @@
       },
       "article_updated_at": "2026-11-27T13:40:51.242177+00:00",
       "article_profile": "ff24d674b12a3cb95f4caa8951c00deda3f0bed43d738c5db1283812299adb7e",
-      "analysis_references": {},
-      "analysis_material_version": "2822522b4894ae8a14af2a01118f2a4cb9774ada7742a16c7dad2ffdd72ea8c8",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P6"
+        ],
+        "innovation": [
+          "P3",
+          "P12"
+        ],
+        "findings": [
+          "P6"
+        ],
+        "limitations": [
+          "P8",
+          "P9"
+        ],
+        "connection": [
+          "P3",
+          "P9",
+          "P12"
+        ],
+        "next_steps": [
+          "P8",
+          "P9",
+          "P17"
+        ]
+      },
+      "analysis_material_version": "319fe1c176dac3a83afae7e9cb5cda3ad465941f5f74bb1c9b14d885367ee921",
       "analysis_issues": [],
       "reading_status": {
         "paper_id": "8a09e096f8e0",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-28T23:29:11.325281+00:00",
-        "basis": "abstract",
-        "article_state": "complete",
-        "article_stage": "",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
+        "state": "published",
+        "updated_at": "2026-12-02T09:05:16.181069+00:00",
+        "basis": "full_text",
+        "article_state": "retry",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 17,
+        "covered": 17,
+        "pdf_available": true,
         "issues": []
       }
     }
@@ -1547,16 +1597,33 @@
       "analysis_issues": [],
       "reading_status": {
         "paper_id": "a366c01ef5c9",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-28T23:22:14.280209+00:00",
-        "basis": "abstract",
+        "state": "retry",
+        "updated_at": "2026-12-02T06:55:48.875773+00:00",
+        "basis": "full_text",
         "article_state": "failed",
         "article_stage": "writing",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
-        "issues": []
+        "reason": "",
+        "next_retry_at": "2026-12-02T07:00:48.875773+00:00",
+        "total": 16,
+        "covered": 14,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "source_defect",
+            "page": "P8",
+            "detail": "图3图注称包含图像相似度的上方两个面板及底部可读性面板，但原页仅显示一个可读性柱状图，未见所述两个图像相似度面板。图3中对应的图像相似度成对比较无法从该页核对；不影响阅读表3所列平均相似度及表4的可读性计数。"
+          },
+          {
+            "kind": "unreadable",
+            "page": "P15",
+            "detail": "图5、图6和图7的部分示例节点及连线标签在细读截图中仍过小或模糊，无法可靠识别。图注和总体布局可读，但不能逐项核对示例语义及修复前后的全部细节。"
+          },
+          {
+            "kind": "unreadable",
+            "page": "P16",
+            "detail": "图8中各方法输出缩略图的部分节点、公式和连线标签过小或模糊，细读截图仍不足以可靠识别；因此无法逐项核验各输出的语义内容及局部可读性缺陷。方法行、黑叉和图注可读。"
+          }
+        ]
       }
     },
     {
@@ -1781,15 +1848,17 @@
       "analysis_issues": [],
       "reading_status": {
         "paper_id": "1fd0ac39303b",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-28T23:36:13.119417+00:00",
-        "basis": "abstract",
+        "state": "retry",
+        "updated_at": "2026-12-02T10:30:30.769395+00:00",
+        "basis": "full_text",
         "article_state": "complete",
         "article_stage": "",
-        "reason": "network",
-        "total": 0,
+        "reason": "",
+        "error_code": "codex_connection",
+        "next_retry_at": "2026-12-02T10:35:30.769395+00:00",
+        "total": 47,
         "covered": 0,
-        "pdf_available": false,
+        "pdf_available": true,
         "issues": []
       }
     },
@@ -1823,7 +1892,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "【摘要】论文研究大语言模型智能体能否判断上游依赖中的已知漏洞是否影响下游项目。作者提出 VEX-Bench，收集 75 个由安全专家标注的 GitHub 真实案例，覆盖 Python、Java 和 Go，并在三种智能体运行框架下评测九个模型。摘要报告，部分模型的二元漏洞状态分类 F1 约为 80%，但细粒度理由分类仍更具挑战。当前仅依据摘要，无法核查数据划分、标注细节及完整实验结果。[摘要]",
+      "summary": "本文研究如何判断上游依赖中的已知漏洞是否真正影响下游项目，构建了包含75个真实案例的VEX-Bench，并对9种模型与智能体框架配置进行评估。任务要求结合外部漏洞信息和项目代码，输出受影响状态及细粒度理由。结果显示，模型的状态分类表现普遍好于理由分类；作者同时分析了成本、语言、仓库规模和框架的影响，并指出静态证据、类别覆盖与单标签评价的局限。[P1][P3][P6][P9]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -1884,24 +1953,24 @@
       ],
       "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "推荐关注软件供应链安全或智能体安全评测的读者阅读：该研究提供真实案例基准，并区分状态判断与理由识别，可作为研究漏洞告警研判能力的参考。[摘要] 但给定资料未解释研究方向标签，不能确认与用户具体方向的契合程度。",
+      "recommendation": "推荐关注软件供应链安全、漏洞分诊和智能体可靠性评测的读者重点阅读：论文提供真实案例、人工标注流程、传统工具基线及细粒度错误分析，但其结果不宜直接外推到所有部署环境。[P4][P7][P8][P9]",
       "deep_read": {
-        "problem": "【摘要】现有依赖漏洞告警可能因粗粒度匹配产生大量误报，安全分析人员需要逐案判断漏洞是否真正可利用。论文关注的关键问题是：上游依赖中的已知漏洞，是否能在具体下游项目中被利用，而不是发现未知漏洞。[摘要]",
-        "method": "【摘要】作者提出 VEX-Bench，从 GitHub 挖掘 75 个真实案例，由安全专家标注，覆盖 Python、Java 和 Go；评测涉及九个模型和三种智能体运行框架。摘要未交代案例筛选、标注流程及评测实现细节，暂无法判断其具体设计。[摘要]",
-        "innovation": "【摘要】论文将评测重点放在跨仓库推理：判断已知上游漏洞在下游项目中的可利用性，并考察细粒度理由分类。摘要称该基准为这一任务上的首个基准；【解读】这一首创性主张尚不能仅凭所给摘要独立核实。[摘要]",
-        "findings": "【摘要】GPT-5.5 和 Claude Opus 4.6 在二元漏洞状态分类上的 F1 约为 80%；在细粒度理由分类上，仅 GPT-5.5 的 macro-F1 超过 70%。作者据此指出，从二元判断走向具体可利用性理由识别仍有挑战。[摘要]",
-        "limitations": "【摘要】可见证据限于 75 个案例、三种语言及所报告的模型和框架；摘要没有提供数据划分、各类别分布、标注一致性或误差分析。【解读】因此暂不能判断结果对其他语言、项目或真实运维流程的适用程度，也不能将未报告事项视为实验缺陷。[摘要]",
-        "connection": "【解读】该任务与智能运维中的依赖漏洞告警分诊、可靠性风险识别存在联系：系统不仅要判断风险状态，还需给出可供核查的理由。摘要并未研究结构设计，也未报告部署后的人力节省或可靠性收益，不能直接推断实际效果。[摘要]",
-        "next_steps": "【建议】若将其用于研究，可先查阅完整论文与公开数据，核对案例构成、标注标准及评测流程，再分析智能体的判断理由能否被安全人员复核。进一步研究可考察不同项目环境下的告警分诊表现；这些是研究设想，并非作者已验证的结论。"
+        "problem": "传统依赖扫描主要依据包名和版本匹配，容易将存在漏洞依赖误判为项目实际受影响。本文关注的不是发现未知漏洞，而是结合上游已知漏洞证据与下游代码，判断漏洞能否在特定项目中被利用；仅有调用可达性也不足以排除配置和环境限制。[P1][P2]",
+        "method": "作者从GitHub挖掘候选案例，经规则过滤和安全人员标注，形成涵盖三种语言、75个案例的基准。智能体获得项目代码和CVE编号，自行检索外部信息并定位代码路径，输出状态、理由及推理；评估同时采用状态分类和细粒度理由指标。[P3][P4][P6]",
+        "innovation": "论文将跨仓库的依赖漏洞可利用性判断组织为可评测任务，并在二分类之外区分代码不存在、代码不可达、所需配置及所需环境四类理由。其任务不提供预选漏洞文件或预计算调用图切片，以考察智能体独立整合漏洞与项目证据的能力。[P3][P12]",
+        "findings": "三次运行的结果显示，GPT-5.5状态准确率为89.3%，理由分类macro-F1为73.5%；Claude Opus 4.6状态F1为81.6%。全部九种配置的理由准确率都低于状态准确率。作者据此认为，只报告受影响与否会掩盖细粒度分析的不足。[P6]",
+        "limitations": "作者指出，基准仅有75例，部分理由类别样本稀少，且未覆盖JavaScript等生态；单标签优先规则可能遗漏其他有效解释。静态仓库快照也无法完全反映动态输入和部署环境。给定阅读笔记未报告经原页核实的原文件缺项，因此无可列明的缺失公式及影响。[P8][P9]",
+        "connection": "解读：对智能运维和软件可靠性研究，论文可作为依赖风险分诊的评测参照，启发研究者分别检查依赖、调用路径、配置和环境，并保留判断证据。本文并未验证该方法在实际运维系统中的效果，也未涉及结构设计，因此不宜将其结论直接推广到这些场景。[P3][P9][P12]",
+        "next_steps": "建议在后续研究中扩充语言生态与少数类别样本，并探索允许多个有证据支持的理由并存的评价方式，以减少单标签规则造成的误判。还可结合实际部署信息检验静态判断的适用性，并共同报告推理成本、超时和理由质量；这些均是建议，不是作者已完成的实验。[P8][P9][P17]"
       },
       "recommended_direction": "direction_7a61b97a",
       "title_zh": "VEX-Bench：评测大语言模型智能体对软件供应链漏洞可利用性的判断能力",
-      "analysis_basis": "abstract",
+      "analysis_basis": "full_text",
       "analysis_kind": "model",
       "analysis_sources": [
-        "https://aclanthology.org/2026.emnlp-main.2615/"
+        "https://aclanthology.org/2026.emnlp-main.2615.pdf"
       ],
-      "analyzed_at": "2026-11-27T13:38:49.562852+00:00",
+      "analyzed_at": "2026-12-02T09:05:16.155750+00:00",
       "llm_model": "gpt-6.1-terra",
       "article": {
         "version": 3,
@@ -2016,20 +2085,51 @@
       },
       "article_updated_at": "2026-11-27T13:40:51.242177+00:00",
       "article_profile": "ff24d674b12a3cb95f4caa8951c00deda3f0bed43d738c5db1283812299adb7e",
-      "analysis_references": {},
-      "analysis_material_version": "2822522b4894ae8a14af2a01118f2a4cb9774ada7742a16c7dad2ffdd72ea8c8",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P6"
+        ],
+        "innovation": [
+          "P3",
+          "P12"
+        ],
+        "findings": [
+          "P6"
+        ],
+        "limitations": [
+          "P8",
+          "P9"
+        ],
+        "connection": [
+          "P3",
+          "P9",
+          "P12"
+        ],
+        "next_steps": [
+          "P8",
+          "P9",
+          "P17"
+        ]
+      },
+      "analysis_material_version": "319fe1c176dac3a83afae7e9cb5cda3ad465941f5f74bb1c9b14d885367ee921",
       "analysis_issues": [],
       "reading_status": {
         "paper_id": "8a09e096f8e0",
-        "state": "awaiting_fulltext",
-        "updated_at": "2026-11-28T23:29:11.325281+00:00",
-        "basis": "abstract",
-        "article_state": "complete",
-        "article_stage": "",
-        "reason": "network",
-        "total": 0,
-        "covered": 0,
-        "pdf_available": false,
+        "state": "published",
+        "updated_at": "2026-12-02T09:05:16.181069+00:00",
+        "basis": "full_text",
+        "article_state": "retry",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 17,
+        "covered": 17,
+        "pdf_available": true,
         "issues": []
       }
     }

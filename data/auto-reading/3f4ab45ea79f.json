@@ -1,0 +1,148 @@
+{
+  "paper_id": "3f4ab45ea79f",
+  "fingerprint": "bf4e712c5e352dcc135822987c97bb75d2a9918aae07688cf430a9a8ad3def0e",
+  "analysis": {
+    "title_zh": "SO-Bench：多模态大语言模型结构化输出评测",
+    "summary": "【摘要】论文关注多模态大语言模型在视觉输入下生成符合预定义数据模式的结构化输出能力。作者提出 SO-BENCH，覆盖界面截图、自然图像、文档和图表四类视觉场景；基准包含超过 6.5K 个 JSON 模式和 1.8K 个人工核验质量的图像—模式对。摘要报告，开源及前沿专有模型在输出准确性和模式合规性方面仍有差距，训练实验则显著改善了模型的结构化输出能力。由于本次仅提供摘要，具体评测指标、训练方式和结果数值尚无法核对。[摘要]",
+    "recommendation": "建议将其作为多模态视觉信息抽取与 JSON 结构化输出评测的候选阅读材料：摘要给出了基准构成、模型评测及训练实验方向。不过，当前未说明研究方向标签的具体含义，尚不能确认与给定方向的匹配程度。[摘要]",
+    "deep_read": {
+      "problem": "【摘要】论文关注智能体实际应用中的一个要求：模型输出不仅要正确，还须符合“pre-defined data schemas”。作者指出，针对视觉输入、系统评估模式约束下信息抽取和推理的基准仍有缺口。摘要未进一步说明其与已有视觉评测的具体边界。[摘要]",
+      "method": "【摘要】作者构建 SO-BENCH，覆盖 UI 界面、自然图像、文档和图表，使用超过 6.5K 个 JSON 模式及 1.8K 个人工核验质量的图像—模式对，并评测开源和前沿专有模型。摘要未交代数据构造流程、评分指标或训练细节。[摘要]",
+      "innovation": "【摘要】作者提出以视觉输入和数据模式共同约束的信息抽取与推理基准，而非只讨论文本领域的结构化生成；其覆盖四种视觉域和多样化 JSON 模式。解读：这为考察视觉理解与输出结构要求的结合提供了评测材料，但具体新颖性仍需与相关工作比较。[摘要]",
+      "findings": "【摘要】基准实验显示，被测模型在产生准确且符合模式的输出方面仍存在持续差距；作者还报告，训练实验在很大程度上改善了结构化输出能力。摘要没有提供各模型得分、改进幅度或统计检验，因此无法比较具体模型或量化训练收益。[摘要]",
+      "limitations": "【摘要】本次资料仅有摘要，不能据此核查任务划分、样本来源、人工核验标准、模型名单和评测指标，也无法判断训练结果的稳定性或泛化范围。解读：这些是当前证据的限制，并非已被论文证明存在的缺陷；论文自身讨论的局限在摘要中未说明。[摘要]",
+      "connection": "【解读】若智能运维系统需要从设备界面、文档或图表中提取信息并写入固定数据结构，本研究的视觉输入与模式合规评测思路可能具有参考价值。摘要未直接涉及运维、结构设计或可靠性任务，也未证明其基准能够评估这些领域的实际表现。[摘要]",
+      "next_steps": "【建议】后续可查阅论文全文，核对图像—模式对的构造、评分方式、训练配置及分领域结果，再判断是否适合迁移到目标任务。若研究涉及智能运维，可另行设计领域数据验证输出准确性与模式合规性；这属于研究建议，并非作者已报告的实验。[摘要]"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "abstract",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/html/Feng_SO-Bench_A_Structural_Output_Evaluation_of_Multimodal_LLM_CVPR_2026_paper.html"
+    ],
+    "analyzed_at": "2026-12-02T03:29:10.447138+00:00",
+    "llm_model": "gpt-6.1-terra",
+    "article": {
+      "version": 3,
+      "basis": "abstract",
+      "lead": "多模态大模型不仅要看懂图片，还要按预先定义的数据模式输出正确结果。SO-BENCH 聚焦这一要求，为理解模型的视觉结构化输出能力提供了评测视角。",
+      "sections": [
+        {
+          "id": "context",
+          "title": "看懂图像之后，还要符合输出模式",
+          "paragraphs": [
+            "多模态大语言模型正越来越多地用于真实世界的智能体场景。在这些场景中，回答内容正确只是要求之一，输出还需要符合预先定义的数据模式。",
+            "摘要指出，文本领域的结构化生成已有进展，但面向视觉输入、系统评估基于模式的信息提取与推理的基准仍有空缺。SO-BENCH 围绕这一问题展开研究。"
+          ]
+        },
+        {
+          "id": "method",
+          "title": "以图像和 JSON 模式构建基准",
+          "paragraphs": [
+            "SO-BENCH 覆盖 UI 屏幕、自然图像、文档和图表四类视觉领域，基于超过 6.5K 个多样化的 JSON 模式和 1.8K 个经过整理的图像—模式配对构建，配对质量经过人工验证。",
+            "研究者使用该基准评测开源模型和前沿专有模型；除基准评测外，还开展了训练实验。摘要没有进一步说明评测指标或训练方案。"
+          ]
+        },
+        {
+          "id": "findings",
+          "title": "准确性与模式合规性仍有差距",
+          "paragraphs": [
+            "基准评测显示，模型在生成既准确又符合模式要求的输出方面仍存在持续差距。这提示多模态结构化推理能力仍有提升空间。",
+            "摘要还报告，训练实验大幅提升了模型的结构化输出能力，但没有给出具体提升数值或不同模型的结果。研究者表示已公开该基准。"
+          ]
+        },
+        {
+          "id": "limitations",
+          "title": "摘要尚不能回答哪些评测细节",
+          "paragraphs": [
+            "摘要给出了模式和图像—模式配对的规模，但未说明图像的独立样本数量、各视觉领域的具体分布，也未列出参与评测的模型及其逐项比较结果。",
+            "人工验证的具体方式、训练与评测数据的关系，以及结果在其他场景中的验证范围，均无法仅凭摘要判断。这些是阅读完整论文时需要进一步核对的信息，并不意味着论文没有开展相关工作。"
+          ]
+        },
+        {
+          "id": "inspiration",
+          "title": "阅读启发：同时关注内容与结构",
+          "paragraphs": [
+            "阅读启发：对关注多模态大模型的读者，值得进一步了解 SO-BENCH 如何区分内容准确与模式合规，以及这两类要求如何体现在评测中。也可继续查阅训练实验的具体设置和结果，理解摘要所述提升的适用范围。"
+          ]
+        }
+      ],
+      "experiments": [],
+      "routes": [],
+      "diagrams": [
+        {
+          "kind": "study",
+          "basis": "abstract",
+          "title": "依据摘要整理的研究内容示意",
+          "description": "概括摘要明确陈述的基准构建、模型评测和训练实验；不表示评测与训练之间存在流程依赖。",
+          "nodes": [
+            {
+              "id": "a",
+              "stage": 0,
+              "label": "JSON 模式与图像—模式配对",
+              "detail": "涵盖四类视觉领域，配对质量经过人工验证"
+            },
+            {
+              "id": "b",
+              "stage": 1,
+              "label": "构建 SO-BENCH",
+              "detail": "用于研究多模态模型的视觉结构化输出能力"
+            },
+            {
+              "id": "c",
+              "stage": 2,
+              "label": "基准评测",
+              "detail": "评测开源模型和前沿专有模型"
+            },
+            {
+              "id": "d",
+              "stage": 0,
+              "label": "结构化输出能力研究",
+              "detail": "摘要还报告开展了训练实验"
+            },
+            {
+              "id": "e",
+              "stage": 1,
+              "label": "训练实验",
+              "detail": "摘要报告模型的结构化输出能力大幅提升"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a",
+              "to": "b",
+              "label": "构建基准"
+            },
+            {
+              "from": "b",
+              "to": "c",
+              "label": "用于评测"
+            },
+            {
+              "from": "d",
+              "to": "e",
+              "label": "开展训练实验"
+            }
+          ]
+        }
+      ],
+      "figure_groups": []
+    },
+    "article_updated_at": "2026-12-02T04:44:39.386580+00:00",
+    "article_profile": "710432d76fef748c9f947fbc0a2da0f270fa758ccbf7864ee991253cf7268f38"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "摘要明确提出视觉结构化输出基准，并报告模型评测和训练实验，具有进一步阅读价值。但资料仅给出未解释的方向标签，无法判断是否切合给定研究方向；摘要也不足以核查方法细节和结果幅度。因此方向匹配暂不作肯定判断，且现有证据不足以支持完整评价。[摘要]",
+    "evidence": "Covering four visual domains, including UI screens, natural images, documents, and charts, SO-BENCH is built from over 6.5K diverse JSON schemas and 1.8K curated image-schema pairs with human-verified quality."
+  },
+  "material": {
+    "version": "cc09da44e031e67bc7afd96b688781e3098c1ec33721705bd1795e7b9a188b05",
+    "total": 1,
+    "covered": 1,
+    "references": {},
+    "excerpt": "Covering four visual domains, including UI screens, natural images, documents, and charts, SO-BENCH is built from over 6.5K diverse JSON schemas and 1.8K curated image-schema pairs with human-verified quality."
+  }
+}
