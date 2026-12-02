@@ -1,0 +1,93 @@
+{
+  "paper_id": "60695829b33e",
+  "fingerprint": "1144be1589fedbf05b321c1153adea27f1593c3f5043514a3efffcf52fccd812",
+  "analysis": {
+    "title_zh": "MoReGen：面向代码式文本生成视频的多智能体运动推理引擎",
+    "summary": "本文研究文本生成视频中视觉真实但运动不符合物理规律的问题，提出由文本解析、代码编写、视频渲染及反馈评估组成的MoReGen，以物理模拟代码生成牛顿运动视频。作者构建包含1,275个视频的MoReSet，并以轨迹为中心评估生成结果。实验中该方法在三项轨迹指标上取得表内最低值，但评价仍受对象跟踪和指标设计影响。[P1][P5][P7]",
+    "recommendation": "值得关注物理仿真与多智能体生成结合、以及运动轨迹评价的读者重点阅读；若用于特定工程方向，需先确认场景和物理模型是否适用。[P4][P6]",
+    "deep_read": {
+      "problem": "论文关注文本生成视频的物理可信度：画面外观逼真并不保证物体计数、受力、动量传递和运动轨迹正确。作者指出，FID、FVD等外观指标难以说明视频是否遵循物理规律，因此需要同时改进生成机制和评价依据。[P1][P2]",
+      "method": "系统先将自然语言解析为结构化物理规格，再由代码智能体生成模拟代码，在沙箱内得到场景与轨迹，最后渲染视频。评估器综合轨迹、物理合理性和意图一致性提供反馈；文本解析器使用人工校验的样本进行监督微调。[P4][P5]",
+      "innovation": "作者将多智能体代码生成与物理模拟结合，使运动生成和渲染可按规格与轨迹组织；同时提出以DTW、归一化DTW及Procrustes分析衡量对象轨迹，并配套构建覆盖九类牛顿现象的MoReSet。其贡献是生成流程、数据和评价方案的组合。[P3][P5][P6]",
+      "findings": "表2中MoReGen的DTW、DTW-N和Procrustes分别为8.93±9.61、0.06±0.07和0.48±0.30，均为表内最低。消融显示，无微调且无反馈的Qwen配置因语法错误无法生成多数案例，加入反馈后可运行；这不代表所有评价指标均改善。[P7][P8]",
+      "limitations": "表2对未出现的对象选取随机像素，可能影响轨迹距离解释；表4反馈还使用GPT-5总结和纠错。作者称反馈改善所有指标，但GPT-5语义一致性由2.60降至2.52。逐页核对记录未列出原文件缺项，不能据此新增缺失公式。[P7][P8]",
+      "connection": "解读：结构化物理规格、可执行仿真及轨迹对照，可为智能运维中的运动异常分析或结构设计中的仿真验证提供方法类比；但本文证据限于所列牛顿运动视频任务，未证明其适用于实际设备诊断、结构设计或可靠性评估。[P4][P5][P6]",
+      "next_steps": "建议先在目标工程场景定义可观测对象、物理参数和可信轨迹，再分别检验规格解析、模拟误差与视觉跟踪误差；对对象缺失情况设置明确评价规则，并比较有无反馈的结果。上述均为迁移研究设想，非论文已验证结论。[P5][P7][P8]"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "full_text",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/papers/Bai_MoReGen_Multi-Agent_Motion-Reasoning_Engine_for_Code-based_Text-to-Video_Synthesis_CVPR_2026_paper.pdf"
+    ],
+    "analyzed_at": "2026-12-02T14:51:14.793095+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "论文提供了明确的多智能体物理仿真方法、轨迹评价和对比结果，具有重点阅读价值；但资料仅给出未解释的方向标签，无法判断是否切合指定方向，因此方向匹配暂不作肯定判断，整体证据充分性也不能置为真。",
+    "evidence": "MoReGen (Ours) 8.93±9.61 0.06±0.07 0.48±0.30"
+  },
+  "material": {
+    "version": "eae4db2620f054b0479025126910c15b5a57fceb867a8db5b59e7d8a8afa0584",
+    "total": 11,
+    "covered": 11,
+    "references": {
+      "problem": [
+        "P1",
+        "P2"
+      ],
+      "method": [
+        "P4",
+        "P5"
+      ],
+      "innovation": [
+        "P3",
+        "P5",
+        "P6"
+      ],
+      "findings": [
+        "P7",
+        "P8"
+      ],
+      "limitations": [
+        "P7",
+        "P8"
+      ],
+      "connection": [
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "next_steps": [
+        "P5",
+        "P7",
+        "P8"
+      ]
+    },
+    "excerpt": "MoReGen (Ours) 8.93±9.61 0.06±0.07 0.48±0.30",
+    "reader_version": 2,
+    "covered_labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11"
+    ],
+    "issues": [
+      {
+        "kind": "extraction_error",
+        "page": "P2",
+        "detail": "图2图注中的智能体符号在文字提取时与名称粘连；原页分别为 A_text、A_coder 和 A_render，对应文本解析、代码编写和视频渲染智能体。不改变图注所述流程结论。"
+      }
+    ]
+  }
+}

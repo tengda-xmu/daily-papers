@@ -93,7 +93,32 @@
       "method": "基于原文摘要的规则摘要",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "6729612f27a1",
+        "state": "retry",
+        "updated_at": "2026-12-02T12:25:35.579756+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "next_retry_at": "2026-12-02T12:30:35.579756+00:00",
+        "total": 10,
+        "covered": 9,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "算法1中的变量下标在文字提取中丢失或黏连；原页可读为 S_initial、F_initial、S_current、F_current、S_final 和 F_final。它们分别区分初始、当前及最终的 FigScript 与渲染图像；不改变算法结论。"
+          },
+          {
+            "kind": "unreadable",
+            "page": "P8",
+            "detail": "图5中部分生成示例内部的微小节点文字及连接关系在细读图中仍无法完整辨认；图注、方法类别和正文可读，但无法逐项核实这些示例中的具体文字与逻辑错误。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -116,7 +141,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "The proliferation of neural radiance field (NeRF) research requires significant efforts to reimplement papers before building upon them. We introduce NERFIFY, a multi-agent framework that reliably converts NeRF research papers into trainable Nerfstudio plugins, in contrast to generic paper-to-code methods and frontier models like GPT-5 that usually fail to produce runnable code. NERFIFY achieves domain-specific executability through six key innovations: (1) Context-free grammar (CFG): LLM synthesis is constrained by Nerfstudio formalized as a CFG, ensuring generated code satisfies architectura…",
+      "summary": "论文针对神经辐射场研究中论文复现耗时、跨文献依赖复杂的问题，提出生成可训练 Nerfstudio 插件的多智能体框架。方法结合领域语法约束、引用依赖恢复、图思维代码生成和视觉反馈，并以30篇论文构成基准评估。作者报告生成质量接近专家实现，但文中SSIM差距表述存在不一致，已有代码的预训练污染也需考虑。[P2][P5][P6][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -176,11 +201,100 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注科研代码自动复现或领域智能体的读者重点阅读其依赖恢复、接口验证与消融设计；若目标是智能运维或结构设计，则主要作为跨领域方法参考。[P4][P5][P8]",
+      "deep_read": {
+        "problem": "论文关注如何从NeRF研究论文生成可训练、符合框架规范的代码。作者指出，复现不仅涉及渲染数学和神经网络实现，还需要追踪引用链中的隐含组件；通用代码生成系统可能产生不可训练的仓库，或遗漏关键方法。[P1][P2]",
+        "method": "系统先解析论文并保留公式、图示及引用，再通过引用图递归检索组件。随后将Nerfstudio架构表示为上下文无关文法，按依赖顺序冻结接口、生成并测试代码；最后结合图像指标、跨视角几何和视觉语言模型反馈进行修补。[P3][P4][P5]",
+        "innovation": "作者的主要贡献是将领域语法、跨论文组件恢复和多文件图思维生成组合到统一流程，并用局部接口及集成测试约束生成过程。视觉反馈进一步针对渲染伪影提供诊断，而不只检查代码能否运行；这些机制均面向NeRF领域设计。[P2][P4][P5]",
+        "findings": "作者报告，在无公开代码的代表性论文上，生成结果与专家实现的平均差距不超过0.5 dB PSNR和0.02 SSIM。消融中移除引用恢复后正确创新点比例降至0.65，移除冒烟测试后可训练率降至60%；这些是所测基准上的结果。[P6][P8]",
+        "limitations": "已有代码的论文可能存在预训练数据污染，作者对此作出提醒。P5称SSIM差距为0.2，P6称平均差距为0.02，口径或数值不一致，不能自行统一。所给核对记录未发现原文件缺项；P4两处为已纠正的文字提取错误，而非原文缺项。[P4][P5][P6][P7]",
+        "connection": "解读：引用依赖图、模块接口契约与测试反馈的组合，可为智能运维中的知识追踪和工具链构建提供方法参考，也可启发结构设计代码的模块化复现。但论文实验对象是NeRF，当前资料没有证明这些做法能直接提升工程结构可靠性。[P3][P4][P5]",
+        "next_steps": "建议：若面向其他领域迁移，可先界定目标软件框架的接口契约，整理论文与代码的依赖关系，再分别检验生成代码的可执行性和关键方法忠实度。还应设置独立参考实现并核对指标口径；这些是研究设想，并非论文已验证的成果。[P5][P6][P7]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "NERFIFY：将神经辐射场论文转化为代码的多智能体框架",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Jain_NERFIFY_A_Multi-Agent_Framework_for_Turning_NeRF_Papers_into_Code_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-02T12:53:52.411934+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P8"
+        ],
+        "limitations": [
+          "P4",
+          "P5",
+          "P6",
+          "P7"
+        ],
+        "connection": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "next_steps": [
+          "P5",
+          "P6",
+          "P7"
+        ]
+      },
+      "analysis_material_version": "4fdaf1b9df3183307c9515d7548eb48f5b257262bde3c1700deb9fc698734b7b",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "递归依赖公式中的并集符号在文字提取中显示为“[”；原页为 Dependencies(c_i)={c_i}∪⋃_{d∈cited(c_i)} Dependencies(d)。该修正影响对递归汇集传递依赖的理解，不改变作者所述终止条件。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "K-Planes 平面分解公式的乘积符号在文字提取中显示为“Q”；原页为 f(q)=∏_{c∈C} f(q)_c。该修正影响对各分量以乘积组合的理解。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "872d606909ec",
+        "state": "published",
+        "updated_at": "2026-12-02T12:53:52.425506+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "递归依赖公式中的并集符号在文字提取中显示为“[”；原页为 Dependencies(c_i)={c_i}∪⋃_{d∈cited(c_i)} Dependencies(d)。该修正影响对递归汇集传递依赖的理解，不改变作者所述终止条件。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "K-Planes 平面分解公式的乘积符号在文字提取中显示为“Q”；原页为 f(q)=∏_{c∈C} f(q)_c。该修正影响对各分量以乘积组合的理解。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -206,7 +320,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "While text-to-video (T2V) generation has achieved remarkable progress in photorealism, generating intent-aligned videos that faithfully obey physics principles remains a core challenge. In this work, we systematically study Newtonian motion-controlled text-to-video generation and evaluation, emphasizing physical precision and motion coherence. We introduce MoReGen, a motion-aware, physics-grounded T2V framework that integrates multi-agent large language models (LLMs), physics simulators, and renderers to generate reproducible, physically accurate videos from text prompts in the code domain. To…",
+      "summary": "本文研究文本生成视频中视觉真实但运动不符合物理规律的问题，提出由文本解析、代码编写、视频渲染及反馈评估组成的MoReGen，以物理模拟代码生成牛顿运动视频。作者构建包含1,275个视频的MoReSet，并以轨迹为中心评估生成结果。实验中该方法在三项轨迹指标上取得表内最低值，但评价仍受对象跟踪和指标设计影响。[P1][P5][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -266,11 +380,87 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "值得关注物理仿真与多智能体生成结合、以及运动轨迹评价的读者重点阅读；若用于特定工程方向，需先确认场景和物理模型是否适用。[P4][P6]",
+      "deep_read": {
+        "problem": "论文关注文本生成视频的物理可信度：画面外观逼真并不保证物体计数、受力、动量传递和运动轨迹正确。作者指出，FID、FVD等外观指标难以说明视频是否遵循物理规律，因此需要同时改进生成机制和评价依据。[P1][P2]",
+        "method": "系统先将自然语言解析为结构化物理规格，再由代码智能体生成模拟代码，在沙箱内得到场景与轨迹，最后渲染视频。评估器综合轨迹、物理合理性和意图一致性提供反馈；文本解析器使用人工校验的样本进行监督微调。[P4][P5]",
+        "innovation": "作者将多智能体代码生成与物理模拟结合，使运动生成和渲染可按规格与轨迹组织；同时提出以DTW、归一化DTW及Procrustes分析衡量对象轨迹，并配套构建覆盖九类牛顿现象的MoReSet。其贡献是生成流程、数据和评价方案的组合。[P3][P5][P6]",
+        "findings": "表2中MoReGen的DTW、DTW-N和Procrustes分别为8.93±9.61、0.06±0.07和0.48±0.30，均为表内最低。消融显示，无微调且无反馈的Qwen配置因语法错误无法生成多数案例，加入反馈后可运行；这不代表所有评价指标均改善。[P7][P8]",
+        "limitations": "表2对未出现的对象选取随机像素，可能影响轨迹距离解释；表4反馈还使用GPT-5总结和纠错。作者称反馈改善所有指标，但GPT-5语义一致性由2.60降至2.52。逐页核对记录未列出原文件缺项，不能据此新增缺失公式。[P7][P8]",
+        "connection": "解读：结构化物理规格、可执行仿真及轨迹对照，可为智能运维中的运动异常分析或结构设计中的仿真验证提供方法类比；但本文证据限于所列牛顿运动视频任务，未证明其适用于实际设备诊断、结构设计或可靠性评估。[P4][P5][P6]",
+        "next_steps": "建议先在目标工程场景定义可观测对象、物理参数和可信轨迹，再分别检验规格解析、模拟误差与视觉跟踪误差；对对象缺失情况设置明确评价规则，并比较有无反馈的结果。上述均为迁移研究设想，非论文已验证结论。[P5][P7][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "MoReGen：面向代码式文本生成视频的多智能体运动推理引擎",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Bai_MoReGen_Multi-Agent_Motion-Reasoning_Engine_for_Code-based_Text-to-Video_Synthesis_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-02T14:51:14.793095+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P3",
+          "P5",
+          "P6"
+        ],
+        "findings": [
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P7",
+          "P8"
+        ],
+        "connection": [
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "next_steps": [
+          "P5",
+          "P7",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "eae4db2620f054b0479025126910c15b5a57fceb867a8db5b59e7d8a8afa0584",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P2",
+          "detail": "图2图注中的智能体符号在文字提取时与名称粘连；原页分别为 A_text、A_coder 和 A_render，对应文本解析、代码编写和视频渲染智能体。不改变图注所述流程结论。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "60695829b33e",
+        "state": "published",
+        "updated_at": "2026-12-02T14:51:14.810830+00:00",
+        "basis": "full_text",
+        "article_state": "retry",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "图2图注中的智能体符号在文字提取时与名称粘连；原页分别为 A_text、A_coder 和 A_render，对应文本解析、代码编写和视频渲染智能体。不改变图注所述流程结论。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -641,7 +831,32 @@
       "method": "基于原文摘要的规则摘要",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "6729612f27a1",
+        "state": "retry",
+        "updated_at": "2026-12-02T12:25:35.579756+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "next_retry_at": "2026-12-02T12:30:35.579756+00:00",
+        "total": 10,
+        "covered": 9,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "算法1中的变量下标在文字提取中丢失或黏连；原页可读为 S_initial、F_initial、S_current、F_current、S_final 和 F_final。它们分别区分初始、当前及最终的 FigScript 与渲染图像；不改变算法结论。"
+          },
+          {
+            "kind": "unreadable",
+            "page": "P8",
+            "detail": "图5中部分生成示例内部的微小节点文字及连接关系在细读图中仍无法完整辨认；图注、方法类别和正文可读，但无法逐项核实这些示例中的具体文字与逻辑错误。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -664,7 +879,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "The proliferation of neural radiance field (NeRF) research requires significant efforts to reimplement papers before building upon them. We introduce NERFIFY, a multi-agent framework that reliably converts NeRF research papers into trainable Nerfstudio plugins, in contrast to generic paper-to-code methods and frontier models like GPT-5 that usually fail to produce runnable code. NERFIFY achieves domain-specific executability through six key innovations: (1) Context-free grammar (CFG): LLM synthesis is constrained by Nerfstudio formalized as a CFG, ensuring generated code satisfies architectura…",
+      "summary": "论文针对神经辐射场研究中论文复现耗时、跨文献依赖复杂的问题，提出生成可训练 Nerfstudio 插件的多智能体框架。方法结合领域语法约束、引用依赖恢复、图思维代码生成和视觉反馈，并以30篇论文构成基准评估。作者报告生成质量接近专家实现，但文中SSIM差距表述存在不一致，已有代码的预训练污染也需考虑。[P2][P5][P6][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -724,11 +939,100 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注科研代码自动复现或领域智能体的读者重点阅读其依赖恢复、接口验证与消融设计；若目标是智能运维或结构设计，则主要作为跨领域方法参考。[P4][P5][P8]",
+      "deep_read": {
+        "problem": "论文关注如何从NeRF研究论文生成可训练、符合框架规范的代码。作者指出，复现不仅涉及渲染数学和神经网络实现，还需要追踪引用链中的隐含组件；通用代码生成系统可能产生不可训练的仓库，或遗漏关键方法。[P1][P2]",
+        "method": "系统先解析论文并保留公式、图示及引用，再通过引用图递归检索组件。随后将Nerfstudio架构表示为上下文无关文法，按依赖顺序冻结接口、生成并测试代码；最后结合图像指标、跨视角几何和视觉语言模型反馈进行修补。[P3][P4][P5]",
+        "innovation": "作者的主要贡献是将领域语法、跨论文组件恢复和多文件图思维生成组合到统一流程，并用局部接口及集成测试约束生成过程。视觉反馈进一步针对渲染伪影提供诊断，而不只检查代码能否运行；这些机制均面向NeRF领域设计。[P2][P4][P5]",
+        "findings": "作者报告，在无公开代码的代表性论文上，生成结果与专家实现的平均差距不超过0.5 dB PSNR和0.02 SSIM。消融中移除引用恢复后正确创新点比例降至0.65，移除冒烟测试后可训练率降至60%；这些是所测基准上的结果。[P6][P8]",
+        "limitations": "已有代码的论文可能存在预训练数据污染，作者对此作出提醒。P5称SSIM差距为0.2，P6称平均差距为0.02，口径或数值不一致，不能自行统一。所给核对记录未发现原文件缺项；P4两处为已纠正的文字提取错误，而非原文缺项。[P4][P5][P6][P7]",
+        "connection": "解读：引用依赖图、模块接口契约与测试反馈的组合，可为智能运维中的知识追踪和工具链构建提供方法参考，也可启发结构设计代码的模块化复现。但论文实验对象是NeRF，当前资料没有证明这些做法能直接提升工程结构可靠性。[P3][P4][P5]",
+        "next_steps": "建议：若面向其他领域迁移，可先界定目标软件框架的接口契约，整理论文与代码的依赖关系，再分别检验生成代码的可执行性和关键方法忠实度。还应设置独立参考实现并核对指标口径；这些是研究设想，并非论文已验证的成果。[P5][P6][P7]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "NERFIFY：将神经辐射场论文转化为代码的多智能体框架",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Jain_NERFIFY_A_Multi-Agent_Framework_for_Turning_NeRF_Papers_into_Code_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-02T12:53:52.411934+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P8"
+        ],
+        "limitations": [
+          "P4",
+          "P5",
+          "P6",
+          "P7"
+        ],
+        "connection": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "next_steps": [
+          "P5",
+          "P6",
+          "P7"
+        ]
+      },
+      "analysis_material_version": "4fdaf1b9df3183307c9515d7548eb48f5b257262bde3c1700deb9fc698734b7b",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "递归依赖公式中的并集符号在文字提取中显示为“[”；原页为 Dependencies(c_i)={c_i}∪⋃_{d∈cited(c_i)} Dependencies(d)。该修正影响对递归汇集传递依赖的理解，不改变作者所述终止条件。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "K-Planes 平面分解公式的乘积符号在文字提取中显示为“Q”；原页为 f(q)=∏_{c∈C} f(q)_c。该修正影响对各分量以乘积组合的理解。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "872d606909ec",
+        "state": "published",
+        "updated_at": "2026-12-02T12:53:52.425506+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "递归依赖公式中的并集符号在文字提取中显示为“[”；原页为 Dependencies(c_i)={c_i}∪⋃_{d∈cited(c_i)} Dependencies(d)。该修正影响对递归汇集传递依赖的理解，不改变作者所述终止条件。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "K-Planes 平面分解公式的乘积符号在文字提取中显示为“Q”；原页为 f(q)=∏_{c∈C} f(q)_c。该修正影响对各分量以乘积组合的理解。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -754,7 +1058,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "While text-to-video (T2V) generation has achieved remarkable progress in photorealism, generating intent-aligned videos that faithfully obey physics principles remains a core challenge. In this work, we systematically study Newtonian motion-controlled text-to-video generation and evaluation, emphasizing physical precision and motion coherence. We introduce MoReGen, a motion-aware, physics-grounded T2V framework that integrates multi-agent large language models (LLMs), physics simulators, and renderers to generate reproducible, physically accurate videos from text prompts in the code domain. To…",
+      "summary": "本文研究文本生成视频中视觉真实但运动不符合物理规律的问题，提出由文本解析、代码编写、视频渲染及反馈评估组成的MoReGen，以物理模拟代码生成牛顿运动视频。作者构建包含1,275个视频的MoReSet，并以轨迹为中心评估生成结果。实验中该方法在三项轨迹指标上取得表内最低值，但评价仍受对象跟踪和指标设计影响。[P1][P5][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -814,11 +1118,87 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "值得关注物理仿真与多智能体生成结合、以及运动轨迹评价的读者重点阅读；若用于特定工程方向，需先确认场景和物理模型是否适用。[P4][P6]",
+      "deep_read": {
+        "problem": "论文关注文本生成视频的物理可信度：画面外观逼真并不保证物体计数、受力、动量传递和运动轨迹正确。作者指出，FID、FVD等外观指标难以说明视频是否遵循物理规律，因此需要同时改进生成机制和评价依据。[P1][P2]",
+        "method": "系统先将自然语言解析为结构化物理规格，再由代码智能体生成模拟代码，在沙箱内得到场景与轨迹，最后渲染视频。评估器综合轨迹、物理合理性和意图一致性提供反馈；文本解析器使用人工校验的样本进行监督微调。[P4][P5]",
+        "innovation": "作者将多智能体代码生成与物理模拟结合，使运动生成和渲染可按规格与轨迹组织；同时提出以DTW、归一化DTW及Procrustes分析衡量对象轨迹，并配套构建覆盖九类牛顿现象的MoReSet。其贡献是生成流程、数据和评价方案的组合。[P3][P5][P6]",
+        "findings": "表2中MoReGen的DTW、DTW-N和Procrustes分别为8.93±9.61、0.06±0.07和0.48±0.30，均为表内最低。消融显示，无微调且无反馈的Qwen配置因语法错误无法生成多数案例，加入反馈后可运行；这不代表所有评价指标均改善。[P7][P8]",
+        "limitations": "表2对未出现的对象选取随机像素，可能影响轨迹距离解释；表4反馈还使用GPT-5总结和纠错。作者称反馈改善所有指标，但GPT-5语义一致性由2.60降至2.52。逐页核对记录未列出原文件缺项，不能据此新增缺失公式。[P7][P8]",
+        "connection": "解读：结构化物理规格、可执行仿真及轨迹对照，可为智能运维中的运动异常分析或结构设计中的仿真验证提供方法类比；但本文证据限于所列牛顿运动视频任务，未证明其适用于实际设备诊断、结构设计或可靠性评估。[P4][P5][P6]",
+        "next_steps": "建议先在目标工程场景定义可观测对象、物理参数和可信轨迹，再分别检验规格解析、模拟误差与视觉跟踪误差；对对象缺失情况设置明确评价规则，并比较有无反馈的结果。上述均为迁移研究设想，非论文已验证结论。[P5][P7][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "MoReGen：面向代码式文本生成视频的多智能体运动推理引擎",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Bai_MoReGen_Multi-Agent_Motion-Reasoning_Engine_for_Code-based_Text-to-Video_Synthesis_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-02T14:51:14.793095+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P3",
+          "P5",
+          "P6"
+        ],
+        "findings": [
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P7",
+          "P8"
+        ],
+        "connection": [
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "next_steps": [
+          "P5",
+          "P7",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "eae4db2620f054b0479025126910c15b5a57fceb867a8db5b59e7d8a8afa0584",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P2",
+          "detail": "图2图注中的智能体符号在文字提取时与名称粘连；原页分别为 A_text、A_coder 和 A_render，对应文本解析、代码编写和视频渲染智能体。不改变图注所述流程结论。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "60695829b33e",
+        "state": "published",
+        "updated_at": "2026-12-02T14:51:14.810830+00:00",
+        "basis": "full_text",
+        "article_state": "retry",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "图2图注中的智能体符号在文字提取时与名称粘连；原页分别为 A_text、A_coder 和 A_render，对应文本解析、代码编写和视频渲染智能体。不改变图注所述流程结论。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -1917,13 +2297,13 @@
     "unavailable": 50
   },
   "analysis_status": {
-    "ready_core": 0,
+    "ready_core": 2,
     "target_core": 6,
     "ready_extended": 0,
     "target_extended": 0,
     "llm_configured": false,
     "llm_attempts": 0,
-    "pending": 6
+    "pending": 4
   },
   "edition": {
     "id": "46872652709",
