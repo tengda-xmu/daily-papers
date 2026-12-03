@@ -93,7 +93,31 @@
       "method": "基于原文摘要的规则摘要",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "6729612f27a1",
+        "state": "failed",
+        "updated_at": "2026-12-03T11:13:50.729927+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "total": 10,
+        "covered": 9,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "算法1中的变量下标在文字提取中丢失或黏连；原页可读为 S_initial、F_initial、S_current、F_current、S_final 和 F_final。它们分别区分初始、当前及最终的 FigScript 与渲染图像；不改变算法结论。"
+          },
+          {
+            "kind": "unreadable",
+            "page": "P8",
+            "detail": "图5中部分生成示例内部的微小节点文字及连接关系在细读图中仍无法完整辨认；图注、方法类别和正文可读，但无法逐项独立核实示例中的具体文字与逻辑错误。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -116,7 +140,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "The proliferation of neural radiance field (NeRF) research requires significant efforts to reimplement papers before building upon them. We introduce NERFIFY, a multi-agent framework that reliably converts NeRF research papers into trainable Nerfstudio plugins, in contrast to generic paper-to-code methods and frontier models like GPT-5 that usually fail to produce runnable code. NERFIFY achieves domain-specific executability through six key innovations: (1) Context-free grammar (CFG): LLM synthesis is constrained by Nerfstudio formalized as a CFG, ensuring generated code satisfies architectura…",
+      "summary": "论文针对神经辐射场研究中论文复现耗时、跨文献依赖复杂的问题，提出生成可训练 Nerfstudio 插件的多智能体框架。方法结合领域语法约束、引用依赖恢复、图思维代码生成和视觉反馈，并以30篇论文构成基准评估。作者报告生成质量接近专家实现，但文中SSIM差距表述存在不一致，已有代码的预训练污染也需考虑。[P2][P5][P6][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -176,11 +200,100 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注科研代码自动复现或领域智能体的读者重点阅读其依赖恢复、接口验证与消融设计；若目标是智能运维或结构设计，则主要作为跨领域方法参考。[P4][P5][P8]",
+      "deep_read": {
+        "problem": "论文关注如何从NeRF研究论文生成可训练、符合框架规范的代码。作者指出，复现不仅涉及渲染数学和神经网络实现，还需要追踪引用链中的隐含组件；通用代码生成系统可能产生不可训练的仓库，或遗漏关键方法。[P1][P2]",
+        "method": "系统先解析论文并保留公式、图示及引用，再通过引用图递归检索组件。随后将Nerfstudio架构表示为上下文无关文法，按依赖顺序冻结接口、生成并测试代码；最后结合图像指标、跨视角几何和视觉语言模型反馈进行修补。[P3][P4][P5]",
+        "innovation": "作者的主要贡献是将领域语法、跨论文组件恢复和多文件图思维生成组合到统一流程，并用局部接口及集成测试约束生成过程。视觉反馈进一步针对渲染伪影提供诊断，而不只检查代码能否运行；这些机制均面向NeRF领域设计。[P2][P4][P5]",
+        "findings": "作者报告，在无公开代码的代表性论文上，生成结果与专家实现的平均差距不超过0.5 dB PSNR和0.02 SSIM。消融中移除引用恢复后正确创新点比例降至0.65，移除冒烟测试后可训练率降至60%；这些是所测基准上的结果。[P6][P8]",
+        "limitations": "已有代码的论文可能存在预训练数据污染，作者对此作出提醒。P5称SSIM差距为0.2，P6称平均差距为0.02，口径或数值不一致，不能自行统一。所给核对记录未发现原文件缺项；P4两处为已纠正的文字提取错误，而非原文缺项。[P4][P5][P6][P7]",
+        "connection": "解读：引用依赖图、模块接口契约与测试反馈的组合，可为智能运维中的知识追踪和工具链构建提供方法参考，也可启发结构设计代码的模块化复现。但论文实验对象是NeRF，当前资料没有证明这些做法能直接提升工程结构可靠性。[P3][P4][P5]",
+        "next_steps": "建议：若面向其他领域迁移，可先界定目标软件框架的接口契约，整理论文与代码的依赖关系，再分别检验生成代码的可执行性和关键方法忠实度。还应设置独立参考实现并核对指标口径；这些是研究设想，并非论文已验证的成果。[P5][P6][P7]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "NERFIFY：将神经辐射场论文转化为代码的多智能体框架",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Jain_NERFIFY_A_Multi-Agent_Framework_for_Turning_NeRF_Papers_into_Code_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-02T12:53:52.411934+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P8"
+        ],
+        "limitations": [
+          "P4",
+          "P5",
+          "P6",
+          "P7"
+        ],
+        "connection": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "next_steps": [
+          "P5",
+          "P6",
+          "P7"
+        ]
+      },
+      "analysis_material_version": "4fdaf1b9df3183307c9515d7548eb48f5b257262bde3c1700deb9fc698734b7b",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "递归依赖公式中的并集符号在文字提取中显示为“[”；原页为 Dependencies(c_i)={c_i}∪⋃_{d∈cited(c_i)} Dependencies(d)。该修正影响对递归汇集传递依赖的理解，不改变作者所述终止条件。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "K-Planes 平面分解公式的乘积符号在文字提取中显示为“Q”；原页为 f(q)=∏_{c∈C} f(q)_c。该修正影响对各分量以乘积组合的理解。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "872d606909ec",
+        "state": "published",
+        "updated_at": "2026-12-02T12:53:52.425506+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "递归依赖公式中的并集符号在文字提取中显示为“[”；原页为 Dependencies(c_i)={c_i}∪⋃_{d∈cited(c_i)} Dependencies(d)。该修正影响对递归汇集传递依赖的理解，不改变作者所述终止条件。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "K-Planes 平面分解公式的乘积符号在文字提取中显示为“Q”；原页为 f(q)=∏_{c∈C} f(q)_c。该修正影响对各分量以乘积组合的理解。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -206,7 +319,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "While text-to-video (T2V) generation has achieved remarkable progress in photorealism, generating intent-aligned videos that faithfully obey physics principles remains a core challenge. In this work, we systematically study Newtonian motion-controlled text-to-video generation and evaluation, emphasizing physical precision and motion coherence. We introduce MoReGen, a motion-aware, physics-grounded T2V framework that integrates multi-agent large language models (LLMs), physics simulators, and renderers to generate reproducible, physically accurate videos from text prompts in the code domain. To…",
+      "summary": "本文研究文本生成视频中视觉真实但运动不符合物理规律的问题，提出由文本解析、代码编写、视频渲染及反馈评估组成的MoReGen，以物理模拟代码生成牛顿运动视频。作者构建包含1,275个视频的MoReSet，并以轨迹为中心评估生成结果。实验中该方法在三项轨迹指标上取得表内最低值，但评价仍受对象跟踪和指标设计影响。[P1][P5][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -266,11 +379,87 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "值得关注物理仿真与多智能体生成结合、以及运动轨迹评价的读者重点阅读；若用于特定工程方向，需先确认场景和物理模型是否适用。[P4][P6]",
+      "deep_read": {
+        "problem": "论文关注文本生成视频的物理可信度：画面外观逼真并不保证物体计数、受力、动量传递和运动轨迹正确。作者指出，FID、FVD等外观指标难以说明视频是否遵循物理规律，因此需要同时改进生成机制和评价依据。[P1][P2]",
+        "method": "系统先将自然语言解析为结构化物理规格，再由代码智能体生成模拟代码，在沙箱内得到场景与轨迹，最后渲染视频。评估器综合轨迹、物理合理性和意图一致性提供反馈；文本解析器使用人工校验的样本进行监督微调。[P4][P5]",
+        "innovation": "作者将多智能体代码生成与物理模拟结合，使运动生成和渲染可按规格与轨迹组织；同时提出以DTW、归一化DTW及Procrustes分析衡量对象轨迹，并配套构建覆盖九类牛顿现象的MoReSet。其贡献是生成流程、数据和评价方案的组合。[P3][P5][P6]",
+        "findings": "表2中MoReGen的DTW、DTW-N和Procrustes分别为8.93±9.61、0.06±0.07和0.48±0.30，均为表内最低。消融显示，无微调且无反馈的Qwen配置因语法错误无法生成多数案例，加入反馈后可运行；这不代表所有评价指标均改善。[P7][P8]",
+        "limitations": "表2对未出现的对象选取随机像素，可能影响轨迹距离解释；表4反馈还使用GPT-5总结和纠错。作者称反馈改善所有指标，但GPT-5语义一致性由2.60降至2.52。逐页核对记录未列出原文件缺项，不能据此新增缺失公式。[P7][P8]",
+        "connection": "解读：结构化物理规格、可执行仿真及轨迹对照，可为智能运维中的运动异常分析或结构设计中的仿真验证提供方法类比；但本文证据限于所列牛顿运动视频任务，未证明其适用于实际设备诊断、结构设计或可靠性评估。[P4][P5][P6]",
+        "next_steps": "建议先在目标工程场景定义可观测对象、物理参数和可信轨迹，再分别检验规格解析、模拟误差与视觉跟踪误差；对对象缺失情况设置明确评价规则，并比较有无反馈的结果。上述均为迁移研究设想，非论文已验证结论。[P5][P7][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "MoReGen：面向代码式文本生成视频的多智能体运动推理引擎",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Bai_MoReGen_Multi-Agent_Motion-Reasoning_Engine_for_Code-based_Text-to-Video_Synthesis_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-02T14:51:14.793095+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P3",
+          "P5",
+          "P6"
+        ],
+        "findings": [
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P7",
+          "P8"
+        ],
+        "connection": [
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "next_steps": [
+          "P5",
+          "P7",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "eae4db2620f054b0479025126910c15b5a57fceb867a8db5b59e7d8a8afa0584",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P2",
+          "detail": "图2图注中的智能体符号在文字提取时与名称粘连；原页分别为 A_text、A_coder 和 A_render，对应文本解析、代码编写和视频渲染智能体。不改变图注所述流程结论。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "60695829b33e",
+        "state": "published",
+        "updated_at": "2026-12-02T14:51:14.810830+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "图2图注中的智能体符号在文字提取时与名称粘连；原页分别为 A_text、A_coder 和 A_render，对应文本解析、代码编写和视频渲染智能体。不改变图注所述流程结论。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -298,7 +487,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Retrieval-Augmented Generation (RAG) has recently been extended to multimodal settings, connecting multimodal large language models (MLLMs) with vast corpora of external knowledge such as multimodal knowledge graphs (MMKGs). Despite their recent success, multimodal RAG in the audio-visual domain remains challenging due to 1) limited modality coverage and multi-hop connectivity of existing MMKGs, and 2) retrieval based solely on similarity in a shared multimodal embedding space, which fails to filter out off-topic or redundant knowledge. To address these limitations, we propose M^3KG-RAG, a Mul…",
+      "summary": "论文针对音视频问答中知识图谱模态覆盖不足、单跳关系有限以及相似度检索引入噪声的问题，提出多跳多模态知识图谱与检索增强生成框架。该方法通过多智能体构图、按模态检索及 GRASP 落地与剪枝，向模型提供支持答案的证据。三个问答基准上的模型裁判结果和消融实验支持其方法价值，但偏好评估存在个别例外，向其他领域迁移仍需验证。[P1][P2][P6][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -353,11 +542,76 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注多模态知识图谱、证据筛选和问答系统的读者重点阅读；其构图与检索流程较具体，并提供基线比较和组件消融，但领域适配性不能仅凭现有结果确定。",
+      "deep_read": {
+        "problem": "作者关注音视频问答中的外部知识利用：现有多模态图谱的模态覆盖和多跳连接有限，共享嵌入空间的相似度检索又可能引入离题或冗余事实，使模型获得的上下文未必有助于回答。[P1][P2]",
+        "method": "方法先以多智能体完成上下文增强三元组提取、知识落地和描述精炼，并用检查器复核部分输出；随后按输入模态检索关联子图，GRASP 通过音视频落地和语言模型剪枝，保留用于生成的证据。[P2][P4][P5]",
+        "innovation": "作者将多跳图构建、按模态检索与查询落地后的选择性剪枝组合为端到端框架。与笔记所述以单跳关系和相似度搜索为主的 VAT-KG 相比，其设计强调带实体描述的多跳证据及面向问题的筛选。[P3][P4][P5]",
+        "findings": "表1中，Qwen2.5-Omni 使用本方法在 AudioCaps-QA、VCGPT、VALOR 上分别获得 60.77、44.35、44.67 的模型裁判分数。VALOR 消融中，同时启用按模态检索和 GRASP 获得 44.67，高于单独启用任一组件。[P6][P7]",
+        "limitations": "【解读】评估依赖模型裁判与所选基准；表2中 VALOR 的 Diversity 项，Wikidata 为 55.5%，本方法为 44.5%，因此并非所有单项均占优。提供的逐页笔记未记录经原页核实的文件缺项，不能据此声称存在缺失公式。[P6][P7]",
+        "connection": "【解读】按模态关联知识、保留支持回答的证据，可为智能运维中结合现场音视频与设备知识回答问题提供思路；但提供的资料未展示结构设计、设备故障诊断或可靠性任务实验，不能认定其在这些领域有效。[P4][P5][P6]",
+        "next_steps": "【建议】若面向智能运维迁移，可先建立带来源的设备实体、状态与音视频关联，再分别评估检索、落地和剪枝效果；同时引入人工核验及误删关键证据的检查。这些均为研究设想，不是论文已验证的结论。[P4][P5][P7]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "M³KG-RAG：多跳多模态知识图谱增强的检索增强生成",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Park_M3KG-RAG_Multi-hop_Multimodal_Knowledge_Graph-enhanced_Retrieval-Augmented_Generation_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-03T04:59:22.155940+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P7"
+        ],
+        "limitations": [
+          "P6",
+          "P7"
+        ],
+        "connection": [
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "next_steps": [
+          "P4",
+          "P5",
+          "P7"
+        ]
+      },
+      "analysis_material_version": "35ab7523c92b23bca2cb12b383be7e7516b46268b8ae8f1d3518db50ca7c9b9c",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "24ac3c564eec",
+        "state": "published",
+        "updated_at": "2026-12-03T04:59:22.186889+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -390,7 +644,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Human-level agentic intelligence extends beyond low-level geometric perception, evolving from recognizing where things are to understanding what they are for. While existing benchmarks effectively evaluate the geometric perception capabilities of multimodal large language models (MLLMs), they fall short of probing the higher-order cognitive abilities required for grounded intelligence. To address this gap, we introduce the Spatial-Functional Intelligence Benchmark (SFI-Bench), a video-based benchmark with over 1,500 expert-annotated questions derived from diverse egocentric indoor video scans.…",
+      "summary": "论文提出视频问答基准 SFI-Bench，评估多模态模型能否结合场景布局与物体用途开展推理。[P2][P3] 基准包含134段第一人称室内视频和1555个人工标注问题，覆盖计数、跨视角路径、布局、功能关联、操作及故障排查。[P2][P3] 作者发现模型在条件计数、空间记忆和外部知识整合上仍有困难；搜索工具的收益也受推理能力影响。[P5][P6] 帧顺序扰动与文字描述对照进一步揭示了模型对视觉证据的依赖。[P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -450,11 +704,98 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态智能体评测、视频空间推理或设备问答的读者阅读：论文同时提供任务设计、模型比较、错误分类和输入扰动分析，但不能将其结果直接视为工业运维验证。[P3][P5][P8]",
+      "deep_read": {
+        "problem": "现有评测侧重识别物体位置及几何关系，较少系统检验模型能否把跨帧观察组织成空间表示，并理解物体用途、操作和故障原因。论文因此考察从空间认知到功能认知的能力，而非仅判断模型能否识别画面。[P1][P2]",
+        "method": "作者从真实第一人称室内视频构造1555道四选一问题，覆盖六类空间与功能任务。[P2][P3] 候选题经过人工验证及人机协作筛选；评测以准确率为指标，并允许具备搜索能力的模型为后两类任务检索外部资料。[P4]",
+        "innovation": "论文的主要贡献是评测设计：将属性约束计数、跨视角多跳关系和布局推断，与功能关联、操作规划及故障排查放入同一视频基准。[P3] 其中后两类任务结合设备手册，考察视觉场景与外部知识的联合使用，而不只是静态识别。[P3][P4]",
+        "findings": "表1中 Gemini-3.1-Pro 的六任务宏平均准确率为73.8%，全局条件计数仍是主要瓶颈。[P5] 作者发现，高推理模式下搜索可提高 GPT-5 的操作及故障排查成绩，低推理模式下搜索也可能引入噪声；更长推理链并非可靠的质量指标。[P5][P7]",
+        "limitations": "证据范围上，帧顺序实验仅涉及 GPT-5 的200个样本，不能直接推广到所有模型和场景。[P8] 原文件缺项：P3认知空间推理介绍句止于“coherent and temporally”，完整意思无法确定；P4的“Appendix??”未解析，无法定位所指附录。[P3][P4]\n原文核对：[P3] 认知空间推理介绍段在“coherent and temporally”处结束，随后直接进入“Global and Conditional Counting”小标题，原页句子不完整；不影响识读后续六类任务，但该句的完整表述无法确定。；[P4] 第2.2节原页显示“details in Appendix??”，附录交叉引用未解析；因此无法仅凭此处确定所指附录位置，不影响本页对基准构建流程的阅读。",
+        "connection": "解读：功能关联、手册检索和故障排查与智能运维中的设备问答流程存在方法联系；跨视角空间推理也可启发对设施布局理解的评测。[P3] 但现有证据并未证明基准成绩能转化为现场运维效果，也未直接评估结构设计或工程可靠性。[P4][P8]",
+        "next_steps": "建议在目标设备和现场视频上构建经专家核验的问答集，分别测试设备定位、手册匹配与诊断步骤，并记录视觉依据及检索来源。[P3][P4] 还可借鉴帧顺序扰动和视频、文字输入对照，检验结果稳定性；这些均为研究设想，并非论文已验证的改进。[P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "从物体所在之处到物体的用途：多模态大语言模型空间—功能智能基准评测",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_From_Where_Things_Are_to_What_They_Are_For_Benchmarking_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-03T06:52:56.748406+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "innovation": [
+          "P3",
+          "P4"
+        ],
+        "findings": [
+          "P5",
+          "P7"
+        ],
+        "limitations": [
+          "P3",
+          "P4",
+          "P8"
+        ],
+        "connection": [
+          "P3",
+          "P4",
+          "P8"
+        ],
+        "next_steps": [
+          "P3",
+          "P4",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "5d36841767cb645c3a949913af4a849e4c7ba2a9c9ae7d80e1885a3961c20593",
+      "analysis_issues": [
+        {
+          "kind": "source_defect",
+          "page": "P3",
+          "detail": "认知空间推理介绍段在“coherent and temporally”处结束，随后直接进入“Global and Conditional Counting”小标题，原页句子不完整；不影响识读后续六类任务，但该句的完整表述无法确定。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P4",
+          "detail": "第2.2节原页显示“details in Appendix??”，附录交叉引用未解析；因此无法仅凭此处确定所指附录位置，不影响本页对基准构建流程的阅读。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "a2f5ae5aa436",
+        "state": "published",
+        "updated_at": "2026-12-03T06:52:56.766768+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 12,
+        "covered": 12,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "source_defect",
+            "page": "P3",
+            "detail": "认知空间推理介绍段在“coherent and temporally”处结束，随后直接进入“Global and Conditional Counting”小标题，原页句子不完整；不影响识读后续六类任务，但该句的完整表述无法确定。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P4",
+            "detail": "第2.2节原页显示“details in Appendix??”，附录交叉引用未解析；因此无法仅凭此处确定所指附录位置，不影响本页对基准构建流程的阅读。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -483,7 +824,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Multimodal LLM agents operating in complex game environments must continually reuse past experience to solve new tasks efficiently. In this work, we propose Echo, a transfer-oriented memory framework that enables agents to derive actionable knowledge from prior interactions rather than treating memory as a passive repository of static records. To make transfer explicit, Echo decomposes reusable knowledge into five dimensions: structure, attribute, process, function, and interaction. This formulation allows the agent to identify recurring patterns shared across different tasks and infer what pr…",
+      "summary": "论文研究多模态智能体如何把既有交互经验用于新任务，提出以五个迁移维度组织记忆的 Echo 框架。系统利用上下文状态描述符统一多模态信息，再通过上下文类比学习检索、改写并验证经验。[P1][P4][P5] Minecraft 从零学习实验报告物品解锁速度提升，但不同任务表现并非一致；作者也指出初期学习和陌生环境探索较弱，真实场景的迁移效果尚待验证。[P1][P6][P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -543,11 +884,99 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态智能体记忆、跨任务迁移和长程规划的读者阅读，重点对照五维表示、执行验证流程及消融结果；若目标是实际工程应用，应将其作为方法启发而非现成证据。",
+      "deep_read": {
+        "problem": "论文针对开放交互环境中的经验复用问题：传统智能体虽能保存轨迹或技能，却未充分显式建模经验为何及何时可以迁移。不同任务的状态转移和因果关系可能不同，模型幻觉与不受控推理还会影响规划的稳定性和可验证性。[P2][P3]",
+        "method": "Echo 将视觉、文本和交互信息组织为包含元数据及五类语义字段的上下文状态描述符。系统选择已有任务，按多维相似性检索示例，构造类比上下文并生成新任务动作，再执行验证；成功轨迹被存储，失败则被记录。[P4][P5]",
+        "innovation": "作者将结构、属性、过程、功能和交互作为显式迁移维度，与上下文类比学习结合，并把记忆用于主动发现潜在新任务，而不仅是为当前目标提供示例。解读：其特色在于将可解释的经验组织方式与检索、执行验证组成闭环。[P1][P3][P5]",
+        "findings": "作者报告，在 Minecraft 从零学习的物品解锁任务中，Echo 达到相同里程碑约快1.3至1.7倍，并出现相似物品集中解锁现象。[P1][P2] 连续学习中，第30回合 Echo 成功率为45%，高于所列四个基线；消融结果显示不同任务对迁移轴的依赖不同。[P7][P8]",
+        "limitations": "作者指出方法初期学习较慢，在信息稀缺的陌生环境中主动探索较弱；Minecraft 的理想化规则也限制了对真实世界的外推。[P8] 此外，P3 相关工作引用列表中58后有未解析的“?”，对应来源无法确定；P6 部分表格数值与正文表述不一致。\n原文核对：[P3] 第2节 Embodied Agents in Minecraft 首段的文献引用列表末尾在“58”后出现未解析的“?”。该参考文献编号缺项使对应来源无法从此处确定，不影响本段关于相关工作的概括性论述。",
+        "connection": "解读：五维状态描述可启发智能运维区分设备结构、属性、处置过程、功能与交互，并通过相似案例检索支持跨设备经验复用。对于结构设计或可靠性研究，也可借鉴任务依赖的消融思路；但论文材料未提供这些领域的直接验证。[P4][P6][P8]",
+        "next_steps": "建议先在可控运维任务中建立带证据的多维案例，再比较整体检索与分维检索，并独立评估执行安全和错误传播。还应测试设备变化、信息稀缺及冷启动条件，并核对论文中正文与表格不一致之处；这些均是研究建议，并非作者已验证的结论。[P6][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "我的世界游戏中多模态大语言模型智能体的经验迁移",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Experience_Transfer_for_Multimodal_LLM_Agents_in_Minecraft_Game_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-03T08:48:49.001759+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P2",
+          "P3"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P1",
+          "P3",
+          "P5"
+        ],
+        "findings": [
+          "P1",
+          "P2",
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P3",
+          "P6",
+          "P8"
+        ],
+        "connection": [
+          "P4",
+          "P6",
+          "P8"
+        ],
+        "next_steps": [
+          "P6",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "454673e02e95ee0fecb5e3ddb0fe842c6122c09b8676e4d85869ebb87a0123a3",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P1",
+          "detail": "图1过程类比中的箭头被提取为“¹”；原图为“stone pickaxe → mine iron → smelt → iron pickaxe”与“iron pickaxe → mine copper → smelt → copper pickaxe”。纠正后可见作者用相同任务链、不同材料说明过程迁移。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P3",
+          "detail": "第2节 Embodied Agents in Minecraft 首段的文献引用列表末尾在“58”后出现未解析的“?”。该参考文献编号缺项使对应来源无法从此处确定，不影响本段关于相关工作的概括性论述。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "f7e3a8a8d303",
+        "state": "published",
+        "updated_at": "2026-12-03T08:48:49.027294+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "图1过程类比中的箭头被提取为“¹”；原图为“stone pickaxe → mine iron → smelt → iron pickaxe”与“iron pickaxe → mine copper → smelt → copper pickaxe”。纠正后可见作者用相同任务链、不同材料说明过程迁移。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P3",
+            "detail": "第2节 Embodied Agents in Minecraft 首段的文献引用列表末尾在“58”后出现未解析的“?”。该参考文献编号缺项使对应来源无法从此处确定，不影响本段关于相关工作的概括性论述。"
+          }
+        ]
+      }
     }
   ],
   "extended": [],
@@ -641,7 +1070,31 @@
       "method": "基于原文摘要的规则摘要",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "6729612f27a1",
+        "state": "failed",
+        "updated_at": "2026-12-03T11:13:50.729927+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "total": 10,
+        "covered": 9,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "算法1中的变量下标在文字提取中丢失或黏连；原页可读为 S_initial、F_initial、S_current、F_current、S_final 和 F_final。它们分别区分初始、当前及最终的 FigScript 与渲染图像；不改变算法结论。"
+          },
+          {
+            "kind": "unreadable",
+            "page": "P8",
+            "detail": "图5中部分生成示例内部的微小节点文字及连接关系在细读图中仍无法完整辨认；图注、方法类别和正文可读，但无法逐项独立核实示例中的具体文字与逻辑错误。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -664,7 +1117,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "The proliferation of neural radiance field (NeRF) research requires significant efforts to reimplement papers before building upon them. We introduce NERFIFY, a multi-agent framework that reliably converts NeRF research papers into trainable Nerfstudio plugins, in contrast to generic paper-to-code methods and frontier models like GPT-5 that usually fail to produce runnable code. NERFIFY achieves domain-specific executability through six key innovations: (1) Context-free grammar (CFG): LLM synthesis is constrained by Nerfstudio formalized as a CFG, ensuring generated code satisfies architectura…",
+      "summary": "论文针对神经辐射场研究中论文复现耗时、跨文献依赖复杂的问题，提出生成可训练 Nerfstudio 插件的多智能体框架。方法结合领域语法约束、引用依赖恢复、图思维代码生成和视觉反馈，并以30篇论文构成基准评估。作者报告生成质量接近专家实现，但文中SSIM差距表述存在不一致，已有代码的预训练污染也需考虑。[P2][P5][P6][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -724,11 +1177,100 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注科研代码自动复现或领域智能体的读者重点阅读其依赖恢复、接口验证与消融设计；若目标是智能运维或结构设计，则主要作为跨领域方法参考。[P4][P5][P8]",
+      "deep_read": {
+        "problem": "论文关注如何从NeRF研究论文生成可训练、符合框架规范的代码。作者指出，复现不仅涉及渲染数学和神经网络实现，还需要追踪引用链中的隐含组件；通用代码生成系统可能产生不可训练的仓库，或遗漏关键方法。[P1][P2]",
+        "method": "系统先解析论文并保留公式、图示及引用，再通过引用图递归检索组件。随后将Nerfstudio架构表示为上下文无关文法，按依赖顺序冻结接口、生成并测试代码；最后结合图像指标、跨视角几何和视觉语言模型反馈进行修补。[P3][P4][P5]",
+        "innovation": "作者的主要贡献是将领域语法、跨论文组件恢复和多文件图思维生成组合到统一流程，并用局部接口及集成测试约束生成过程。视觉反馈进一步针对渲染伪影提供诊断，而不只检查代码能否运行；这些机制均面向NeRF领域设计。[P2][P4][P5]",
+        "findings": "作者报告，在无公开代码的代表性论文上，生成结果与专家实现的平均差距不超过0.5 dB PSNR和0.02 SSIM。消融中移除引用恢复后正确创新点比例降至0.65，移除冒烟测试后可训练率降至60%；这些是所测基准上的结果。[P6][P8]",
+        "limitations": "已有代码的论文可能存在预训练数据污染，作者对此作出提醒。P5称SSIM差距为0.2，P6称平均差距为0.02，口径或数值不一致，不能自行统一。所给核对记录未发现原文件缺项；P4两处为已纠正的文字提取错误，而非原文缺项。[P4][P5][P6][P7]",
+        "connection": "解读：引用依赖图、模块接口契约与测试反馈的组合，可为智能运维中的知识追踪和工具链构建提供方法参考，也可启发结构设计代码的模块化复现。但论文实验对象是NeRF，当前资料没有证明这些做法能直接提升工程结构可靠性。[P3][P4][P5]",
+        "next_steps": "建议：若面向其他领域迁移，可先界定目标软件框架的接口契约，整理论文与代码的依赖关系，再分别检验生成代码的可执行性和关键方法忠实度。还应设置独立参考实现并核对指标口径；这些是研究设想，并非论文已验证的成果。[P5][P6][P7]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "NERFIFY：将神经辐射场论文转化为代码的多智能体框架",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Jain_NERFIFY_A_Multi-Agent_Framework_for_Turning_NeRF_Papers_into_Code_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-02T12:53:52.411934+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P8"
+        ],
+        "limitations": [
+          "P4",
+          "P5",
+          "P6",
+          "P7"
+        ],
+        "connection": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "next_steps": [
+          "P5",
+          "P6",
+          "P7"
+        ]
+      },
+      "analysis_material_version": "4fdaf1b9df3183307c9515d7548eb48f5b257262bde3c1700deb9fc698734b7b",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "递归依赖公式中的并集符号在文字提取中显示为“[”；原页为 Dependencies(c_i)={c_i}∪⋃_{d∈cited(c_i)} Dependencies(d)。该修正影响对递归汇集传递依赖的理解，不改变作者所述终止条件。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "K-Planes 平面分解公式的乘积符号在文字提取中显示为“Q”；原页为 f(q)=∏_{c∈C} f(q)_c。该修正影响对各分量以乘积组合的理解。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "872d606909ec",
+        "state": "published",
+        "updated_at": "2026-12-02T12:53:52.425506+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "递归依赖公式中的并集符号在文字提取中显示为“[”；原页为 Dependencies(c_i)={c_i}∪⋃_{d∈cited(c_i)} Dependencies(d)。该修正影响对递归汇集传递依赖的理解，不改变作者所述终止条件。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "K-Planes 平面分解公式的乘积符号在文字提取中显示为“Q”；原页为 f(q)=∏_{c∈C} f(q)_c。该修正影响对各分量以乘积组合的理解。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -754,7 +1296,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "While text-to-video (T2V) generation has achieved remarkable progress in photorealism, generating intent-aligned videos that faithfully obey physics principles remains a core challenge. In this work, we systematically study Newtonian motion-controlled text-to-video generation and evaluation, emphasizing physical precision and motion coherence. We introduce MoReGen, a motion-aware, physics-grounded T2V framework that integrates multi-agent large language models (LLMs), physics simulators, and renderers to generate reproducible, physically accurate videos from text prompts in the code domain. To…",
+      "summary": "本文研究文本生成视频中视觉真实但运动不符合物理规律的问题，提出由文本解析、代码编写、视频渲染及反馈评估组成的MoReGen，以物理模拟代码生成牛顿运动视频。作者构建包含1,275个视频的MoReSet，并以轨迹为中心评估生成结果。实验中该方法在三项轨迹指标上取得表内最低值，但评价仍受对象跟踪和指标设计影响。[P1][P5][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -814,11 +1356,87 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "值得关注物理仿真与多智能体生成结合、以及运动轨迹评价的读者重点阅读；若用于特定工程方向，需先确认场景和物理模型是否适用。[P4][P6]",
+      "deep_read": {
+        "problem": "论文关注文本生成视频的物理可信度：画面外观逼真并不保证物体计数、受力、动量传递和运动轨迹正确。作者指出，FID、FVD等外观指标难以说明视频是否遵循物理规律，因此需要同时改进生成机制和评价依据。[P1][P2]",
+        "method": "系统先将自然语言解析为结构化物理规格，再由代码智能体生成模拟代码，在沙箱内得到场景与轨迹，最后渲染视频。评估器综合轨迹、物理合理性和意图一致性提供反馈；文本解析器使用人工校验的样本进行监督微调。[P4][P5]",
+        "innovation": "作者将多智能体代码生成与物理模拟结合，使运动生成和渲染可按规格与轨迹组织；同时提出以DTW、归一化DTW及Procrustes分析衡量对象轨迹，并配套构建覆盖九类牛顿现象的MoReSet。其贡献是生成流程、数据和评价方案的组合。[P3][P5][P6]",
+        "findings": "表2中MoReGen的DTW、DTW-N和Procrustes分别为8.93±9.61、0.06±0.07和0.48±0.30，均为表内最低。消融显示，无微调且无反馈的Qwen配置因语法错误无法生成多数案例，加入反馈后可运行；这不代表所有评价指标均改善。[P7][P8]",
+        "limitations": "表2对未出现的对象选取随机像素，可能影响轨迹距离解释；表4反馈还使用GPT-5总结和纠错。作者称反馈改善所有指标，但GPT-5语义一致性由2.60降至2.52。逐页核对记录未列出原文件缺项，不能据此新增缺失公式。[P7][P8]",
+        "connection": "解读：结构化物理规格、可执行仿真及轨迹对照，可为智能运维中的运动异常分析或结构设计中的仿真验证提供方法类比；但本文证据限于所列牛顿运动视频任务，未证明其适用于实际设备诊断、结构设计或可靠性评估。[P4][P5][P6]",
+        "next_steps": "建议先在目标工程场景定义可观测对象、物理参数和可信轨迹，再分别检验规格解析、模拟误差与视觉跟踪误差；对对象缺失情况设置明确评价规则，并比较有无反馈的结果。上述均为迁移研究设想，非论文已验证结论。[P5][P7][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "MoReGen：面向代码式文本生成视频的多智能体运动推理引擎",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Bai_MoReGen_Multi-Agent_Motion-Reasoning_Engine_for_Code-based_Text-to-Video_Synthesis_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-02T14:51:14.793095+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P3",
+          "P5",
+          "P6"
+        ],
+        "findings": [
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P7",
+          "P8"
+        ],
+        "connection": [
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "next_steps": [
+          "P5",
+          "P7",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "eae4db2620f054b0479025126910c15b5a57fceb867a8db5b59e7d8a8afa0584",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P2",
+          "detail": "图2图注中的智能体符号在文字提取时与名称粘连；原页分别为 A_text、A_coder 和 A_render，对应文本解析、代码编写和视频渲染智能体。不改变图注所述流程结论。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "60695829b33e",
+        "state": "published",
+        "updated_at": "2026-12-02T14:51:14.810830+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "图2图注中的智能体符号在文字提取时与名称粘连；原页分别为 A_text、A_coder 和 A_render，对应文本解析、代码编写和视频渲染智能体。不改变图注所述流程结论。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -846,7 +1464,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Retrieval-Augmented Generation (RAG) has recently been extended to multimodal settings, connecting multimodal large language models (MLLMs) with vast corpora of external knowledge such as multimodal knowledge graphs (MMKGs). Despite their recent success, multimodal RAG in the audio-visual domain remains challenging due to 1) limited modality coverage and multi-hop connectivity of existing MMKGs, and 2) retrieval based solely on similarity in a shared multimodal embedding space, which fails to filter out off-topic or redundant knowledge. To address these limitations, we propose M^3KG-RAG, a Mul…",
+      "summary": "论文针对音视频问答中知识图谱模态覆盖不足、单跳关系有限以及相似度检索引入噪声的问题，提出多跳多模态知识图谱与检索增强生成框架。该方法通过多智能体构图、按模态检索及 GRASP 落地与剪枝，向模型提供支持答案的证据。三个问答基准上的模型裁判结果和消融实验支持其方法价值，但偏好评估存在个别例外，向其他领域迁移仍需验证。[P1][P2][P6][P7]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -901,11 +1519,76 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注多模态知识图谱、证据筛选和问答系统的读者重点阅读；其构图与检索流程较具体，并提供基线比较和组件消融，但领域适配性不能仅凭现有结果确定。",
+      "deep_read": {
+        "problem": "作者关注音视频问答中的外部知识利用：现有多模态图谱的模态覆盖和多跳连接有限，共享嵌入空间的相似度检索又可能引入离题或冗余事实，使模型获得的上下文未必有助于回答。[P1][P2]",
+        "method": "方法先以多智能体完成上下文增强三元组提取、知识落地和描述精炼，并用检查器复核部分输出；随后按输入模态检索关联子图，GRASP 通过音视频落地和语言模型剪枝，保留用于生成的证据。[P2][P4][P5]",
+        "innovation": "作者将多跳图构建、按模态检索与查询落地后的选择性剪枝组合为端到端框架。与笔记所述以单跳关系和相似度搜索为主的 VAT-KG 相比，其设计强调带实体描述的多跳证据及面向问题的筛选。[P3][P4][P5]",
+        "findings": "表1中，Qwen2.5-Omni 使用本方法在 AudioCaps-QA、VCGPT、VALOR 上分别获得 60.77、44.35、44.67 的模型裁判分数。VALOR 消融中，同时启用按模态检索和 GRASP 获得 44.67，高于单独启用任一组件。[P6][P7]",
+        "limitations": "【解读】评估依赖模型裁判与所选基准；表2中 VALOR 的 Diversity 项，Wikidata 为 55.5%，本方法为 44.5%，因此并非所有单项均占优。提供的逐页笔记未记录经原页核实的文件缺项，不能据此声称存在缺失公式。[P6][P7]",
+        "connection": "【解读】按模态关联知识、保留支持回答的证据，可为智能运维中结合现场音视频与设备知识回答问题提供思路；但提供的资料未展示结构设计、设备故障诊断或可靠性任务实验，不能认定其在这些领域有效。[P4][P5][P6]",
+        "next_steps": "【建议】若面向智能运维迁移，可先建立带来源的设备实体、状态与音视频关联，再分别评估检索、落地和剪枝效果；同时引入人工核验及误删关键证据的检查。这些均为研究设想，不是论文已验证的结论。[P4][P5][P7]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "M³KG-RAG：多跳多模态知识图谱增强的检索增强生成",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Park_M3KG-RAG_Multi-hop_Multimodal_Knowledge_Graph-enhanced_Retrieval-Augmented_Generation_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-03T04:59:22.155940+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P7"
+        ],
+        "limitations": [
+          "P6",
+          "P7"
+        ],
+        "connection": [
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "next_steps": [
+          "P4",
+          "P5",
+          "P7"
+        ]
+      },
+      "analysis_material_version": "35ab7523c92b23bca2cb12b383be7e7516b46268b8ae8f1d3518db50ca7c9b9c",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "24ac3c564eec",
+        "state": "published",
+        "updated_at": "2026-12-03T04:59:22.186889+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -938,7 +1621,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Human-level agentic intelligence extends beyond low-level geometric perception, evolving from recognizing where things are to understanding what they are for. While existing benchmarks effectively evaluate the geometric perception capabilities of multimodal large language models (MLLMs), they fall short of probing the higher-order cognitive abilities required for grounded intelligence. To address this gap, we introduce the Spatial-Functional Intelligence Benchmark (SFI-Bench), a video-based benchmark with over 1,500 expert-annotated questions derived from diverse egocentric indoor video scans.…",
+      "summary": "论文提出视频问答基准 SFI-Bench，评估多模态模型能否结合场景布局与物体用途开展推理。[P2][P3] 基准包含134段第一人称室内视频和1555个人工标注问题，覆盖计数、跨视角路径、布局、功能关联、操作及故障排查。[P2][P3] 作者发现模型在条件计数、空间记忆和外部知识整合上仍有困难；搜索工具的收益也受推理能力影响。[P5][P6] 帧顺序扰动与文字描述对照进一步揭示了模型对视觉证据的依赖。[P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -998,11 +1681,98 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态智能体评测、视频空间推理或设备问答的读者阅读：论文同时提供任务设计、模型比较、错误分类和输入扰动分析，但不能将其结果直接视为工业运维验证。[P3][P5][P8]",
+      "deep_read": {
+        "problem": "现有评测侧重识别物体位置及几何关系，较少系统检验模型能否把跨帧观察组织成空间表示，并理解物体用途、操作和故障原因。论文因此考察从空间认知到功能认知的能力，而非仅判断模型能否识别画面。[P1][P2]",
+        "method": "作者从真实第一人称室内视频构造1555道四选一问题，覆盖六类空间与功能任务。[P2][P3] 候选题经过人工验证及人机协作筛选；评测以准确率为指标，并允许具备搜索能力的模型为后两类任务检索外部资料。[P4]",
+        "innovation": "论文的主要贡献是评测设计：将属性约束计数、跨视角多跳关系和布局推断，与功能关联、操作规划及故障排查放入同一视频基准。[P3] 其中后两类任务结合设备手册，考察视觉场景与外部知识的联合使用，而不只是静态识别。[P3][P4]",
+        "findings": "表1中 Gemini-3.1-Pro 的六任务宏平均准确率为73.8%，全局条件计数仍是主要瓶颈。[P5] 作者发现，高推理模式下搜索可提高 GPT-5 的操作及故障排查成绩，低推理模式下搜索也可能引入噪声；更长推理链并非可靠的质量指标。[P5][P7]",
+        "limitations": "证据范围上，帧顺序实验仅涉及 GPT-5 的200个样本，不能直接推广到所有模型和场景。[P8] 原文件缺项：P3认知空间推理介绍句止于“coherent and temporally”，完整意思无法确定；P4的“Appendix??”未解析，无法定位所指附录。[P3][P4]\n原文核对：[P3] 认知空间推理介绍段在“coherent and temporally”处结束，随后直接进入“Global and Conditional Counting”小标题，原页句子不完整；不影响识读后续六类任务，但该句的完整表述无法确定。；[P4] 第2.2节原页显示“details in Appendix??”，附录交叉引用未解析；因此无法仅凭此处确定所指附录位置，不影响本页对基准构建流程的阅读。",
+        "connection": "解读：功能关联、手册检索和故障排查与智能运维中的设备问答流程存在方法联系；跨视角空间推理也可启发对设施布局理解的评测。[P3] 但现有证据并未证明基准成绩能转化为现场运维效果，也未直接评估结构设计或工程可靠性。[P4][P8]",
+        "next_steps": "建议在目标设备和现场视频上构建经专家核验的问答集，分别测试设备定位、手册匹配与诊断步骤，并记录视觉依据及检索来源。[P3][P4] 还可借鉴帧顺序扰动和视频、文字输入对照，检验结果稳定性；这些均为研究设想，并非论文已验证的改进。[P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "从物体所在之处到物体的用途：多模态大语言模型空间—功能智能基准评测",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_From_Where_Things_Are_to_What_They_Are_For_Benchmarking_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-03T06:52:56.748406+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "innovation": [
+          "P3",
+          "P4"
+        ],
+        "findings": [
+          "P5",
+          "P7"
+        ],
+        "limitations": [
+          "P3",
+          "P4",
+          "P8"
+        ],
+        "connection": [
+          "P3",
+          "P4",
+          "P8"
+        ],
+        "next_steps": [
+          "P3",
+          "P4",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "5d36841767cb645c3a949913af4a849e4c7ba2a9c9ae7d80e1885a3961c20593",
+      "analysis_issues": [
+        {
+          "kind": "source_defect",
+          "page": "P3",
+          "detail": "认知空间推理介绍段在“coherent and temporally”处结束，随后直接进入“Global and Conditional Counting”小标题，原页句子不完整；不影响识读后续六类任务，但该句的完整表述无法确定。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P4",
+          "detail": "第2.2节原页显示“details in Appendix??”，附录交叉引用未解析；因此无法仅凭此处确定所指附录位置，不影响本页对基准构建流程的阅读。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "a2f5ae5aa436",
+        "state": "published",
+        "updated_at": "2026-12-03T06:52:56.766768+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 12,
+        "covered": 12,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "source_defect",
+            "page": "P3",
+            "detail": "认知空间推理介绍段在“coherent and temporally”处结束，随后直接进入“Global and Conditional Counting”小标题，原页句子不完整；不影响识读后续六类任务，但该句的完整表述无法确定。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P4",
+            "detail": "第2.2节原页显示“details in Appendix??”，附录交叉引用未解析；因此无法仅凭此处确定所指附录位置，不影响本页对基准构建流程的阅读。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -1031,7 +1801,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Multimodal LLM agents operating in complex game environments must continually reuse past experience to solve new tasks efficiently. In this work, we propose Echo, a transfer-oriented memory framework that enables agents to derive actionable knowledge from prior interactions rather than treating memory as a passive repository of static records. To make transfer explicit, Echo decomposes reusable knowledge into five dimensions: structure, attribute, process, function, and interaction. This formulation allows the agent to identify recurring patterns shared across different tasks and infer what pr…",
+      "summary": "论文研究多模态智能体如何把既有交互经验用于新任务，提出以五个迁移维度组织记忆的 Echo 框架。系统利用上下文状态描述符统一多模态信息，再通过上下文类比学习检索、改写并验证经验。[P1][P4][P5] Minecraft 从零学习实验报告物品解锁速度提升，但不同任务表现并非一致；作者也指出初期学习和陌生环境探索较弱，真实场景的迁移效果尚待验证。[P1][P6][P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -1091,11 +1861,99 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态智能体记忆、跨任务迁移和长程规划的读者阅读，重点对照五维表示、执行验证流程及消融结果；若目标是实际工程应用，应将其作为方法启发而非现成证据。",
+      "deep_read": {
+        "problem": "论文针对开放交互环境中的经验复用问题：传统智能体虽能保存轨迹或技能，却未充分显式建模经验为何及何时可以迁移。不同任务的状态转移和因果关系可能不同，模型幻觉与不受控推理还会影响规划的稳定性和可验证性。[P2][P3]",
+        "method": "Echo 将视觉、文本和交互信息组织为包含元数据及五类语义字段的上下文状态描述符。系统选择已有任务，按多维相似性检索示例，构造类比上下文并生成新任务动作，再执行验证；成功轨迹被存储，失败则被记录。[P4][P5]",
+        "innovation": "作者将结构、属性、过程、功能和交互作为显式迁移维度，与上下文类比学习结合，并把记忆用于主动发现潜在新任务，而不仅是为当前目标提供示例。解读：其特色在于将可解释的经验组织方式与检索、执行验证组成闭环。[P1][P3][P5]",
+        "findings": "作者报告，在 Minecraft 从零学习的物品解锁任务中，Echo 达到相同里程碑约快1.3至1.7倍，并出现相似物品集中解锁现象。[P1][P2] 连续学习中，第30回合 Echo 成功率为45%，高于所列四个基线；消融结果显示不同任务对迁移轴的依赖不同。[P7][P8]",
+        "limitations": "作者指出方法初期学习较慢，在信息稀缺的陌生环境中主动探索较弱；Minecraft 的理想化规则也限制了对真实世界的外推。[P8] 此外，P3 相关工作引用列表中58后有未解析的“?”，对应来源无法确定；P6 部分表格数值与正文表述不一致。\n原文核对：[P3] 第2节 Embodied Agents in Minecraft 首段的文献引用列表末尾在“58”后出现未解析的“?”。该参考文献编号缺项使对应来源无法从此处确定，不影响本段关于相关工作的概括性论述。",
+        "connection": "解读：五维状态描述可启发智能运维区分设备结构、属性、处置过程、功能与交互，并通过相似案例检索支持跨设备经验复用。对于结构设计或可靠性研究，也可借鉴任务依赖的消融思路；但论文材料未提供这些领域的直接验证。[P4][P6][P8]",
+        "next_steps": "建议先在可控运维任务中建立带证据的多维案例，再比较整体检索与分维检索，并独立评估执行安全和错误传播。还应测试设备变化、信息稀缺及冷启动条件，并核对论文中正文与表格不一致之处；这些均是研究建议，并非作者已验证的结论。[P6][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "我的世界游戏中多模态大语言模型智能体的经验迁移",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Experience_Transfer_for_Multimodal_LLM_Agents_in_Minecraft_Game_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-03T08:48:49.001759+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P2",
+          "P3"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P1",
+          "P3",
+          "P5"
+        ],
+        "findings": [
+          "P1",
+          "P2",
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P3",
+          "P6",
+          "P8"
+        ],
+        "connection": [
+          "P4",
+          "P6",
+          "P8"
+        ],
+        "next_steps": [
+          "P6",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "454673e02e95ee0fecb5e3ddb0fe842c6122c09b8676e4d85869ebb87a0123a3",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P1",
+          "detail": "图1过程类比中的箭头被提取为“¹”；原图为“stone pickaxe → mine iron → smelt → iron pickaxe”与“iron pickaxe → mine copper → smelt → copper pickaxe”。纠正后可见作者用相同任务链、不同材料说明过程迁移。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P3",
+          "detail": "第2节 Embodied Agents in Minecraft 首段的文献引用列表末尾在“58”后出现未解析的“?”。该参考文献编号缺项使对应来源无法从此处确定，不影响本段关于相关工作的概括性论述。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "f7e3a8a8d303",
+        "state": "published",
+        "updated_at": "2026-12-03T08:48:49.027294+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "图1过程类比中的箭头被提取为“¹”；原图为“stone pickaxe → mine iron → smelt → iron pickaxe”与“iron pickaxe → mine copper → smelt → copper pickaxe”。纠正后可见作者用相同任务链、不同材料说明过程迁移。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P3",
+            "detail": "第2节 Embodied Agents in Minecraft 首段的文献引用列表末尾在“58”后出现未解析的“?”。该参考文献编号缺项使对应来源无法从此处确定，不影响本段关于相关工作的概括性论述。"
+          }
+        ]
+      }
     }
   ],
   "source_status": {
@@ -1917,13 +2775,13 @@
     "unavailable": 50
   },
   "analysis_status": {
-    "ready_core": 0,
+    "ready_core": 5,
     "target_core": 6,
     "ready_extended": 0,
     "target_extended": 0,
     "llm_configured": false,
     "llm_attempts": 0,
-    "pending": 6
+    "pending": 1
   },
   "edition": {
     "id": "46872652709",

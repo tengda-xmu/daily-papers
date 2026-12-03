@@ -1,0 +1,100 @@
+{
+  "paper_id": "a2f5ae5aa436",
+  "fingerprint": "51980164eceb31086c06a659446b61920de62815930993e1335dcf95a7be9718",
+  "analysis": {
+    "title_zh": "从物体所在之处到物体的用途：多模态大语言模型空间—功能智能基准评测",
+    "summary": "论文提出视频问答基准 SFI-Bench，评估多模态模型能否结合场景布局与物体用途开展推理。[P2][P3] 基准包含134段第一人称室内视频和1555个人工标注问题，覆盖计数、跨视角路径、布局、功能关联、操作及故障排查。[P2][P3] 作者发现模型在条件计数、空间记忆和外部知识整合上仍有困难；搜索工具的收益也受推理能力影响。[P5][P6] 帧顺序扰动与文字描述对照进一步揭示了模型对视觉证据的依赖。[P8]",
+    "recommendation": "建议关注多模态智能体评测、视频空间推理或设备问答的读者阅读：论文同时提供任务设计、模型比较、错误分类和输入扰动分析，但不能将其结果直接视为工业运维验证。[P3][P5][P8]",
+    "deep_read": {
+      "problem": "现有评测侧重识别物体位置及几何关系，较少系统检验模型能否把跨帧观察组织成空间表示，并理解物体用途、操作和故障原因。论文因此考察从空间认知到功能认知的能力，而非仅判断模型能否识别画面。[P1][P2]",
+      "method": "作者从真实第一人称室内视频构造1555道四选一问题，覆盖六类空间与功能任务。[P2][P3] 候选题经过人工验证及人机协作筛选；评测以准确率为指标，并允许具备搜索能力的模型为后两类任务检索外部资料。[P4]",
+      "innovation": "论文的主要贡献是评测设计：将属性约束计数、跨视角多跳关系和布局推断，与功能关联、操作规划及故障排查放入同一视频基准。[P3] 其中后两类任务结合设备手册，考察视觉场景与外部知识的联合使用，而不只是静态识别。[P3][P4]",
+      "findings": "表1中 Gemini-3.1-Pro 的六任务宏平均准确率为73.8%，全局条件计数仍是主要瓶颈。[P5] 作者发现，高推理模式下搜索可提高 GPT-5 的操作及故障排查成绩，低推理模式下搜索也可能引入噪声；更长推理链并非可靠的质量指标。[P5][P7]",
+      "limitations": "证据范围上，帧顺序实验仅涉及 GPT-5 的200个样本，不能直接推广到所有模型和场景。[P8] 原文件缺项：P3认知空间推理介绍句止于“coherent and temporally”，完整意思无法确定；P4的“Appendix??”未解析，无法定位所指附录。[P3][P4]\n原文核对：[P3] 认知空间推理介绍段在“coherent and temporally”处结束，随后直接进入“Global and Conditional Counting”小标题，原页句子不完整；不影响识读后续六类任务，但该句的完整表述无法确定。；[P4] 第2.2节原页显示“details in Appendix??”，附录交叉引用未解析；因此无法仅凭此处确定所指附录位置，不影响本页对基准构建流程的阅读。",
+      "connection": "解读：功能关联、手册检索和故障排查与智能运维中的设备问答流程存在方法联系；跨视角空间推理也可启发对设施布局理解的评测。[P3] 但现有证据并未证明基准成绩能转化为现场运维效果，也未直接评估结构设计或工程可靠性。[P4][P8]",
+      "next_steps": "建议在目标设备和现场视频上构建经专家核验的问答集，分别测试设备定位、手册匹配与诊断步骤，并记录视觉依据及检索来源。[P3][P4] 还可借鉴帧顺序扰动和视频、文字输入对照，检验结果稳定性；这些均为研究设想，并非论文已验证的改进。[P8]"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "full_text",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_From_Where_Things_Are_to_What_They_Are_For_Benchmarking_CVPR_2026_paper.pdf"
+    ],
+    "analyzed_at": "2026-12-03T06:52:56.748406+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "论文有明确的基准构建流程、模型结果和错误分析，具有多模态评测阅读价值；但资料仅给出未解释的方向标签，无法确认其是否切合指定研究方向，因此整体判断证据不足，不将方向匹配视为成立。[P4][P5][P6]",
+    "evidence": "Annotators verify all questions and provide answers for\nthe first four tasks, while answers for the two knowledge-grounded tasks are derived from expert-retrieved manuals."
+  },
+  "material": {
+    "version": "5d36841767cb645c3a949913af4a849e4c7ba2a9c9ae7d80e1885a3961c20593",
+    "total": 12,
+    "covered": 12,
+    "references": {
+      "problem": [
+        "P1",
+        "P2"
+      ],
+      "method": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "innovation": [
+        "P3",
+        "P4"
+      ],
+      "findings": [
+        "P5",
+        "P7"
+      ],
+      "limitations": [
+        "P3",
+        "P4",
+        "P8"
+      ],
+      "connection": [
+        "P3",
+        "P4",
+        "P8"
+      ],
+      "next_steps": [
+        "P3",
+        "P4",
+        "P8"
+      ]
+    },
+    "excerpt": "Annotators verify all questions and provide answers for\nthe first four tasks, while answers for the two knowledge-grounded tasks are derived from expert-retrieved manuals.",
+    "reader_version": 2,
+    "covered_labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12"
+    ],
+    "issues": [
+      {
+        "kind": "source_defect",
+        "page": "P3",
+        "detail": "认知空间推理介绍段在“coherent and temporally”处结束，随后直接进入“Global and Conditional Counting”小标题，原页句子不完整；不影响识读后续六类任务，但该句的完整表述无法确定。"
+      },
+      {
+        "kind": "source_defect",
+        "page": "P4",
+        "detail": "第2.2节原页显示“details in Appendix??”，附录交叉引用未解析；因此无法仅凭此处确定所指附录位置，不影响本页对基准构建流程的阅读。"
+      }
+    ]
+  }
+}
