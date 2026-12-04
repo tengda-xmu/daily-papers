@@ -1,0 +1,97 @@
+{
+  "paper_id": "85bf698d32c8",
+  "fingerprint": "1b70aa7ce9e82b482d70b362c2659bb40311d227dc38f2c84b250506b87f1d18",
+  "analysis": {
+    "title_zh": "DualMirage：利用轮廓与对抗错觉验证码捕获隐蔽多模态大模型智能体",
+    "summary": "论文提出 DualMirage 验证码框架，利用人机视觉感知差异阻挡隐蔽多模态智能体，并尝试诱导其输出模型身份。方法先将彩色图像转换为轮廓错觉，再注入定向对抗扰动；白盒直接优化目标文本，黑盒依赖代理模型迁移。[P4][P5] 实验报告首次尝试平均人类成功率为95.78%，但图像变换会明显降低身份诱导成功率。[P6][P8] 其价值在于同时考察验证可用性、智能体阻挡与主动识别，而非仅统计解题失败。",
+    "recommendation": "建议关注多模态智能体安全、验证码设计或对抗鲁棒性的读者重点阅读：论文提供了可复核的两阶段方法、对比实验和消融结果，但跨场景适用性仍需检验。",
+    "deep_read": {
+      "problem": "论文关注能够模仿人类操作、绕过传统验证的多模态大模型智能体。作者希望验证码不仅区分人与自动化程序，还能在智能体解题时诱导其暴露模型身份。威胁模型限定攻击者通过图形界面操作，不涉及代码分析或流量操纵。[P1][P2][P3]",
+      "method": "方法首先依据亮度生成前景和背景掩码，以相移彩色光栅合成轮廓错觉图像，再加入有界对抗扰动。白盒目标最大化指定输出序列的对数似然；黑盒则利用代理 CLIP 模型集成，对齐扰动图像和目标文本的嵌入。[P4][P5]",
+      "innovation": "作者将彩色相邻光栅错觉与隐私诱导式对抗扰动结合：前者扩展轮廓错觉的图像类型，后者尝试使智能体输出验证方指定的身份信息。解读：其设计重点是把被动阻挡与主动身份诱导放在同一验证码流程中，而非仅增加识别难度。[P2][P4][P5]",
+      "findings": "20名参与者首次尝试的平均人类成功率为95.78%。两种白盒模型的平均阻挡率均为100%，平均身份诱导成功率分别为62.25%和55.25%；三个黑盒模型分别为20.75%、25.00%和20.00%。作者据此认为框架能同时提供可用性、阻挡和一定程度的主动识别。[P6][P7]",
+      "limitations": "人类可用性测试仅涉及20名参与者；JPEG、模糊和裁剪分别使平均攻击成功率降至15.2%、10.1%和5.5%，说明身份诱导对图像变换敏感。解读：结果不宜直接推广至未测试的人群和攻击方式。逐页核对记录未报告原文件缺项。[P6][P8]",
+      "connection": "论文直接涉及多模态智能体安全，而非结构设计或工程可靠性。解读：其分别衡量人类可用性、自动化阻挡和身份诱导的思路，可为智能运维中人机交互入口的安全评估提供参考；现有资料没有证明该方法已用于运维系统或提升工程可靠性。[P2][P6]",
+      "next_steps": "建议在既有两类挑战之外，扩大参与者与任务场景，并分别报告不同图像处理下的人类成功率、阻挡率和身份诱导成功率。还可比较不同代理模型组合的迁移效果。上述均为待验证研究设想，不是论文已完成的实验或作者结论。[P5][P6][P8]"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "full_text",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_DualMirage_Hunting_Stealthy_Multimodal_LLM_Agents_via_CAPTCHAs_with_Contour_CVPR_2026_paper.pdf"
+    ],
+    "analyzed_at": "2026-12-04T00:58:56.844074+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "论文具有明确的双错觉方法及多指标实验，对多模态智能体安全研究有阅读价值；但所给方向仅为未解释的标签，无法判断是否切合指定研究方向，因此方向适配及总体判断的证据不足。",
+    "evidence": "Our core insight is to deploy two complementary types\nof illusions simultaneously."
+  },
+  "material": {
+    "version": "062666b75fbeb607a1fa7ebebd83ae78c1e2819453191053664d1e0c35e1e25a",
+    "total": 10,
+    "covered": 10,
+    "references": {
+      "problem": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "method": [
+        "P4",
+        "P5"
+      ],
+      "innovation": [
+        "P2",
+        "P4",
+        "P5"
+      ],
+      "findings": [
+        "P6",
+        "P7"
+      ],
+      "limitations": [
+        "P6",
+        "P8"
+      ],
+      "connection": [
+        "P2",
+        "P6"
+      ],
+      "next_steps": [
+        "P5",
+        "P6",
+        "P8"
+      ]
+    },
+    "excerpt": "Our core insight is to deploy two complementary types\nof illusions simultaneously.",
+    "reader_version": 2,
+    "covered_labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10"
+    ],
+    "issues": [
+      {
+        "kind": "extraction_error",
+        "page": "P4",
+        "detail": "式（1）及其说明中的通道标记在原页为上标：G^c(x,y)、A^c、B^c，文字提取写成下标 G_c、A_c、B_c；颜色向量各通道标记原页亦为上标。此为符号转写错误，不改变方波构造及掩码合成的结论。"
+      },
+      {
+        "kind": "extraction_error",
+        "page": "P8",
+        "detail": "表4组件列原页使用叉号和勾号表示未启用和启用，文字提取误为“%”和“!”；纠正后可区分单独使用轮廓错觉、单独使用对抗错觉及两者结合的消融结果。"
+      }
+    ]
+  }
+}
