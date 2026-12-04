@@ -1,0 +1,40 @@
+{
+  "paper_id": "05f5280ecae5",
+  "fingerprint": "302bb920a9447b85f0ebb88f411590b6eefd9c44d65dfd634b690d93b12c2871",
+  "analysis": {
+    "title_zh": "认知基础提升大语言模型对人类集体行为的模拟",
+    "summary": "【摘要】论文关注大语言模型代理能否模拟人类互动形成的集体行为。作者提出“认知奠基”，考察仅使用基于人类数据拟合的行为决策规则的定性内容，能否改善代理模拟。啤酒分销游戏的231场实验显示，七个模型经处理后的轨迹拟合均有改善，推断的决策参数通常更接近人类校准参考，但效果因角色和模型而异。作者认为其可作为候选行为替代模型，仍需针对具体任务验证。[摘要]",
+    "recommendation": "【解读】如果关注大语言模型代理、行为建模或多主体反馈系统，建议阅读：该研究将集体轨迹与推断决策参数共同用于评估，并报告了跨角色、模型及提示设计的差异；但目前仅有摘要，无法核查具体实现。[摘要]",
+    "deep_read": {
+      "problem": "【摘要】论文指出，模型给出看似合理的回答，并不能证明它采用了人类的决策过程。在多代理互动中，局部合理的选择还会经由延迟和反馈累积为集体结果。因此，作者探问行为决策规则的定性内容能否驱动更贴近人类的代理行为。[摘要]",
+      "method": "【摘要】作者将行为模型中由人类数据拟合出的决策规则的定性内容用于驱动大语言模型代理，并称之为“认知奠基”。研究在啤酒分销游戏的231场实验中考察七个模型，同时使用独立经验数据以及不同提示和记忆设计进行检验；摘要未交代具体实现。[摘要]",
+      "innovation": "【摘要】论文提出的问题是，行为模型决策规则的“qualitative content alone”能否驱动大语言模型代理，而非仅要求代理生成看似合理的回答。【解读】其值得关注之处在于尝试把人类行为模型中的定性知识引入代理；仅凭摘要无法判断这一思路相对于既有工作的首创性。[摘要]",
+      "findings": "【摘要】未经认知奠基的代理能够重现游戏的不稳定性，却未能准确反映其幅度、时序和传播；认知奠基改善了所有七个模型的轨迹拟合，推断的决策参数通常也更接近人类校准参考，但改善在不同角色和模型之间并不均衡。摘要未提供具体效应量。[摘要]",
+      "limitations": "【摘要】作者将这类模型定位为候选行为替代模型，并强调需要针对具体任务验证；同时，认知奠基的效果因角色和模型而异。【解读】现有资料未给出规则构造细节、误差大小或验证数据的具体范围，因此无法进一步评估适用边界。[摘要]",
+      "connection": "【解读】啤酒分销游戏中的延迟、反馈与集体结果，为思考智能运维中多参与方决策的连锁影响提供了类比；但摘要没有报告运维场景，也未涉及结构设计或可靠性研究，不能据此认定方法能够直接迁移或改善这些领域的实际性能。[摘要]",
+      "next_steps": "【建议】若考虑后续研究，可先核查全文中的认知规则构造、轨迹拟合指标和独立数据验证方式，再选择具体场景设计任务级验证，并分别检查角色和模型间的表现差异。这是基于摘要提出的研究建议，不是作者已完成的实验或已证实的应用。[摘要]"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "abstract",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://www.nature.com/articles/s43588-026-01080-z"
+    ],
+    "analyzed_at": "2026-12-04T21:24:24.624043+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "资料仅给出方向标签“direction_7a61b97a”，未解释其研究主题，因此无法确认论文是否切合给定方向，direction_fit 暂记为 false，而非断言不匹配。摘要明确提出认知奠基方法并报告七个模型的轨迹拟合改善，具有进一步阅读价值；但方向含义缺失使现有证据不足以支持完整判断。",
+    "evidence": "Here we show, across 231 sessions of the Beer Distribution Game, a supply-chain experiment in which players’ orders amplify demand swings, that grounding moves seven LLMs toward human-calibrated behavior."
+  },
+  "material": {
+    "version": "9f4c701f7cddae16f05cf3aecf480637211e9e1f1ad7358491b297dca64be3fc",
+    "total": 1,
+    "covered": 1,
+    "references": {},
+    "excerpt": "Here we show, across 231 sessions of the Beer Distribution Game, a supply-chain experiment in which players’ orders amplify demand swings, that grounding moves seven LLMs toward human-calibrated behavior."
+  }
+}
