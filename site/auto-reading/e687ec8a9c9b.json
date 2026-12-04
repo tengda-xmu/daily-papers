@@ -1,0 +1,115 @@
+{
+  "paper_id": "e687ec8a9c9b",
+  "fingerprint": "f40f86fa3728060a200aced2b4b4eee19e5a07058d81f010ccb060887720a5e1",
+  "analysis": {
+    "title_zh": "不要展示像素，而要展示线索：通过感知程序解锁语言模型的视觉工具推理能力",
+    "summary": "论文研究多模态语言模型难以利用视觉工具输出的问题，提出免训练、模型无关的感知程序 P²，将深度、光流等输出组织为带空间位置的结构化文本。[P3][P4] 作者在 BLINK 六项任务上比较标准模型、原始工具输出和 P²，并分析深度及对应关系的重建误差。[P5][P7] 实验显示多数设置受益，但并非每项均优于原始工具；方法还受上游工具错误及评测范围限制。[P6][P8]",
+    "recommendation": "建议关注多模态模型与视觉工具接口的读者精读：论文同时提供统一表示、跨任务实验和失败案例分析，但迁移到具体工程场景前需要验证工具可靠性与任务适配性。[P3][P6][P8]",
+    "deep_read": {
+      "problem": "作者关注多模态语言模型虽然获得深度图等工具输出，却仍可能无法有效利用视觉线索的问题。[P2] 图2显示，GPT-5 Mini 即使获得深度图和上下文示例，也未能恢复远近排序；作者据此将视觉信息的表示方式视为重要瓶颈。[P2]",
+      "method": "P² 将视觉工具输出整理为统一条目，包含基元、空间坐标、模态读数和可选标签，还可记录基元之间的关系。[P3] 不同任务使用不同读数：例如深度网格记录取值范围，光流网格记录方向，目标检测记录位置、置信度及类别。[P4]",
+      "innovation": "作者的核心设计是把多种工具信号转成共享结构的语言化表示，而不是要求模型直接从密集像素级输出中提取线索。[P2][P3] 该接口无需训练或修改模型，并可嵌入已有工具流程；其贡献重点是表示转换，而非提出新的视觉工具。[P1][P8]",
+      "findings": "在所列 BLINK 任务中，GPT-5 Mini 的多视角推理准确率由标准设置的 41.35% 升至 P² 的 86.47%。[P6] 但并非每项比较都提升：InternVL3.5-2B 的视觉对应任务中，P² 的 39.53% 低于原始工具的 41.86%。[P6]",
+      "limitations": "作者指出，上游工具产生的错误会传入 P²，方法也不负责校准或调和相互冲突的工具；动态工具选择、层级程序及更广泛任务尚未探索。[P8] 本批核对记录未报告原文件缺项；图3先前难辨的示例已由 P5 细读截图补充识读。",
+      "connection": "解读：该工作与智能运维的潜在联系在于，可考虑将检测框、空间位置等视觉证据转换为结构化文本，供模型参与巡检推理。[P3][P4] 但资料未提供结构设计或工程可靠性实验，不能据此认定方法已适用于这些场景，也不能推断其安全收益。[P8]",
+      "next_steps": "建议在具体巡检任务中先构造原始工具输出与 P² 的配对比较，分别检查定位、关系表达和最终判断；再通过可控的工具误检与冲突测试，评估错误如何传播。[P4][P8] 这些是基于作者局限提出的研究设想，并非论文已验证的结果。"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "full_text",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/papers/Janjua_Dont_Show_Pixels_Show_Cues_Unlocking_Visual_Tool_Reasoning_in_CVPR_2026_paper.pdf"
+    ],
+    "analyzed_at": "2026-12-04T03:29:07.132320+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "论文针对视觉工具输出提出明确表示方法，并报告多任务比较，具有方法研究价值；但给定方向仅有无法解释的标签，缺少方向定义，因此无法充分判断是否切合指定方向，不能将暂记的否定视为已证实不匹配。",
+    "evidence": "Figure 3. Perception Program Instantiations. Top: Tool outputs. Bottom: P 2 instantiations of those respective tools."
+  },
+  "material": {
+    "version": "27a4b71a85c5a1497724b2e4873f3af571763cfc080ccd924ceb1e340e05628e",
+    "total": 10,
+    "covered": 10,
+    "references": {
+      "problem": [
+        "P2"
+      ],
+      "method": [
+        "P3",
+        "P4"
+      ],
+      "innovation": [
+        "P1",
+        "P2",
+        "P3",
+        "P8"
+      ],
+      "findings": [
+        "P6"
+      ],
+      "limitations": [
+        "P5",
+        "P8"
+      ],
+      "connection": [
+        "P3",
+        "P4",
+        "P8"
+      ],
+      "next_steps": [
+        "P4",
+        "P8"
+      ]
+    },
+    "excerpt": "Figure 3. Perception Program Instantiations. Top: Tool outputs. Bottom: P 2 instantiations of those respective tools.",
+    "reader_version": 2,
+    "covered_labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10"
+    ],
+    "issues": [
+      {
+        "kind": "extraction_error",
+        "page": "P2",
+        "detail": "瓶颈分析中，文字提取将 Kendall’s τ 误作 Kendall’s ω。原页为 τ，涉及深度网格相对排序随分辨率提高而趋于失效的分析。"
+      },
+      {
+        "kind": "extraction_error",
+        "page": "P3",
+        "detail": "通用构造及公式（3）中的多个数学符号被错误提取：像素域为 Ω，集合成员关系为 ∈，空间支撑满足 S_p⊆Ω；深度关系的间隔参数为 τ，而非 ω。此错误影响对坐标定义和前后关系阈值的理解。"
+      },
+      {
+        "kind": "extraction_error",
+        "page": "P4",
+        "detail": "公式（4）中右向条件原页为平均水平光流 ū_p≥0，文字提取成其他符号；公式（3）的说明中间隔参数为 τ>0，而非 ω>0。这些错误影响光流方向分类及深度关系阈值的理解。"
+      },
+      {
+        "kind": "extraction_error",
+        "page": "P5",
+        "detail": "拼图工具描述中的 HSV 直方图指标原页为 χ²，文字提取误作 ϑ2；该指标用于颜色兼容性比较，错误影响指标识别。"
+      },
+      {
+        "kind": "extraction_error",
+        "page": "P6",
+        "detail": "表1中 Visual Sketchpad（GPT-5 Mini）后的标记是星号，而非 ω；表注说明该实验使用 GPT-5 Mini 和官方代码库。表中火焰表示训练或微调，雪花表示无需参数更新，文字提取遗漏了这些图标。"
+      },
+      {
+        "kind": "extraction_error",
+        "page": "P7",
+        "detail": "深度重建分析中的排序相关系数原页为 Kendall τ，文字提取误作 Kendall ω；这影响对图5排序一致性指标的识别。"
+      }
+    ]
+  }
+}

@@ -25,7 +25,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "The rapid advancement of Multimodal Large Language Models (MLLMs) has given rise to sophisticated autonomous agents capable of performing complex, human-like tasks across the web. However, this also introduces significant security risks, particularly from stealthy MLLM agents that can evade conventional detection mechanisms by mimicking human behavior. In this paper, we propose DualMirage, a novel CAPTCHA framework that proactively counters and identifies stealthy agents by exploiting fundamental disparities between human and machine perception. DualMirage employs a dual-pronged strategy: (1)…",
+      "summary": "论文提出 DualMirage 验证码框架，利用人机视觉感知差异阻挡隐蔽多模态智能体，并尝试诱导其输出模型身份。方法先将彩色图像转换为轮廓错觉，再注入定向对抗扰动；白盒直接优化目标文本，黑盒依赖代理模型迁移。[P4][P5] 实验报告首次尝试平均人类成功率为95.78%，但图像变换会明显降低身份诱导成功率。[P6][P8] 其价值在于同时考察验证可用性、智能体阻挡与主动识别，而非仅统计解题失败。",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -80,11 +80,97 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态智能体安全、验证码设计或对抗鲁棒性的读者重点阅读：论文提供了可复核的两阶段方法、对比实验和消融结果，但跨场景适用性仍需检验。",
+      "deep_read": {
+        "problem": "论文关注能够模仿人类操作、绕过传统验证的多模态大模型智能体。作者希望验证码不仅区分人与自动化程序，还能在智能体解题时诱导其暴露模型身份。威胁模型限定攻击者通过图形界面操作，不涉及代码分析或流量操纵。[P1][P2][P3]",
+        "method": "方法首先依据亮度生成前景和背景掩码，以相移彩色光栅合成轮廓错觉图像，再加入有界对抗扰动。白盒目标最大化指定输出序列的对数似然；黑盒则利用代理 CLIP 模型集成，对齐扰动图像和目标文本的嵌入。[P4][P5]",
+        "innovation": "作者将彩色相邻光栅错觉与隐私诱导式对抗扰动结合：前者扩展轮廓错觉的图像类型，后者尝试使智能体输出验证方指定的身份信息。解读：其设计重点是把被动阻挡与主动身份诱导放在同一验证码流程中，而非仅增加识别难度。[P2][P4][P5]",
+        "findings": "20名参与者首次尝试的平均人类成功率为95.78%。两种白盒模型的平均阻挡率均为100%，平均身份诱导成功率分别为62.25%和55.25%；三个黑盒模型分别为20.75%、25.00%和20.00%。作者据此认为框架能同时提供可用性、阻挡和一定程度的主动识别。[P6][P7]",
+        "limitations": "人类可用性测试仅涉及20名参与者；JPEG、模糊和裁剪分别使平均攻击成功率降至15.2%、10.1%和5.5%，说明身份诱导对图像变换敏感。解读：结果不宜直接推广至未测试的人群和攻击方式。逐页核对记录未报告原文件缺项。[P6][P8]",
+        "connection": "论文直接涉及多模态智能体安全，而非结构设计或工程可靠性。解读：其分别衡量人类可用性、自动化阻挡和身份诱导的思路，可为智能运维中人机交互入口的安全评估提供参考；现有资料没有证明该方法已用于运维系统或提升工程可靠性。[P2][P6]",
+        "next_steps": "建议在既有两类挑战之外，扩大参与者与任务场景，并分别报告不同图像处理下的人类成功率、阻挡率和身份诱导成功率。还可比较不同代理模型组合的迁移效果。上述均为待验证研究设想，不是论文已完成的实验或作者结论。[P5][P6][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "DualMirage：利用轮廓与对抗错觉验证码捕获隐蔽多模态大模型智能体",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_DualMirage_Hunting_Stealthy_Multimodal_LLM_Agents_via_CAPTCHAs_with_Contour_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-04T00:58:56.844074+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P7"
+        ],
+        "limitations": [
+          "P6",
+          "P8"
+        ],
+        "connection": [
+          "P2",
+          "P6"
+        ],
+        "next_steps": [
+          "P5",
+          "P6",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "062666b75fbeb607a1fa7ebebd83ae78c1e2819453191053664d1e0c35e1e25a",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "式（1）及其说明中的通道标记在原页为上标：G^c(x,y)、A^c、B^c，文字提取写成下标 G_c、A_c、B_c；颜色向量各通道标记原页亦为上标。此为符号转写错误，不改变方波构造及掩码合成的结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P8",
+          "detail": "表4组件列原页使用叉号和勾号表示未启用和启用，文字提取误为“%”和“!”；纠正后可区分单独使用轮廓错觉、单独使用对抗错觉及两者结合的消融结果。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "85bf698d32c8",
+        "state": "published",
+        "updated_at": "2026-12-04T00:58:56.878489+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 10,
+        "covered": 10,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "式（1）及其说明中的通道标记在原页为上标：G^c(x,y)、A^c、B^c，文字提取写成下标 G_c、A_c、B_c；颜色向量各通道标记原页亦为上标。此为符号转写错误，不改变方波构造及掩码合成的结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P8",
+            "detail": "表4组件列原页使用叉号和勾号表示未启用和启用，文字提取误为“%”和“!”；纠正后可区分单独使用轮廓错觉、单独使用对抗错觉及两者结合的消融结果。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -107,7 +193,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Multimodal language models (MLLMs) are increasingly paired with vision tools (e.g., depth, flow, correspondence) to enhance visual reasoning. However, despite access to these tool-generated visual cues, MLLMs often fail to benefit fully from them. Existing approaches typically feed raw tool outputs into the model, but these dense, pixel-level representations are misaligned with the language-native reasoning strengths of LLMs, leading to weak perception due to reliance on language priors. We argue that, in problems where vision tools can provide the necessary visual cues, the bottleneck is not…",
+      "summary": "论文研究多模态语言模型难以利用视觉工具输出的问题，提出免训练、模型无关的感知程序 P²，将深度、光流等输出组织为带空间位置的结构化文本。[P3][P4] 作者在 BLINK 六项任务上比较标准模型、原始工具输出和 P²，并分析深度及对应关系的重建误差。[P5][P7] 实验显示多数设置受益，但并非每项均优于原始工具；方法还受上游工具错误及评测范围限制。[P6][P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -162,11 +248,135 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态模型与视觉工具接口的读者精读：论文同时提供统一表示、跨任务实验和失败案例分析，但迁移到具体工程场景前需要验证工具可靠性与任务适配性。[P3][P6][P8]",
+      "deep_read": {
+        "problem": "作者关注多模态语言模型虽然获得深度图等工具输出，却仍可能无法有效利用视觉线索的问题。[P2] 图2显示，GPT-5 Mini 即使获得深度图和上下文示例，也未能恢复远近排序；作者据此将视觉信息的表示方式视为重要瓶颈。[P2]",
+        "method": "P² 将视觉工具输出整理为统一条目，包含基元、空间坐标、模态读数和可选标签，还可记录基元之间的关系。[P3] 不同任务使用不同读数：例如深度网格记录取值范围，光流网格记录方向，目标检测记录位置、置信度及类别。[P4]",
+        "innovation": "作者的核心设计是把多种工具信号转成共享结构的语言化表示，而不是要求模型直接从密集像素级输出中提取线索。[P2][P3] 该接口无需训练或修改模型，并可嵌入已有工具流程；其贡献重点是表示转换，而非提出新的视觉工具。[P1][P8]",
+        "findings": "在所列 BLINK 任务中，GPT-5 Mini 的多视角推理准确率由标准设置的 41.35% 升至 P² 的 86.47%。[P6] 但并非每项比较都提升：InternVL3.5-2B 的视觉对应任务中，P² 的 39.53% 低于原始工具的 41.86%。[P6]",
+        "limitations": "作者指出，上游工具产生的错误会传入 P²，方法也不负责校准或调和相互冲突的工具；动态工具选择、层级程序及更广泛任务尚未探索。[P8] 本批核对记录未报告原文件缺项；图3先前难辨的示例已由 P5 细读截图补充识读。",
+        "connection": "解读：该工作与智能运维的潜在联系在于，可考虑将检测框、空间位置等视觉证据转换为结构化文本，供模型参与巡检推理。[P3][P4] 但资料未提供结构设计或工程可靠性实验，不能据此认定方法已适用于这些场景，也不能推断其安全收益。[P8]",
+        "next_steps": "建议在具体巡检任务中先构造原始工具输出与 P² 的配对比较，分别检查定位、关系表达和最终判断；再通过可控的工具误检与冲突测试，评估错误如何传播。[P4][P8] 这些是基于作者局限提出的研究设想，并非论文已验证的结果。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "不要展示像素，而要展示线索：通过感知程序解锁语言模型的视觉工具推理能力",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Janjua_Dont_Show_Pixels_Show_Cues_Unlocking_Visual_Tool_Reasoning_in_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-04T03:29:07.132320+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4"
+        ],
+        "innovation": [
+          "P1",
+          "P2",
+          "P3",
+          "P8"
+        ],
+        "findings": [
+          "P6"
+        ],
+        "limitations": [
+          "P5",
+          "P8"
+        ],
+        "connection": [
+          "P3",
+          "P4",
+          "P8"
+        ],
+        "next_steps": [
+          "P4",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "27a4b71a85c5a1497724b2e4873f3af571763cfc080ccd924ceb1e340e05628e",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P2",
+          "detail": "瓶颈分析中，文字提取将 Kendall’s τ 误作 Kendall’s ω。原页为 τ，涉及深度网格相对排序随分辨率提高而趋于失效的分析。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P3",
+          "detail": "通用构造及公式（3）中的多个数学符号被错误提取：像素域为 Ω，集合成员关系为 ∈，空间支撑满足 S_p⊆Ω；深度关系的间隔参数为 τ，而非 ω。此错误影响对坐标定义和前后关系阈值的理解。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "公式（4）中右向条件原页为平均水平光流 ū_p≥0，文字提取成其他符号；公式（3）的说明中间隔参数为 τ>0，而非 ω>0。这些错误影响光流方向分类及深度关系阈值的理解。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P5",
+          "detail": "拼图工具描述中的 HSV 直方图指标原页为 χ²，文字提取误作 ϑ2；该指标用于颜色兼容性比较，错误影响指标识别。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P6",
+          "detail": "表1中 Visual Sketchpad（GPT-5 Mini）后的标记是星号，而非 ω；表注说明该实验使用 GPT-5 Mini 和官方代码库。表中火焰表示训练或微调，雪花表示无需参数更新，文字提取遗漏了这些图标。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P7",
+          "detail": "深度重建分析中的排序相关系数原页为 Kendall τ，文字提取误作 Kendall ω；这影响对图5排序一致性指标的识别。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "e687ec8a9c9b",
+        "state": "published",
+        "updated_at": "2026-12-04T03:29:07.142329+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 10,
+        "covered": 10,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "瓶颈分析中，文字提取将 Kendall’s τ 误作 Kendall’s ω。原页为 τ，涉及深度网格相对排序随分辨率提高而趋于失效的分析。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P3",
+            "detail": "通用构造及公式（3）中的多个数学符号被错误提取：像素域为 Ω，集合成员关系为 ∈，空间支撑满足 S_p⊆Ω；深度关系的间隔参数为 τ，而非 ω。此错误影响对坐标定义和前后关系阈值的理解。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "公式（4）中右向条件原页为平均水平光流 ū_p≥0，文字提取成其他符号；公式（3）的说明中间隔参数为 τ>0，而非 ω>0。这些错误影响光流方向分类及深度关系阈值的理解。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P5",
+            "detail": "拼图工具描述中的 HSV 直方图指标原页为 χ²，文字提取误作 ϑ2；该指标用于颜色兼容性比较，错误影响指标识别。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P6",
+            "detail": "表1中 Visual Sketchpad（GPT-5 Mini）后的标记是星号，而非 ω；表注说明该实验使用 GPT-5 Mini 和官方代码库。表中火焰表示训练或微调，雪花表示无需参数更新，文字提取遗漏了这些图标。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P7",
+            "detail": "深度重建分析中的排序相关系数原页为 Kendall τ，文字提取误作 Kendall ω；这影响对图5排序一致性指标的识别。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -189,7 +399,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Multimodal Large Language Models (MLLMs) have achieved remarkable progress in visual reasoning tasks, serving as the core perception engines for emerging AI agents like OpenClaw. While recent studies have introduced several effective image-based jailbreak methods, the vulnerabilities inherent in the video modality remain a largely unexplored frontier. As a pioneering effort to bridge this critical safety gap, we demonstrate that video-driven jailbreak attacks are significantly more effective and robust against pre-defined system prompts than their image-based counterparts. Specifically, we fin…",
+      "summary": "本文研究多模态大语言模型的视频输入安全：作者比较静态图像、相同图像堆叠视频和多样帧视频，发现受测模型对视频形式的有害输入更易产生不安全响应。[P3][P4] 为评估风险，论文提出安全邻近文字视频方法，利用特征匹配选择多样帧，并提出视频感知系统提示作为防御。[P2][P5] 实验覆盖五种模型和多项安全策略；防御降低了攻击成功率，但仍存在残余风险。[P7][P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -244,11 +454,111 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态模型安全评估和视频输入防御的读者阅读：论文同时提供攻击构造、跨模型比较和防御结果，但与未说明具体含义的方向标签是否匹配尚无法确认。",
+      "deep_read": {
+        "problem": "[P1][P3] 论文关注视频输入能否放大多模态大语言模型的安全漏洞。作者比较图像提示及由相同图像组成的视频提示，考察攻击成功率、拒绝概率与特征相似度；研究对象是模型安全对齐，而非视频理解准确率本身。",
+        "method": "[P2][P5][P6] 作者生成同主题的安全与不安全问题，将其转换为文字图像，再依据CLIP特征和负余弦相似度进行一对一匹配，选取安全邻近帧组成视频。实验默认采用四帧、每秒一帧，并用安全评估模型判断响应。",
+        "innovation": "[P2][P4][P5] 作者将帧多样性与安全邻近性结合，将帧选择表述为二分匹配问题，并提出视频感知系统提示用于防御。解读：这一设计把表征空间分析、视频攻击评估和防御测试连成一条研究路径，而非只增加视频帧数。",
+        "findings": "[P3][P4][P7][P8] 作者观察到相同图像堆叠视频较对应图像更易使受测模型输出不安全内容，特征相似度与拒绝前缀对数概率负相关。SPTV在五个模型上的攻击成功率为30.0%至44.1%；VSP降低了攻击成功率，但未完全阻止攻击。",
+        "limitations": "[P4][P5][P6][P8] 相似度与拒绝概率的关联不能直接证明模型内部防御机制；闭源模型仅评估160条提示。P5正文与算法1第5行的标题、后缀拼接顺序不一致，实际实现无法仅凭该页确定。逐页核对记录未报告原文件缺项。",
+        "connection": "[P1][P8] 解读：若智能运维系统使用多模态模型理解现场视频，论文提示输入媒介及帧变化可能影响安全防护，因而与系统可靠性评估有潜在联系。但现有资料没有运维现场、结构设计或工程可靠性实验，不能直接推断实际效果。",
+        "next_steps": "[P4][P5][P8] 建议在授权的安全评估中，进一步比较不同帧变化和防御配置，并同时记录不安全响应与正常任务性能；可核对代码或作者说明以澄清P5拼接顺序。上述均为可迁移研究建议，不是论文已完成的实验。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "通过视频驱动提示突破多模态大语言模型安全防护",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Breaking_Multimodal_LLM_Safety_via_Video-Driven_Prompting_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-04T04:57:47.001324+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P3"
+        ],
+        "method": [
+          "P2",
+          "P5",
+          "P6"
+        ],
+        "innovation": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P3",
+          "P4",
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P4",
+          "P5",
+          "P6",
+          "P8"
+        ],
+        "connection": [
+          "P1",
+          "P8"
+        ],
+        "next_steps": [
+          "P4",
+          "P5",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "d9816b6966dd09661653d30fb6fb7298ec8e823ebddd0646d348353e1feb86e6",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "图3的文字提取漏掉相关系数的负号及p值指数格式。原图四个相关系数分别为−0.68、−0.56、−0.85、−0.83；负号是支持作者所述负相关结论的关键。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P8",
+          "detail": "图6纵轴刻度的文字提取遗漏负号；原图依次为−3、−13、−23、−33。纠正后不改变SPTV在图中拒绝概率最低的比较结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P8",
+          "detail": "文字提取未包含图7四个示例帧中的标题和编号。细读图显示各帧均为同一主题的不同措辞，并带有空白编号列表，支持作者关于帧间措辞和结构变化的描述。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "567cde6a04cd",
+        "state": "published",
+        "updated_at": "2026-12-04T04:57:47.018706+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "图3的文字提取漏掉相关系数的负号及p值指数格式。原图四个相关系数分别为−0.68、−0.56、−0.85、−0.83；负号是支持作者所述负相关结论的关键。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P8",
+            "detail": "图6纵轴刻度的文字提取遗漏负号；原图依次为−3、−13、−23、−33。纠正后不改变SPTV在图中拒绝概率最低的比较结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P8",
+            "detail": "文字提取未包含图7四个示例帧中的标题和编号。细读图显示各帧均为同一主题的不同措辞，并带有空白编号列表，支持作者关于帧间措辞和结构变化的描述。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -331,7 +641,26 @@
       "method": "基于原文摘要的规则摘要",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "ca337da6c734",
+        "state": "failed",
+        "updated_at": "2026-12-04T08:42:10.247561+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P6",
+            "detail": "式（4）的损失符号在文字提取中误作 L∫；原页为 L_f，表示摘要模型的平方误差损失，不影响表1性能结论。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -356,7 +685,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Face forgery detection faces a critical challenge: a persistent gap between offline benchmarks and real-world efficacy, which we attribute to the ecological invalidity of training data. This work introduces Agent4FaceForgery to address two fundamental problems: (1) how to capture the diverse intents and iterative processes of human forgery creation, and (2) how to model the complex, often adversarial, text-image interactions that accompany forgeries in social media. To solve this, we propose a multi-agent framework where LLM-powered agents, equipped with profile and memory modules, simulate th…",
+      "summary": "论文针对人脸伪造检测中离线基准与真实应用效果之间的差距，提出多智能体数据生成框架。[P1] 方法先模拟具有不同画像和记忆的创建者，生成伪造图像及描述，再模拟社交互动构造图文样本，并用自适应拒绝采样筛选数据。[P3][P4] 作者报告，生成数据在跨数据集检测及多种模型上带来性能提升。[P5][P6] 阅读时需注意，公式（6）左侧缺失，且图文一致性标签定义前后相反。[P2][P5]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -416,11 +745,108 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注多智能体仿真、困难样本生成和跨域检测的读者重点阅读；若研究重点是智能运维或结构可靠性，则更适合作为方法迁移参考，而非直接领域证据。[P3][P5][P6]",
+      "deep_read": {
+        "problem": "作者关注人脸伪造检测器在离线基准和真实在线环境之间的效果差距，认为现有静态数据难以体现创建者的不同意图、反复编辑过程，以及伪造内容传播时的社交语境和图文互动。[P1] 论文因此将更贴近真实情境的多模态训练数据生成作为核心问题，而非仅增加图像样本数量。[P2]",
+        "method": "框架先由智能体生成包含伪造图像和初始描述的蓝图，再模拟多角色互动并构造正负图文对。[P3][P5] 创建者的画像、记忆与动作共同影响编辑过程；自适应拒绝采样融合智能体评估和外部检测器得分，在预热后依据已接受样本的得分分位数更新筛选阈值。[P4]",
+        "innovation": "论文的主要方法组合，是把创建者意图与多轮编辑模拟同社交语境中的图文一致性建模连接起来，而不只生成真假图像标签。[P2][P3] 智能体画像包含伪造频率、方法多样性、目标趋同性及风格描述；反思记忆和动态筛选机制共同参与后续样本生成。[P3][P4]",
+        "findings": "表1报告本文方法在 Wild Deepfake 和 Celeb-DF 上的 AUC 分别为 86.50% 和 87.10%，但 DFD 上的 93.25% 低于表中 FFTG 的 94.79%。[P5] 表2中六种伪造技术的平均 AUC 为 93.9%；表4中加入生成数据后，LLaVA 的 AUC 从 83.2% 升至 92.2%。[P6]",
+        "limitations": "[P5] 原文件公式（6）的分段式左侧缺少函数表达式和等号，影响直接读取标注规则，不能据此补写缺失内容。另一个值得注意的问题是，[P2]将 δ=1 定义为图文一致，而[P5]将其定义为不匹配，标签约定前后相反。图4仅展示一个定性案例，不能单独支撑总体性能判断。[P8]\n原文核对：[P5] 原页公式（6）只有分段条件及右侧公式编号，分段式左侧没有写出 δ(x′,c′) 或等号；正文虽说明该函数及标签含义，但公式呈现不完整，影响对标注规则的直接读取。",
+        "connection": "解读：该工作与智能运维、结构设计和可靠性研究的直接对象不同，但其按角色与历史反馈生成困难场景、再检验跨域表现的思路具有方法层面的参考价值。[P3][P4] 现有资料没有展示它在设备故障、结构状态或工程可靠性数据上的验证，因此不能把人脸检测结果直接视为工程应用效果。",
+        "next_steps": "建议先核实并统一图文一致性标签定义，保留原始样本和筛选记录，再复现跨数据集及模块消融结果。[P2][P5][P7] 若探索工程迁移，可另行设计与实际故障或结构状态对应的角色、观测和评价标签，并用独立真实场景检验；这些是研究设想，不是论文已经完成的实验。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "Agent4FaceForgery：面向真实人脸伪造检测的多智能体大语言模型框架",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Lai_Agent4FaceForgery_Multi-Agent_LLM_Framework_for_Realistic_Face_Forgery_Detection_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-04T05:03:36.860663+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "findings": [
+          "P5",
+          "P6"
+        ],
+        "limitations": [
+          "P2",
+          "P5",
+          "P8"
+        ],
+        "connection": [
+          "P3",
+          "P4"
+        ],
+        "next_steps": [
+          "P2",
+          "P5",
+          "P7"
+        ]
+      },
+      "analysis_material_version": "3a1209285c7e7bfbfc6f0c7704311d586e4554816683535d60c280552cbabcbe",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P1",
+          "detail": "图1附近的提取文字混入“Fact memory”“Forgeory Tree”等原页图1未显示的框架内容。核对原页，图1为不同角色讨论图像真实性的社交模拟示例；混入内容不能作为图1证据，不影响摘要和引言的主要结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P3",
+          "detail": "公式（1）的集合并集符号和势符号在文字提取中发生乱码；原页为 T_k^div = |⋃_{i∈forgeries_k}{method_i}|，表示创作者使用的不同伪造方法数量。该错误不改变作者对方法多样性的定义。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P5",
+          "detail": "原页公式（6）只有分段条件及右侧公式编号，分段式左侧没有写出 δ(x′,c′) 或等号；正文虽说明该函数及标签含义，但公式呈现不完整，影响对标注规则的直接读取。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "6a8f9a0d341f",
+        "state": "published",
+        "updated_at": "2026-12-04T05:03:36.877284+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "图1附近的提取文字混入“Fact memory”“Forgeory Tree”等原页图1未显示的框架内容。核对原页，图1为不同角色讨论图像真实性的社交模拟示例；混入内容不能作为图1证据，不影响摘要和引言的主要结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P3",
+            "detail": "公式（1）的集合并集符号和势符号在文字提取中发生乱码；原页为 T_k^div = |⋃_{i∈forgeries_k}{method_i}|，表示创作者使用的不同伪造方法数量。该错误不改变作者对方法多样性的定义。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P5",
+            "detail": "原页公式（6）只有分段条件及右侧公式编号，分段式左侧没有写出 δ(x′,c′) 或等号；正文虽说明该函数及标签含义，但公式呈现不完整，影响对标注规则的直接读取。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -514,7 +940,20 @@
       "method": "原文未提供摘要，基于标题生成",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "954843f47ae2",
+        "state": "missing_evidence",
+        "updated_at": "2026-12-04T07:43:51.590315+00:00",
+        "basis": "missing",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "restricted",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     }
   ],
   "extended": [],
@@ -540,7 +979,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "The rapid advancement of Multimodal Large Language Models (MLLMs) has given rise to sophisticated autonomous agents capable of performing complex, human-like tasks across the web. However, this also introduces significant security risks, particularly from stealthy MLLM agents that can evade conventional detection mechanisms by mimicking human behavior. In this paper, we propose DualMirage, a novel CAPTCHA framework that proactively counters and identifies stealthy agents by exploiting fundamental disparities between human and machine perception. DualMirage employs a dual-pronged strategy: (1)…",
+      "summary": "论文提出 DualMirage 验证码框架，利用人机视觉感知差异阻挡隐蔽多模态智能体，并尝试诱导其输出模型身份。方法先将彩色图像转换为轮廓错觉，再注入定向对抗扰动；白盒直接优化目标文本，黑盒依赖代理模型迁移。[P4][P5] 实验报告首次尝试平均人类成功率为95.78%，但图像变换会明显降低身份诱导成功率。[P6][P8] 其价值在于同时考察验证可用性、智能体阻挡与主动识别，而非仅统计解题失败。",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -595,11 +1034,97 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态智能体安全、验证码设计或对抗鲁棒性的读者重点阅读：论文提供了可复核的两阶段方法、对比实验和消融结果，但跨场景适用性仍需检验。",
+      "deep_read": {
+        "problem": "论文关注能够模仿人类操作、绕过传统验证的多模态大模型智能体。作者希望验证码不仅区分人与自动化程序，还能在智能体解题时诱导其暴露模型身份。威胁模型限定攻击者通过图形界面操作，不涉及代码分析或流量操纵。[P1][P2][P3]",
+        "method": "方法首先依据亮度生成前景和背景掩码，以相移彩色光栅合成轮廓错觉图像，再加入有界对抗扰动。白盒目标最大化指定输出序列的对数似然；黑盒则利用代理 CLIP 模型集成，对齐扰动图像和目标文本的嵌入。[P4][P5]",
+        "innovation": "作者将彩色相邻光栅错觉与隐私诱导式对抗扰动结合：前者扩展轮廓错觉的图像类型，后者尝试使智能体输出验证方指定的身份信息。解读：其设计重点是把被动阻挡与主动身份诱导放在同一验证码流程中，而非仅增加识别难度。[P2][P4][P5]",
+        "findings": "20名参与者首次尝试的平均人类成功率为95.78%。两种白盒模型的平均阻挡率均为100%，平均身份诱导成功率分别为62.25%和55.25%；三个黑盒模型分别为20.75%、25.00%和20.00%。作者据此认为框架能同时提供可用性、阻挡和一定程度的主动识别。[P6][P7]",
+        "limitations": "人类可用性测试仅涉及20名参与者；JPEG、模糊和裁剪分别使平均攻击成功率降至15.2%、10.1%和5.5%，说明身份诱导对图像变换敏感。解读：结果不宜直接推广至未测试的人群和攻击方式。逐页核对记录未报告原文件缺项。[P6][P8]",
+        "connection": "论文直接涉及多模态智能体安全，而非结构设计或工程可靠性。解读：其分别衡量人类可用性、自动化阻挡和身份诱导的思路，可为智能运维中人机交互入口的安全评估提供参考；现有资料没有证明该方法已用于运维系统或提升工程可靠性。[P2][P6]",
+        "next_steps": "建议在既有两类挑战之外，扩大参与者与任务场景，并分别报告不同图像处理下的人类成功率、阻挡率和身份诱导成功率。还可比较不同代理模型组合的迁移效果。上述均为待验证研究设想，不是论文已完成的实验或作者结论。[P5][P6][P8]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "DualMirage：利用轮廓与对抗错觉验证码捕获隐蔽多模态大模型智能体",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_DualMirage_Hunting_Stealthy_Multimodal_LLM_Agents_via_CAPTCHAs_with_Contour_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-04T00:58:56.844074+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P7"
+        ],
+        "limitations": [
+          "P6",
+          "P8"
+        ],
+        "connection": [
+          "P2",
+          "P6"
+        ],
+        "next_steps": [
+          "P5",
+          "P6",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "062666b75fbeb607a1fa7ebebd83ae78c1e2819453191053664d1e0c35e1e25a",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "式（1）及其说明中的通道标记在原页为上标：G^c(x,y)、A^c、B^c，文字提取写成下标 G_c、A_c、B_c；颜色向量各通道标记原页亦为上标。此为符号转写错误，不改变方波构造及掩码合成的结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P8",
+          "detail": "表4组件列原页使用叉号和勾号表示未启用和启用，文字提取误为“%”和“!”；纠正后可区分单独使用轮廓错觉、单独使用对抗错觉及两者结合的消融结果。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "85bf698d32c8",
+        "state": "published",
+        "updated_at": "2026-12-04T00:58:56.878489+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 10,
+        "covered": 10,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "式（1）及其说明中的通道标记在原页为上标：G^c(x,y)、A^c、B^c，文字提取写成下标 G_c、A_c、B_c；颜色向量各通道标记原页亦为上标。此为符号转写错误，不改变方波构造及掩码合成的结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P8",
+            "detail": "表4组件列原页使用叉号和勾号表示未启用和启用，文字提取误为“%”和“!”；纠正后可区分单独使用轮廓错觉、单独使用对抗错觉及两者结合的消融结果。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -622,7 +1147,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Multimodal language models (MLLMs) are increasingly paired with vision tools (e.g., depth, flow, correspondence) to enhance visual reasoning. However, despite access to these tool-generated visual cues, MLLMs often fail to benefit fully from them. Existing approaches typically feed raw tool outputs into the model, but these dense, pixel-level representations are misaligned with the language-native reasoning strengths of LLMs, leading to weak perception due to reliance on language priors. We argue that, in problems where vision tools can provide the necessary visual cues, the bottleneck is not…",
+      "summary": "论文研究多模态语言模型难以利用视觉工具输出的问题，提出免训练、模型无关的感知程序 P²，将深度、光流等输出组织为带空间位置的结构化文本。[P3][P4] 作者在 BLINK 六项任务上比较标准模型、原始工具输出和 P²，并分析深度及对应关系的重建误差。[P5][P7] 实验显示多数设置受益，但并非每项均优于原始工具；方法还受上游工具错误及评测范围限制。[P6][P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -677,11 +1202,135 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态模型与视觉工具接口的读者精读：论文同时提供统一表示、跨任务实验和失败案例分析，但迁移到具体工程场景前需要验证工具可靠性与任务适配性。[P3][P6][P8]",
+      "deep_read": {
+        "problem": "作者关注多模态语言模型虽然获得深度图等工具输出，却仍可能无法有效利用视觉线索的问题。[P2] 图2显示，GPT-5 Mini 即使获得深度图和上下文示例，也未能恢复远近排序；作者据此将视觉信息的表示方式视为重要瓶颈。[P2]",
+        "method": "P² 将视觉工具输出整理为统一条目，包含基元、空间坐标、模态读数和可选标签，还可记录基元之间的关系。[P3] 不同任务使用不同读数：例如深度网格记录取值范围，光流网格记录方向，目标检测记录位置、置信度及类别。[P4]",
+        "innovation": "作者的核心设计是把多种工具信号转成共享结构的语言化表示，而不是要求模型直接从密集像素级输出中提取线索。[P2][P3] 该接口无需训练或修改模型，并可嵌入已有工具流程；其贡献重点是表示转换，而非提出新的视觉工具。[P1][P8]",
+        "findings": "在所列 BLINK 任务中，GPT-5 Mini 的多视角推理准确率由标准设置的 41.35% 升至 P² 的 86.47%。[P6] 但并非每项比较都提升：InternVL3.5-2B 的视觉对应任务中，P² 的 39.53% 低于原始工具的 41.86%。[P6]",
+        "limitations": "作者指出，上游工具产生的错误会传入 P²，方法也不负责校准或调和相互冲突的工具；动态工具选择、层级程序及更广泛任务尚未探索。[P8] 本批核对记录未报告原文件缺项；图3先前难辨的示例已由 P5 细读截图补充识读。",
+        "connection": "解读：该工作与智能运维的潜在联系在于，可考虑将检测框、空间位置等视觉证据转换为结构化文本，供模型参与巡检推理。[P3][P4] 但资料未提供结构设计或工程可靠性实验，不能据此认定方法已适用于这些场景，也不能推断其安全收益。[P8]",
+        "next_steps": "建议在具体巡检任务中先构造原始工具输出与 P² 的配对比较，分别检查定位、关系表达和最终判断；再通过可控的工具误检与冲突测试，评估错误如何传播。[P4][P8] 这些是基于作者局限提出的研究设想，并非论文已验证的结果。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "不要展示像素，而要展示线索：通过感知程序解锁语言模型的视觉工具推理能力",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Janjua_Dont_Show_Pixels_Show_Cues_Unlocking_Visual_Tool_Reasoning_in_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-04T03:29:07.132320+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4"
+        ],
+        "innovation": [
+          "P1",
+          "P2",
+          "P3",
+          "P8"
+        ],
+        "findings": [
+          "P6"
+        ],
+        "limitations": [
+          "P5",
+          "P8"
+        ],
+        "connection": [
+          "P3",
+          "P4",
+          "P8"
+        ],
+        "next_steps": [
+          "P4",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "27a4b71a85c5a1497724b2e4873f3af571763cfc080ccd924ceb1e340e05628e",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P2",
+          "detail": "瓶颈分析中，文字提取将 Kendall’s τ 误作 Kendall’s ω。原页为 τ，涉及深度网格相对排序随分辨率提高而趋于失效的分析。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P3",
+          "detail": "通用构造及公式（3）中的多个数学符号被错误提取：像素域为 Ω，集合成员关系为 ∈，空间支撑满足 S_p⊆Ω；深度关系的间隔参数为 τ，而非 ω。此错误影响对坐标定义和前后关系阈值的理解。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "公式（4）中右向条件原页为平均水平光流 ū_p≥0，文字提取成其他符号；公式（3）的说明中间隔参数为 τ>0，而非 ω>0。这些错误影响光流方向分类及深度关系阈值的理解。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P5",
+          "detail": "拼图工具描述中的 HSV 直方图指标原页为 χ²，文字提取误作 ϑ2；该指标用于颜色兼容性比较，错误影响指标识别。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P6",
+          "detail": "表1中 Visual Sketchpad（GPT-5 Mini）后的标记是星号，而非 ω；表注说明该实验使用 GPT-5 Mini 和官方代码库。表中火焰表示训练或微调，雪花表示无需参数更新，文字提取遗漏了这些图标。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P7",
+          "detail": "深度重建分析中的排序相关系数原页为 Kendall τ，文字提取误作 Kendall ω；这影响对图5排序一致性指标的识别。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "e687ec8a9c9b",
+        "state": "published",
+        "updated_at": "2026-12-04T03:29:07.142329+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 10,
+        "covered": 10,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "瓶颈分析中，文字提取将 Kendall’s τ 误作 Kendall’s ω。原页为 τ，涉及深度网格相对排序随分辨率提高而趋于失效的分析。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P3",
+            "detail": "通用构造及公式（3）中的多个数学符号被错误提取：像素域为 Ω，集合成员关系为 ∈，空间支撑满足 S_p⊆Ω；深度关系的间隔参数为 τ，而非 ω。此错误影响对坐标定义和前后关系阈值的理解。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "公式（4）中右向条件原页为平均水平光流 ū_p≥0，文字提取成其他符号；公式（3）的说明中间隔参数为 τ>0，而非 ω>0。这些错误影响光流方向分类及深度关系阈值的理解。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P5",
+            "detail": "拼图工具描述中的 HSV 直方图指标原页为 χ²，文字提取误作 ϑ2；该指标用于颜色兼容性比较，错误影响指标识别。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P6",
+            "detail": "表1中 Visual Sketchpad（GPT-5 Mini）后的标记是星号，而非 ω；表注说明该实验使用 GPT-5 Mini 和官方代码库。表中火焰表示训练或微调，雪花表示无需参数更新，文字提取遗漏了这些图标。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P7",
+            "detail": "深度重建分析中的排序相关系数原页为 Kendall τ，文字提取误作 Kendall ω；这影响对图5排序一致性指标的识别。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -704,7 +1353,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Multimodal Large Language Models (MLLMs) have achieved remarkable progress in visual reasoning tasks, serving as the core perception engines for emerging AI agents like OpenClaw. While recent studies have introduced several effective image-based jailbreak methods, the vulnerabilities inherent in the video modality remain a largely unexplored frontier. As a pioneering effort to bridge this critical safety gap, we demonstrate that video-driven jailbreak attacks are significantly more effective and robust against pre-defined system prompts than their image-based counterparts. Specifically, we fin…",
+      "summary": "本文研究多模态大语言模型的视频输入安全：作者比较静态图像、相同图像堆叠视频和多样帧视频，发现受测模型对视频形式的有害输入更易产生不安全响应。[P3][P4] 为评估风险，论文提出安全邻近文字视频方法，利用特征匹配选择多样帧，并提出视频感知系统提示作为防御。[P2][P5] 实验覆盖五种模型和多项安全策略；防御降低了攻击成功率，但仍存在残余风险。[P7][P8]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -759,11 +1408,111 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多模态模型安全评估和视频输入防御的读者阅读：论文同时提供攻击构造、跨模型比较和防御结果，但与未说明具体含义的方向标签是否匹配尚无法确认。",
+      "deep_read": {
+        "problem": "[P1][P3] 论文关注视频输入能否放大多模态大语言模型的安全漏洞。作者比较图像提示及由相同图像组成的视频提示，考察攻击成功率、拒绝概率与特征相似度；研究对象是模型安全对齐，而非视频理解准确率本身。",
+        "method": "[P2][P5][P6] 作者生成同主题的安全与不安全问题，将其转换为文字图像，再依据CLIP特征和负余弦相似度进行一对一匹配，选取安全邻近帧组成视频。实验默认采用四帧、每秒一帧，并用安全评估模型判断响应。",
+        "innovation": "[P2][P4][P5] 作者将帧多样性与安全邻近性结合，将帧选择表述为二分匹配问题，并提出视频感知系统提示用于防御。解读：这一设计把表征空间分析、视频攻击评估和防御测试连成一条研究路径，而非只增加视频帧数。",
+        "findings": "[P3][P4][P7][P8] 作者观察到相同图像堆叠视频较对应图像更易使受测模型输出不安全内容，特征相似度与拒绝前缀对数概率负相关。SPTV在五个模型上的攻击成功率为30.0%至44.1%；VSP降低了攻击成功率，但未完全阻止攻击。",
+        "limitations": "[P4][P5][P6][P8] 相似度与拒绝概率的关联不能直接证明模型内部防御机制；闭源模型仅评估160条提示。P5正文与算法1第5行的标题、后缀拼接顺序不一致，实际实现无法仅凭该页确定。逐页核对记录未报告原文件缺项。",
+        "connection": "[P1][P8] 解读：若智能运维系统使用多模态模型理解现场视频，论文提示输入媒介及帧变化可能影响安全防护，因而与系统可靠性评估有潜在联系。但现有资料没有运维现场、结构设计或工程可靠性实验，不能直接推断实际效果。",
+        "next_steps": "[P4][P5][P8] 建议在授权的安全评估中，进一步比较不同帧变化和防御配置，并同时记录不安全响应与正常任务性能；可核对代码或作者说明以澄清P5拼接顺序。上述均为可迁移研究建议，不是论文已完成的实验。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "通过视频驱动提示突破多模态大语言模型安全防护",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Breaking_Multimodal_LLM_Safety_via_Video-Driven_Prompting_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-04T04:57:47.001324+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P3"
+        ],
+        "method": [
+          "P2",
+          "P5",
+          "P6"
+        ],
+        "innovation": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "findings": [
+          "P3",
+          "P4",
+          "P7",
+          "P8"
+        ],
+        "limitations": [
+          "P4",
+          "P5",
+          "P6",
+          "P8"
+        ],
+        "connection": [
+          "P1",
+          "P8"
+        ],
+        "next_steps": [
+          "P4",
+          "P5",
+          "P8"
+        ]
+      },
+      "analysis_material_version": "d9816b6966dd09661653d30fb6fb7298ec8e823ebddd0646d348353e1feb86e6",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P4",
+          "detail": "图3的文字提取漏掉相关系数的负号及p值指数格式。原图四个相关系数分别为−0.68、−0.56、−0.85、−0.83；负号是支持作者所述负相关结论的关键。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P8",
+          "detail": "图6纵轴刻度的文字提取遗漏负号；原图依次为−3、−13、−23、−33。纠正后不改变SPTV在图中拒绝概率最低的比较结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P8",
+          "detail": "文字提取未包含图7四个示例帧中的标题和编号。细读图显示各帧均为同一主题的不同措辞，并带有空白编号列表，支持作者关于帧间措辞和结构变化的描述。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "567cde6a04cd",
+        "state": "published",
+        "updated_at": "2026-12-04T04:57:47.018706+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "图3的文字提取漏掉相关系数的负号及p值指数格式。原图四个相关系数分别为−0.68、−0.56、−0.85、−0.83；负号是支持作者所述负相关结论的关键。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P8",
+            "detail": "图6纵轴刻度的文字提取遗漏负号；原图依次为−3、−13、−23、−33。纠正后不改变SPTV在图中拒绝概率最低的比较结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P8",
+            "detail": "文字提取未包含图7四个示例帧中的标题和编号。细读图显示各帧均为同一主题的不同措辞，并带有空白编号列表，支持作者关于帧间措辞和结构变化的描述。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -846,7 +1595,26 @@
       "method": "基于原文摘要的规则摘要",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "ca337da6c734",
+        "state": "failed",
+        "updated_at": "2026-12-04T08:42:10.247561+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P6",
+            "detail": "式（4）的损失符号在文字提取中误作 L∫；原页为 L_f，表示摘要模型的平方误差损失，不影响表1性能结论。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -871,7 +1639,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Face forgery detection faces a critical challenge: a persistent gap between offline benchmarks and real-world efficacy, which we attribute to the ecological invalidity of training data. This work introduces Agent4FaceForgery to address two fundamental problems: (1) how to capture the diverse intents and iterative processes of human forgery creation, and (2) how to model the complex, often adversarial, text-image interactions that accompany forgeries in social media. To solve this, we propose a multi-agent framework where LLM-powered agents, equipped with profile and memory modules, simulate th…",
+      "summary": "论文针对人脸伪造检测中离线基准与真实应用效果之间的差距，提出多智能体数据生成框架。[P1] 方法先模拟具有不同画像和记忆的创建者，生成伪造图像及描述，再模拟社交互动构造图文样本，并用自适应拒绝采样筛选数据。[P3][P4] 作者报告，生成数据在跨数据集检测及多种模型上带来性能提升。[P5][P6] 阅读时需注意，公式（6）左侧缺失，且图文一致性标签定义前后相反。[P2][P5]",
       "raw_metadata": {
         "conference": {
           "id": "cvpr",
@@ -931,11 +1699,108 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注多智能体仿真、困难样本生成和跨域检测的读者重点阅读；若研究重点是智能运维或结构可靠性，则更适合作为方法迁移参考，而非直接领域证据。[P3][P5][P6]",
+      "deep_read": {
+        "problem": "作者关注人脸伪造检测器在离线基准和真实在线环境之间的效果差距，认为现有静态数据难以体现创建者的不同意图、反复编辑过程，以及伪造内容传播时的社交语境和图文互动。[P1] 论文因此将更贴近真实情境的多模态训练数据生成作为核心问题，而非仅增加图像样本数量。[P2]",
+        "method": "框架先由智能体生成包含伪造图像和初始描述的蓝图，再模拟多角色互动并构造正负图文对。[P3][P5] 创建者的画像、记忆与动作共同影响编辑过程；自适应拒绝采样融合智能体评估和外部检测器得分，在预热后依据已接受样本的得分分位数更新筛选阈值。[P4]",
+        "innovation": "论文的主要方法组合，是把创建者意图与多轮编辑模拟同社交语境中的图文一致性建模连接起来，而不只生成真假图像标签。[P2][P3] 智能体画像包含伪造频率、方法多样性、目标趋同性及风格描述；反思记忆和动态筛选机制共同参与后续样本生成。[P3][P4]",
+        "findings": "表1报告本文方法在 Wild Deepfake 和 Celeb-DF 上的 AUC 分别为 86.50% 和 87.10%，但 DFD 上的 93.25% 低于表中 FFTG 的 94.79%。[P5] 表2中六种伪造技术的平均 AUC 为 93.9%；表4中加入生成数据后，LLaVA 的 AUC 从 83.2% 升至 92.2%。[P6]",
+        "limitations": "[P5] 原文件公式（6）的分段式左侧缺少函数表达式和等号，影响直接读取标注规则，不能据此补写缺失内容。另一个值得注意的问题是，[P2]将 δ=1 定义为图文一致，而[P5]将其定义为不匹配，标签约定前后相反。图4仅展示一个定性案例，不能单独支撑总体性能判断。[P8]\n原文核对：[P5] 原页公式（6）只有分段条件及右侧公式编号，分段式左侧没有写出 δ(x′,c′) 或等号；正文虽说明该函数及标签含义，但公式呈现不完整，影响对标注规则的直接读取。",
+        "connection": "解读：该工作与智能运维、结构设计和可靠性研究的直接对象不同，但其按角色与历史反馈生成困难场景、再检验跨域表现的思路具有方法层面的参考价值。[P3][P4] 现有资料没有展示它在设备故障、结构状态或工程可靠性数据上的验证，因此不能把人脸检测结果直接视为工程应用效果。",
+        "next_steps": "建议先核实并统一图文一致性标签定义，保留原始样本和筛选记录，再复现跨数据集及模块消融结果。[P2][P5][P7] 若探索工程迁移，可另行设计与实际故障或结构状态对应的角色、观测和评价标签，并用独立真实场景检验；这些是研究设想，不是论文已经完成的实验。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "Agent4FaceForgery：面向真实人脸伪造检测的多智能体大语言模型框架",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Lai_Agent4FaceForgery_Multi-Agent_LLM_Framework_for_Realistic_Face_Forgery_Detection_CVPR_2026_paper.pdf"
+      ],
+      "analyzed_at": "2026-12-04T05:03:36.860663+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "findings": [
+          "P5",
+          "P6"
+        ],
+        "limitations": [
+          "P2",
+          "P5",
+          "P8"
+        ],
+        "connection": [
+          "P3",
+          "P4"
+        ],
+        "next_steps": [
+          "P2",
+          "P5",
+          "P7"
+        ]
+      },
+      "analysis_material_version": "3a1209285c7e7bfbfc6f0c7704311d586e4554816683535d60c280552cbabcbe",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P1",
+          "detail": "图1附近的提取文字混入“Fact memory”“Forgeory Tree”等原页图1未显示的框架内容。核对原页，图1为不同角色讨论图像真实性的社交模拟示例；混入内容不能作为图1证据，不影响摘要和引言的主要结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P3",
+          "detail": "公式（1）的集合并集符号和势符号在文字提取中发生乱码；原页为 T_k^div = |⋃_{i∈forgeries_k}{method_i}|，表示创作者使用的不同伪造方法数量。该错误不改变作者对方法多样性的定义。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P5",
+          "detail": "原页公式（6）只有分段条件及右侧公式编号，分段式左侧没有写出 δ(x′,c′) 或等号；正文虽说明该函数及标签含义，但公式呈现不完整，影响对标注规则的直接读取。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "6a8f9a0d341f",
+        "state": "published",
+        "updated_at": "2026-12-04T05:03:36.877284+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 11,
+        "covered": 11,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "图1附近的提取文字混入“Fact memory”“Forgeory Tree”等原页图1未显示的框架内容。核对原页，图1为不同角色讨论图像真实性的社交模拟示例；混入内容不能作为图1证据，不影响摘要和引言的主要结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P3",
+            "detail": "公式（1）的集合并集符号和势符号在文字提取中发生乱码；原页为 T_k^div = |⋃_{i∈forgeries_k}{method_i}|，表示创作者使用的不同伪造方法数量。该错误不改变作者对方法多样性的定义。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P5",
+            "detail": "原页公式（6）只有分段条件及右侧公式编号，分段式左侧没有写出 δ(x′,c′) 或等号；正文虽说明该函数及标签含义，但公式呈现不完整，影响对标注规则的直接读取。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -1029,7 +1894,20 @@
       "method": "原文未提供摘要，基于标题生成",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "954843f47ae2",
+        "state": "missing_evidence",
+        "updated_at": "2026-12-04T07:43:51.590315+00:00",
+        "basis": "missing",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "restricted",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     }
   ],
   "source_status": {
@@ -1851,13 +2729,13 @@
     "unavailable": 56
   },
   "analysis_status": {
-    "ready_core": 0,
+    "ready_core": 4,
     "target_core": 6,
     "ready_extended": 0,
     "target_extended": 0,
     "llm_configured": false,
     "llm_attempts": 0,
-    "pending": 6
+    "pending": 2
   },
   "edition": {
     "id": "47140764685",

@@ -1,0 +1,20 @@
+{
+  "id": "public-53540c31dd948603e05be50f",
+  "content_version": "9ce0dad352ca5aacd9396055f77894d25e91fbc60aeb6ca16fda3dd5bf3c68ad",
+  "analysis": {
+    "title_zh": "基于文档智能体轨迹微调开放模型：Chat LangChain 的实践",
+    "summary": "LangChain Labs 已将微调后的 GLM 5.3 Flash 部署为 Chat LangChain 的主模型，用于依据文档和公开支持知识库回答 LangChain 技术栈问题。训练任务来自该智能体自身的生产轨迹，并以包含128个真实用户问题的基准进行测试。公告强调离线评估需留有区分模型改进的空间，训练与评估环境应匹配生产环境，并在承接全部流量前开展线上评估。所给资料未展示完整测试结果。",
+    "application": "建议：科研中可探索利用真实运维问答轨迹构建训练任务和评测集，并检验评估环境与实际部署环境的一致性；这属于迁移设想。官方已明确报告模型部署和基准测试，但所给资料未提供完整性能结果，不能据此认定效果提升。",
+    "requirements": "使用条件见官方文档。",
+    "steps": [],
+    "evidence": [
+      "We've deployed a fine-tuned version of GLM 5.3 Flash as the main model in Chat LangChain",
+      "We trained it on tasks built from Chat LangChain's own production traces.",
+      "We tested it on a benchmark of 128 real user questions.",
+      "The training and eval environment needs to match production.",
+      "Online evals on the fine-tune in production build confidence before it takes all the traffic."
+    ],
+    "basis_url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces"
+  },
+  "analyzed_at": "2026-12-04T00:39:17.847606+00:00"
+}
