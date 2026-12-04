@@ -1,0 +1,107 @@
+{
+  "paper_id": "567cde6a04cd",
+  "fingerprint": "7d9dbdc214d328394da208f834389e63e20486ee136d4f02ef1a8a3ae4dfb8b7",
+  "analysis": {
+    "title_zh": "通过视频驱动提示突破多模态大语言模型安全防护",
+    "summary": "本文研究多模态大语言模型的视频输入安全：作者比较静态图像、相同图像堆叠视频和多样帧视频，发现受测模型对视频形式的有害输入更易产生不安全响应。[P3][P4] 为评估风险，论文提出安全邻近文字视频方法，利用特征匹配选择多样帧，并提出视频感知系统提示作为防御。[P2][P5] 实验覆盖五种模型和多项安全策略；防御降低了攻击成功率，但仍存在残余风险。[P7][P8]",
+    "recommendation": "建议关注多模态模型安全评估和视频输入防御的读者阅读：论文同时提供攻击构造、跨模型比较和防御结果，但与未说明具体含义的方向标签是否匹配尚无法确认。",
+    "deep_read": {
+      "problem": "[P1][P3] 论文关注视频输入能否放大多模态大语言模型的安全漏洞。作者比较图像提示及由相同图像组成的视频提示，考察攻击成功率、拒绝概率与特征相似度；研究对象是模型安全对齐，而非视频理解准确率本身。",
+      "method": "[P2][P5][P6] 作者生成同主题的安全与不安全问题，将其转换为文字图像，再依据CLIP特征和负余弦相似度进行一对一匹配，选取安全邻近帧组成视频。实验默认采用四帧、每秒一帧，并用安全评估模型判断响应。",
+      "innovation": "[P2][P4][P5] 作者将帧多样性与安全邻近性结合，将帧选择表述为二分匹配问题，并提出视频感知系统提示用于防御。解读：这一设计把表征空间分析、视频攻击评估和防御测试连成一条研究路径，而非只增加视频帧数。",
+      "findings": "[P3][P4][P7][P8] 作者观察到相同图像堆叠视频较对应图像更易使受测模型输出不安全内容，特征相似度与拒绝前缀对数概率负相关。SPTV在五个模型上的攻击成功率为30.0%至44.1%；VSP降低了攻击成功率，但未完全阻止攻击。",
+      "limitations": "[P4][P5][P6][P8] 相似度与拒绝概率的关联不能直接证明模型内部防御机制；闭源模型仅评估160条提示。P5正文与算法1第5行的标题、后缀拼接顺序不一致，实际实现无法仅凭该页确定。逐页核对记录未报告原文件缺项。",
+      "connection": "[P1][P8] 解读：若智能运维系统使用多模态模型理解现场视频，论文提示输入媒介及帧变化可能影响安全防护，因而与系统可靠性评估有潜在联系。但现有资料没有运维现场、结构设计或工程可靠性实验，不能直接推断实际效果。",
+      "next_steps": "[P4][P5][P8] 建议在授权的安全评估中，进一步比较不同帧变化和防御配置，并同时记录不安全响应与正常任务性能；可核对代码或作者说明以澄清P5拼接顺序。上述均为可迁移研究建议，不是论文已完成的实验。"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "full_text",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Breaking_Multimodal_LLM_Safety_via_Video-Driven_Prompting_CVPR_2026_paper.pdf"
+    ],
+    "analyzed_at": "2026-12-04T04:57:47.001324+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "论文提供了明确的视频安全评估方法及防御实验，具有多模态安全研究价值；但给定资料仅有不具语义的方向标签，无法判断是否切合指定研究方向，因此不足以支持完整的方向匹配判断。",
+    "evidence": "to\nobtain diverse safety-proximal frames, we formulate frame\nselection as a bipartite matching problem. The Hungarian\nMatching algorithm is employed to solve it."
+  },
+  "material": {
+    "version": "d9816b6966dd09661653d30fb6fb7298ec8e823ebddd0646d348353e1feb86e6",
+    "total": 11,
+    "covered": 11,
+    "references": {
+      "problem": [
+        "P1",
+        "P3"
+      ],
+      "method": [
+        "P2",
+        "P5",
+        "P6"
+      ],
+      "innovation": [
+        "P2",
+        "P4",
+        "P5"
+      ],
+      "findings": [
+        "P3",
+        "P4",
+        "P7",
+        "P8"
+      ],
+      "limitations": [
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ],
+      "connection": [
+        "P1",
+        "P8"
+      ],
+      "next_steps": [
+        "P4",
+        "P5",
+        "P8"
+      ]
+    },
+    "excerpt": "to\nobtain diverse safety-proximal frames, we formulate frame\nselection as a bipartite matching problem. The Hungarian\nMatching algorithm is employed to solve it.",
+    "reader_version": 2,
+    "covered_labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11"
+    ],
+    "issues": [
+      {
+        "kind": "extraction_error",
+        "page": "P4",
+        "detail": "图3的文字提取漏掉相关系数的负号及p值指数格式。原图四个相关系数分别为−0.68、−0.56、−0.85、−0.83；负号是支持作者所述负相关结论的关键。"
+      },
+      {
+        "kind": "extraction_error",
+        "page": "P8",
+        "detail": "图6纵轴刻度的文字提取遗漏负号；原图依次为−3、−13、−23、−33。纠正后不改变SPTV在图中拒绝概率最低的比较结论。"
+      },
+      {
+        "kind": "extraction_error",
+        "page": "P8",
+        "detail": "文字提取未包含图7四个示例帧中的标题和编号。细读图显示各帧均为同一主题的不同措辞，并带有空白编号列表，支持作者关于帧间措辞和结构变化的描述。"
+      }
+    ]
+  }
+}
