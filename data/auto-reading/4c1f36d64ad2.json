@@ -1,0 +1,101 @@
+{
+  "paper_id": "4c1f36d64ad2",
+  "fingerprint": "2e1d4618b0801e08c0b1dd4f75d115c6f9098f48a42fa4bae2c3ad0934968aab",
+  "analysis": {
+    "title_zh": "REAT：面向多轮数学教学的反思式经验增强辅导框架",
+    "summary": "论文研究大语言模型如何在多轮数学辅导中积累并复用教学经验，而非仅生成正确答案。REAT 通过观察者、评论者和导师组成的流程诊断历史对话、修订弱回复，并将合格经验抽象后存入经验库；在线阶段依据学生状态和语义相似度检索指导。模拟实验及人工评估显示教学评分有所提升，但真实课堂效果和长期迁移仍待验证。[P1][P5][P8][P10]",
+    "recommendation": "如果关注多智能体反思、经验检索和质量控制，建议重点阅读其经验构建流程、随机检索消融及人工评估；若研究重点是智能运维或结构可靠性，则需先判断方法迁移价值，不能视为直接领域成果。[P5][P8][P9]",
+    "deep_read": {
+      "problem": "论文关注多轮数学辅导中的教学能力缺口：模型能够解题，并不意味着能持续诊断学生误解、提供适当支架并调整策略。已有静态提示或多智能体流程难以把历史交互中的反思反馈转化为实时可用的教学经验。[P1][P3]",
+      "method": "REAT 先由观察者记录学生状态和教师行为，评论者按五个维度评分，导师修订薄弱回复；复检合格后将经验去除题目特定数字和变量。在线检索先按状态过滤，再按语义相似度选择经验，经验库持续去重、合并和剪枝。[P4][P5]",
+      "innovation": "论文的设计重点是把角色分工的离线反思、质量门槛和在线状态感知检索连接成经验复用流程。解读：其经验单元聚焦可迁移的教学策略，而非原题事实或逐字对话；这种组合的贡献应结合消融结果理解，不宜断言各组件单独全新。[P3][P5][P9]",
+      "findings": "GSM8K 测试中，Doubao 的轮次级平均分由89.26升至93.51；Test-3 中基线低于90分的样本平均提升10.15分。专家配对比较偏好 REAT 的比例为64.84%。状态匹配后随机选经验反而低于纯提示基线，表明选择质量重要。[P7][P8][P9]",
+      "limitations": "证据主要来自模拟数学辅导，而非真实学习者的课堂成效；跨学科、多模态、长期个性化和生产规模表现仍待验证。原型每轮在线延迟中位数约20.2秒，低收益案例也显示严重逐步计算困难未必能靠经验检索解决。本批笔记未报告原文件缺项。[P10][P14][P21]",
+      "connection": "解读：对智能运维而言，历史交互诊断、经验质量门控和按当前状态检索，可作为组织故障处置经验的参考；对结构设计与可靠性研究，也可启发经验条目与适用条件的管理。论文未在这些领域实验，不能据此认定可直接迁移。[P5][P9][P16]",
+      "next_steps": "建议先在真实课堂比较学习成效与延迟，再考察长期使用及不同学生群体的安全性。若探索运维迁移，可建立带适用状态和来源的处置经验库，对比质量门控、随机检索与状态检索，并由领域专家验证错误建议的风险。[P9][P10][P14]"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "full_text",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://aclanthology.org/2026.emnlp-main.605.pdf"
+    ],
+    "analyzed_at": "2026-12-05T16:34:31.018845+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "论文提供了可复用经验蒸馏、质量门控和状态检索方法，并有消融及人工评估，具有方法阅读价值。但资料只给出不透明的方向标签，未解释指定研究方向，无法可靠判断是否切合；因此方向匹配暂不作肯定结论。",
+    "evidence": "If it passes a strict quality gate γ, a distillation\nfunctionD(·) extracts the structured experience\nenew."
+  },
+  "material": {
+    "version": "843ce2fa11f1f8ee338d64604449ae4550660dbca92d8781b66cb60446b3b874",
+    "total": 23,
+    "covered": 23,
+    "references": {
+      "problem": [
+        "P1",
+        "P3"
+      ],
+      "method": [
+        "P4",
+        "P5"
+      ],
+      "innovation": [
+        "P3",
+        "P5",
+        "P9"
+      ],
+      "findings": [
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "limitations": [
+        "P10",
+        "P14",
+        "P21"
+      ],
+      "connection": [
+        "P5",
+        "P9",
+        "P16"
+      ],
+      "next_steps": [
+        "P9",
+        "P10",
+        "P14"
+      ]
+    },
+    "excerpt": "If it passes a strict quality gate γ, a distillation\nfunctionD(·) extracts the structured experience\nenew.",
+    "reader_version": 2,
+    "covered_labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23"
+    ],
+    "issues": []
+  }
+}
