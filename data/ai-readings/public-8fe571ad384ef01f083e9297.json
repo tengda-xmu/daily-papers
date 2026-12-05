@@ -1,19 +1,20 @@
 {
   "id": "public-8fe571ad384ef01f083e9297",
-  "content_version": "3982b5ba15731f42663e3e58572463cbdc972af824043159358a0cbe808da35e",
+  "content_version": "79c165318fddd0aaf86f2205192cddb8cd754210bd3d27ed4975ec31e3cdc7cf",
   "analysis": {
     "title_zh": "Voice Code Bench 加入 Open ASR Leaderboard",
-    "summary": "Voice Code Bench 现已纳入 Hugging Face Open ASR Leaderboard 的英语短语音结果。该基准由 Besimple 构建，旨在衡量语音转写中关键实体的错误，因为电子邮件地址、命令、账户标识符和文件路径等内容需要精确识别，才能供下游系统使用。基准包含 300 段人工录制的英语工作场景语音，共标注 1,482 个值，适用于考察语音助手和自动语音识别系统对关键内容的识别情况。所给资料未提供具体模型表现或对比结果。",
-    "application": "建议：科研中可借鉴关键实体精确识别的评价思路，探索智能运维语音指令、设备标识和测量值的转写错误；这是迁移建议，并非官方已验证的应用效果。给定资料仅说明该基准的用途与组成，未报告具体性能结果。",
+    "summary": "Voice Code Bench 现已纳入 Hugging Face 的 Open ASR Leaderboard 英语短音频结果，用于衡量语音识别对关键实体的识别错误。该基准包含 300 段人工录制的英语职场音频和 1,482 个标注值，覆盖命令行标志、文件路径、电话号码等，适用于关注关键值能否准确传递给下游系统的语音识别评估。",
+    "application": "建议：科研中可借鉴其对关键实体的评估思路，设计面向智能运维中命令、路径或测量值的语音识别测试；这是迁移建议，并非官方已验证效果。所给资料未报告模型性能或具体应用效果。",
     "requirements": "使用条件见官方文档",
     "steps": [],
     "evidence": [
+      "Word Error Rate (WER) measures transcript similarity, treating every word as equal.",
+      "For critical entities like email addresses, commands, account identifiers, URLs, dates, file paths, dollar amounts, product codes, and measurements, downstream systems need the exact value to act on.",
       "Besimple built Voice Code Bench to measure these errors.",
-      "It’s now part of the English short-form results on Hugging Face’s Open ASR Leaderboard",
-      "The benchmark contains 300 human-recorded English workplace clips with 1,482 annotated values, including command-line flags, file paths, and phone numbers.",
-      "For critical entities like email addresses, commands, account identifiers, URLs, dates, file paths, dollar amounts, product codes, and measurements, downstream systems need the exact value to act on."
+      "It’s now part of the English short-form results on Hugging Face’s Open ASR Leaderboard .",
+      "The benchmark contains 300 human-recorded English workplace clips with 1,482 annotated values, including command-line flags, file paths, and phone numbers."
     ],
     "basis_url": "https://huggingface.co/blog/voice-code-bench"
   },
-  "analyzed_at": "2026-12-04T21:58:05.650887+00:00"
+  "analyzed_at": "2026-12-05T21:39:03.221230+00:00"
 }
