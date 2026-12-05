@@ -189,8 +189,8 @@
         "article_state": "complete",
         "article_stage": "",
         "reason": "not_found",
-        "total": 1,
-        "covered": 1,
+        "total": 0,
+        "covered": 0,
         "pdf_available": false,
         "issues": []
       }
@@ -402,8 +402,8 @@
         "article_state": "complete",
         "article_stage": "",
         "reason": "not_found",
-        "total": 1,
-        "covered": 1,
+        "total": 0,
+        "covered": 0,
         "pdf_available": false,
         "issues": []
       }
@@ -613,8 +613,8 @@
         "article_state": "complete",
         "article_stage": "",
         "reason": "not_found",
-        "total": 1,
-        "covered": 1,
+        "total": 0,
+        "covered": 0,
         "pdf_available": false,
         "issues": []
       }
@@ -767,8 +767,8 @@
         "state": "published",
         "updated_at": "2026-12-05T06:45:29.051350+00:00",
         "basis": "full_text",
-        "article_state": "pending",
-        "article_stage": "",
+        "article_state": "failed",
+        "article_stage": "facts",
         "reason": "",
         "total": 15,
         "covered": 15,
@@ -808,7 +808,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Current Large Language Models (LLMs) excel at solving complex mathematical problems, yet this proficiency does not inherently translate into effective tutoring. While advanced LLM tutors may leverage multi-agent frameworks or fine-tuning, most still lack a mechanism to systematically accumulate and reuse pedagogical experience over time, limiting their adaptability to diverse student needs during fluid, multi-turn interactions. To bridge this gap, we propose the Reflective Experience-Augmented Tutoring (REAT) framework, which couples experience distillation from historical dialogues with real-…",
+      "summary": "论文研究大语言模型如何在多轮数学辅导中积累并复用教学经验，而非仅生成正确答案。REAT 通过观察者、评论者和导师组成的流程诊断历史对话、修订弱回复，并将合格经验抽象后存入经验库；在线阶段依据学生状态和语义相似度检索指导。模拟实验及人工评估显示教学评分有所提升，但真实课堂效果和长期迁移仍待验证。[P1][P5][P8][P10]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -867,11 +867,77 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "如果关注多智能体反思、经验检索和质量控制，建议重点阅读其经验构建流程、随机检索消融及人工评估；若研究重点是智能运维或结构可靠性，则需先判断方法迁移价值，不能视为直接领域成果。[P5][P8][P9]",
+      "deep_read": {
+        "problem": "论文关注多轮数学辅导中的教学能力缺口：模型能够解题，并不意味着能持续诊断学生误解、提供适当支架并调整策略。已有静态提示或多智能体流程难以把历史交互中的反思反馈转化为实时可用的教学经验。[P1][P3]",
+        "method": "REAT 先由观察者记录学生状态和教师行为，评论者按五个维度评分，导师修订薄弱回复；复检合格后将经验去除题目特定数字和变量。在线检索先按状态过滤，再按语义相似度选择经验，经验库持续去重、合并和剪枝。[P4][P5]",
+        "innovation": "论文的设计重点是把角色分工的离线反思、质量门槛和在线状态感知检索连接成经验复用流程。解读：其经验单元聚焦可迁移的教学策略，而非原题事实或逐字对话；这种组合的贡献应结合消融结果理解，不宜断言各组件单独全新。[P3][P5][P9]",
+        "findings": "GSM8K 测试中，Doubao 的轮次级平均分由89.26升至93.51；Test-3 中基线低于90分的样本平均提升10.15分。专家配对比较偏好 REAT 的比例为64.84%。状态匹配后随机选经验反而低于纯提示基线，表明选择质量重要。[P7][P8][P9]",
+        "limitations": "证据主要来自模拟数学辅导，而非真实学习者的课堂成效；跨学科、多模态、长期个性化和生产规模表现仍待验证。原型每轮在线延迟中位数约20.2秒，低收益案例也显示严重逐步计算困难未必能靠经验检索解决。本批笔记未报告原文件缺项。[P10][P14][P21]",
+        "connection": "解读：对智能运维而言，历史交互诊断、经验质量门控和按当前状态检索，可作为组织故障处置经验的参考；对结构设计与可靠性研究，也可启发经验条目与适用条件的管理。论文未在这些领域实验，不能据此认定可直接迁移。[P5][P9][P16]",
+        "next_steps": "建议先在真实课堂比较学习成效与延迟，再考察长期使用及不同学生群体的安全性。若探索运维迁移，可建立带适用状态和来源的处置经验库，对比质量门控、随机检索与状态检索，并由领域专家验证错误建议的风险。[P9][P10][P14]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "REAT：面向多轮数学教学的反思式经验增强辅导框架",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://aclanthology.org/2026.emnlp-main.605.pdf"
+      ],
+      "analyzed_at": "2026-12-05T16:34:31.018845+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P3"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P3",
+          "P5",
+          "P9"
+        ],
+        "findings": [
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "limitations": [
+          "P10",
+          "P14",
+          "P21"
+        ],
+        "connection": [
+          "P5",
+          "P9",
+          "P16"
+        ],
+        "next_steps": [
+          "P9",
+          "P10",
+          "P14"
+        ]
+      },
+      "analysis_material_version": "843ce2fa11f1f8ee338d64604449ae4550660dbca92d8781b66cb60446b3b874",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "4c1f36d64ad2",
+        "state": "published",
+        "updated_at": "2026-12-05T16:34:31.036926+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 23,
+        "covered": 23,
+        "pdf_available": true,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -895,7 +961,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Recent work uses LLM agents to reproduce empirical social science results with access to both the data and code. We broaden this scope by asking: Can they reproduce results given only a paper’s methods description and original data? We develop an agentic reproduction system that extracts structured methods descriptions from papers, runs reimplementations under strict information isolation—agents never see the original code, results, or paper—and enables deterministic, cell-level comparison of reproduced outputs to the original results. An LLM-based attribution step traces discrepancies through…",
+      "summary": "论文研究智能体能否仅依据方法描述和原始数据，从头重建社会科学论文的分析代码。作者设计提取、隔离重实现、逐单元格评估和偏差归因流程，在48篇经人工验证可复现的论文上比较模型与框架。最佳配置对已生成系数的符号一致率为91.1%，但纳入未生成系数后为78.0%[P2][P21]。结果表明方法文档、智能体执行及评估流程均可能影响复现；错误归因和跨领域推广仍有不确定性[P7][P10]。",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -954,11 +1020,133 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注科研智能体评测与可复现性的人重点阅读：论文同时展示信息隔离、数值比较、失败归因和重复运行，并报告完成率与成本，便于判断成果的实际适用边界[P4][P14][P23]。",
+      "deep_read": {
+        "problem": "论文关注同数据条件下的重新实现：当智能体无法查看原论文、结果及作者代码时，提取出的方法描述是否足以指导它从头生成分析代码并恢复数值结果。这不同于使用新数据检验结论的重复研究，也不同于直接运行作者现有代码[P1][P2]。",
+        "method": "系统先提取论文方法、原始数据和结果表模板并盲化数值，再让隔离智能体逐表编写脚本；随后按单元格比较原始与复现结果，结合原代码诊断偏差。评分区分近零值、百分比误差、符号错误与缺失，并逐层聚合到表和论文[P4][P5][P17]。",
+        "innovation": "论文的主要方法贡献是把无原代码条件下的分析重实现，与盲化模板、确定性单元格比较和分层偏差归因连接起来。解读：这一组合不仅衡量数值接近程度，还尝试区分论文描述、方法提取和智能体执行各环节的问题，而非将所有失败归为模型能力不足[P3][P4][P41]。",
+        "findings": "最佳配置OpenCode GPT-5.4对已生成系数的符号一致率为91.1%，超过80%的已复现系数落在原结果的95%置信区间内[P2]；将未生成系数纳入分母后，符号一致率为78.0%[P21]。作者还发现结果随模型、框架和论文变化，表级及论文级的可靠复现仍有挑战[P7][P8]。",
+        "limitations": "样本非随机且仅含已验证可复现的48篇论文；错误来源依赖模型判断，49个来源标签仅33个获人工确认[P7][P10]。原文件表5在P15有两条、P16有一条期刊字段空白，影响对应记录的期刊核对，不能据此补写；这不妨碍阅读其余内容。\n原文核对：[P15] 表5中“The Power of Hydroelectric Dams”和“Exposure and Preferences”两条记录的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对这两条记录所属期刊的直接核对，不影响本页其余内容阅读。；[P16] 表5续表中“How Effective Are Monetary Incentives to Vote?”一条的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对该记录所属期刊的直接核对，不影响本页其余内容阅读。",
+        "connection": "解读：论文的盲化评测、分层误差归因和运行审计，可为智能运维或结构可靠性研究中的自动分析复核提供方法参照，例如区分数据缺失与实现偏差。但实验对象是社会科学论文，现有资料没有这些工程领域的直接验证，不能据此认定迁移有效[P4][P10][P42]。",
+        "next_steps": "建议在目标工程任务中建立具有可核验数据和参考结果的样本，先隔离答案与原实现，再同时报告完成率、数值误差、运行成本和多次运行波动。还应由领域专家核查偏差来源，检验论文中的归因体系能否适用于工程数据，而不是直接沿用其社会科学表现[P8][P14][P23][P29]。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "阅读论文并编写代码：社会科学结果的智能体复现",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://aclanthology.org/2026.emnlp-main.433.pdf"
+      ],
+      "analyzed_at": "2026-12-05T18:49:15.711146+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P4",
+          "P5",
+          "P17"
+        ],
+        "innovation": [
+          "P3",
+          "P4",
+          "P41"
+        ],
+        "findings": [
+          "P2",
+          "P7",
+          "P8",
+          "P21"
+        ],
+        "limitations": [
+          "P7",
+          "P10",
+          "P15",
+          "P16"
+        ],
+        "connection": [
+          "P4",
+          "P10",
+          "P42"
+        ],
+        "next_steps": [
+          "P8",
+          "P14",
+          "P23",
+          "P29"
+        ]
+      },
+      "analysis_material_version": "efbbef881f057f538524b7b89fdbcad1ccf90b735db8808bdc4e04fb7b490ef1",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P9",
+          "detail": "图6原页只显示论文级评分完全一致率（Exact Match）热图；文字提取额外出现“Within 1 Grade (%)”矩阵，该矩阵不在本页图6中。正文仍报告约70%—85%的论文在智能体间评分相差不超过一级，并指向附录图19；不应将提取出的额外矩阵当作本页图6内容。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P15",
+          "detail": "表5中“The Power of Hydroelectric Dams”和“Exposure and Preferences”两条记录的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对这两条记录所属期刊的直接核对，不影响本页其余内容阅读。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P16",
+          "detail": "表5续表中“How Effective Are Monetary Incentives to Vote?”一条的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对该记录所属期刊的直接核对，不影响本页其余内容阅读。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P28",
+          "detail": "文字提取仅保留图25图注，遗漏原页堆叠条形图、根因图例及各配置偏差总数。原图显示各配置总数为191至250，并区分智能体、方法摘要、论文、数据和无法解释等来源；遗漏会使读者无法核对归因构成及配置间比较。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P34",
+          "detail": "图27的文字提取仅包含子图标签和图注，未包含四幅截图中的代码。细读原页后可确认：(b)的run_ols实现OLS或WLS及聚类协方差；(c)、(d)展示熵平衡权重和加权回归。遗漏代码会限制对图注所述实现方式的核对，但不影响图注本身的结论。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "483cc3af3a2d",
+        "state": "published",
+        "updated_at": "2026-12-05T18:49:15.744761+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 42,
+        "covered": 42,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P9",
+            "detail": "图6原页只显示论文级评分完全一致率（Exact Match）热图；文字提取额外出现“Within 1 Grade (%)”矩阵，该矩阵不在本页图6中。正文仍报告约70%—85%的论文在智能体间评分相差不超过一级，并指向附录图19；不应将提取出的额外矩阵当作本页图6内容。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P15",
+            "detail": "表5中“The Power of Hydroelectric Dams”和“Exposure and Preferences”两条记录的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对这两条记录所属期刊的直接核对，不影响本页其余内容阅读。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P16",
+            "detail": "表5续表中“How Effective Are Monetary Incentives to Vote?”一条的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对该记录所属期刊的直接核对，不影响本页其余内容阅读。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P28",
+            "detail": "文字提取仅保留图25图注，遗漏原页堆叠条形图、根因图例及各配置偏差总数。原图显示各配置总数为191至250，并区分智能体、方法摘要、论文、数据和无法解释等来源；遗漏会使读者无法核对归因构成及配置间比较。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P34",
+            "detail": "图27的文字提取仅包含子图标签和图注，未包含四幅截图中的代码。细读原页后可确认：(b)的run_ols实现OLS或WLS及聚类协方差；(c)、(d)展示熵平衡权重和加权回归。遗漏代码会限制对图注所述实现方式的核对，但不影响图注本身的结论。"
+          }
+        ]
+      }
     }
   ],
   "extended": [],
@@ -1148,8 +1336,8 @@
         "article_state": "complete",
         "article_stage": "",
         "reason": "not_found",
-        "total": 1,
-        "covered": 1,
+        "total": 0,
+        "covered": 0,
         "pdf_available": false,
         "issues": []
       }
@@ -1361,8 +1549,8 @@
         "article_state": "complete",
         "article_stage": "",
         "reason": "not_found",
-        "total": 1,
-        "covered": 1,
+        "total": 0,
+        "covered": 0,
         "pdf_available": false,
         "issues": []
       }
@@ -1572,8 +1760,8 @@
         "article_state": "complete",
         "article_stage": "",
         "reason": "not_found",
-        "total": 1,
-        "covered": 1,
+        "total": 0,
+        "covered": 0,
         "pdf_available": false,
         "issues": []
       }
@@ -1726,8 +1914,8 @@
         "state": "published",
         "updated_at": "2026-12-05T06:45:29.051350+00:00",
         "basis": "full_text",
-        "article_state": "pending",
-        "article_stage": "",
+        "article_state": "failed",
+        "article_stage": "facts",
         "reason": "",
         "total": 15,
         "covered": 15,
@@ -1767,7 +1955,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Current Large Language Models (LLMs) excel at solving complex mathematical problems, yet this proficiency does not inherently translate into effective tutoring. While advanced LLM tutors may leverage multi-agent frameworks or fine-tuning, most still lack a mechanism to systematically accumulate and reuse pedagogical experience over time, limiting their adaptability to diverse student needs during fluid, multi-turn interactions. To bridge this gap, we propose the Reflective Experience-Augmented Tutoring (REAT) framework, which couples experience distillation from historical dialogues with real-…",
+      "summary": "论文研究大语言模型如何在多轮数学辅导中积累并复用教学经验，而非仅生成正确答案。REAT 通过观察者、评论者和导师组成的流程诊断历史对话、修订弱回复，并将合格经验抽象后存入经验库；在线阶段依据学生状态和语义相似度检索指导。模拟实验及人工评估显示教学评分有所提升，但真实课堂效果和长期迁移仍待验证。[P1][P5][P8][P10]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -1826,11 +2014,77 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "如果关注多智能体反思、经验检索和质量控制，建议重点阅读其经验构建流程、随机检索消融及人工评估；若研究重点是智能运维或结构可靠性，则需先判断方法迁移价值，不能视为直接领域成果。[P5][P8][P9]",
+      "deep_read": {
+        "problem": "论文关注多轮数学辅导中的教学能力缺口：模型能够解题，并不意味着能持续诊断学生误解、提供适当支架并调整策略。已有静态提示或多智能体流程难以把历史交互中的反思反馈转化为实时可用的教学经验。[P1][P3]",
+        "method": "REAT 先由观察者记录学生状态和教师行为，评论者按五个维度评分，导师修订薄弱回复；复检合格后将经验去除题目特定数字和变量。在线检索先按状态过滤，再按语义相似度选择经验，经验库持续去重、合并和剪枝。[P4][P5]",
+        "innovation": "论文的设计重点是把角色分工的离线反思、质量门槛和在线状态感知检索连接成经验复用流程。解读：其经验单元聚焦可迁移的教学策略，而非原题事实或逐字对话；这种组合的贡献应结合消融结果理解，不宜断言各组件单独全新。[P3][P5][P9]",
+        "findings": "GSM8K 测试中，Doubao 的轮次级平均分由89.26升至93.51；Test-3 中基线低于90分的样本平均提升10.15分。专家配对比较偏好 REAT 的比例为64.84%。状态匹配后随机选经验反而低于纯提示基线，表明选择质量重要。[P7][P8][P9]",
+        "limitations": "证据主要来自模拟数学辅导，而非真实学习者的课堂成效；跨学科、多模态、长期个性化和生产规模表现仍待验证。原型每轮在线延迟中位数约20.2秒，低收益案例也显示严重逐步计算困难未必能靠经验检索解决。本批笔记未报告原文件缺项。[P10][P14][P21]",
+        "connection": "解读：对智能运维而言，历史交互诊断、经验质量门控和按当前状态检索，可作为组织故障处置经验的参考；对结构设计与可靠性研究，也可启发经验条目与适用条件的管理。论文未在这些领域实验，不能据此认定可直接迁移。[P5][P9][P16]",
+        "next_steps": "建议先在真实课堂比较学习成效与延迟，再考察长期使用及不同学生群体的安全性。若探索运维迁移，可建立带适用状态和来源的处置经验库，对比质量门控、随机检索与状态检索，并由领域专家验证错误建议的风险。[P9][P10][P14]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "REAT：面向多轮数学教学的反思式经验增强辅导框架",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://aclanthology.org/2026.emnlp-main.605.pdf"
+      ],
+      "analyzed_at": "2026-12-05T16:34:31.018845+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P3"
+        ],
+        "method": [
+          "P4",
+          "P5"
+        ],
+        "innovation": [
+          "P3",
+          "P5",
+          "P9"
+        ],
+        "findings": [
+          "P7",
+          "P8",
+          "P9"
+        ],
+        "limitations": [
+          "P10",
+          "P14",
+          "P21"
+        ],
+        "connection": [
+          "P5",
+          "P9",
+          "P16"
+        ],
+        "next_steps": [
+          "P9",
+          "P10",
+          "P14"
+        ]
+      },
+      "analysis_material_version": "843ce2fa11f1f8ee338d64604449ae4550660dbca92d8781b66cb60446b3b874",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "4c1f36d64ad2",
+        "state": "published",
+        "updated_at": "2026-12-05T16:34:31.036926+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 23,
+        "covered": 23,
+        "pdf_available": true,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -1854,7 +2108,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Recent work uses LLM agents to reproduce empirical social science results with access to both the data and code. We broaden this scope by asking: Can they reproduce results given only a paper’s methods description and original data? We develop an agentic reproduction system that extracts structured methods descriptions from papers, runs reimplementations under strict information isolation—agents never see the original code, results, or paper—and enables deterministic, cell-level comparison of reproduced outputs to the original results. An LLM-based attribution step traces discrepancies through…",
+      "summary": "论文研究智能体能否仅依据方法描述和原始数据，从头重建社会科学论文的分析代码。作者设计提取、隔离重实现、逐单元格评估和偏差归因流程，在48篇经人工验证可复现的论文上比较模型与框架。最佳配置对已生成系数的符号一致率为91.1%，但纳入未生成系数后为78.0%[P2][P21]。结果表明方法文档、智能体执行及评估流程均可能影响复现；错误归因和跨领域推广仍有不确定性[P7][P10]。",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -1913,11 +2167,133 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注科研智能体评测与可复现性的人重点阅读：论文同时展示信息隔离、数值比较、失败归因和重复运行，并报告完成率与成本，便于判断成果的实际适用边界[P4][P14][P23]。",
+      "deep_read": {
+        "problem": "论文关注同数据条件下的重新实现：当智能体无法查看原论文、结果及作者代码时，提取出的方法描述是否足以指导它从头生成分析代码并恢复数值结果。这不同于使用新数据检验结论的重复研究，也不同于直接运行作者现有代码[P1][P2]。",
+        "method": "系统先提取论文方法、原始数据和结果表模板并盲化数值，再让隔离智能体逐表编写脚本；随后按单元格比较原始与复现结果，结合原代码诊断偏差。评分区分近零值、百分比误差、符号错误与缺失，并逐层聚合到表和论文[P4][P5][P17]。",
+        "innovation": "论文的主要方法贡献是把无原代码条件下的分析重实现，与盲化模板、确定性单元格比较和分层偏差归因连接起来。解读：这一组合不仅衡量数值接近程度，还尝试区分论文描述、方法提取和智能体执行各环节的问题，而非将所有失败归为模型能力不足[P3][P4][P41]。",
+        "findings": "最佳配置OpenCode GPT-5.4对已生成系数的符号一致率为91.1%，超过80%的已复现系数落在原结果的95%置信区间内[P2]；将未生成系数纳入分母后，符号一致率为78.0%[P21]。作者还发现结果随模型、框架和论文变化，表级及论文级的可靠复现仍有挑战[P7][P8]。",
+        "limitations": "样本非随机且仅含已验证可复现的48篇论文；错误来源依赖模型判断，49个来源标签仅33个获人工确认[P7][P10]。原文件表5在P15有两条、P16有一条期刊字段空白，影响对应记录的期刊核对，不能据此补写；这不妨碍阅读其余内容。\n原文核对：[P15] 表5中“The Power of Hydroelectric Dams”和“Exposure and Preferences”两条记录的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对这两条记录所属期刊的直接核对，不影响本页其余内容阅读。；[P16] 表5续表中“How Effective Are Monetary Incentives to Vote?”一条的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对该记录所属期刊的直接核对，不影响本页其余内容阅读。",
+        "connection": "解读：论文的盲化评测、分层误差归因和运行审计，可为智能运维或结构可靠性研究中的自动分析复核提供方法参照，例如区分数据缺失与实现偏差。但实验对象是社会科学论文，现有资料没有这些工程领域的直接验证，不能据此认定迁移有效[P4][P10][P42]。",
+        "next_steps": "建议在目标工程任务中建立具有可核验数据和参考结果的样本，先隔离答案与原实现，再同时报告完成率、数值误差、运行成本和多次运行波动。还应由领域专家核查偏差来源，检验论文中的归因体系能否适用于工程数据，而不是直接沿用其社会科学表现[P8][P14][P23][P29]。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "阅读论文并编写代码：社会科学结果的智能体复现",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://aclanthology.org/2026.emnlp-main.433.pdf"
+      ],
+      "analyzed_at": "2026-12-05T18:49:15.711146+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P4",
+          "P5",
+          "P17"
+        ],
+        "innovation": [
+          "P3",
+          "P4",
+          "P41"
+        ],
+        "findings": [
+          "P2",
+          "P7",
+          "P8",
+          "P21"
+        ],
+        "limitations": [
+          "P7",
+          "P10",
+          "P15",
+          "P16"
+        ],
+        "connection": [
+          "P4",
+          "P10",
+          "P42"
+        ],
+        "next_steps": [
+          "P8",
+          "P14",
+          "P23",
+          "P29"
+        ]
+      },
+      "analysis_material_version": "efbbef881f057f538524b7b89fdbcad1ccf90b735db8808bdc4e04fb7b490ef1",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P9",
+          "detail": "图6原页只显示论文级评分完全一致率（Exact Match）热图；文字提取额外出现“Within 1 Grade (%)”矩阵，该矩阵不在本页图6中。正文仍报告约70%—85%的论文在智能体间评分相差不超过一级，并指向附录图19；不应将提取出的额外矩阵当作本页图6内容。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P15",
+          "detail": "表5中“The Power of Hydroelectric Dams”和“Exposure and Preferences”两条记录的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对这两条记录所属期刊的直接核对，不影响本页其余内容阅读。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P16",
+          "detail": "表5续表中“How Effective Are Monetary Incentives to Vote?”一条的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对该记录所属期刊的直接核对，不影响本页其余内容阅读。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P28",
+          "detail": "文字提取仅保留图25图注，遗漏原页堆叠条形图、根因图例及各配置偏差总数。原图显示各配置总数为191至250，并区分智能体、方法摘要、论文、数据和无法解释等来源；遗漏会使读者无法核对归因构成及配置间比较。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P34",
+          "detail": "图27的文字提取仅包含子图标签和图注，未包含四幅截图中的代码。细读原页后可确认：(b)的run_ols实现OLS或WLS及聚类协方差；(c)、(d)展示熵平衡权重和加权回归。遗漏代码会限制对图注所述实现方式的核对，但不影响图注本身的结论。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "483cc3af3a2d",
+        "state": "published",
+        "updated_at": "2026-12-05T18:49:15.744761+00:00",
+        "basis": "full_text",
+        "article_state": "failed",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 42,
+        "covered": 42,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P9",
+            "detail": "图6原页只显示论文级评分完全一致率（Exact Match）热图；文字提取额外出现“Within 1 Grade (%)”矩阵，该矩阵不在本页图6中。正文仍报告约70%—85%的论文在智能体间评分相差不超过一级，并指向附录图19；不应将提取出的额外矩阵当作本页图6内容。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P15",
+            "detail": "表5中“The Power of Hydroelectric Dams”和“Exposure and Preferences”两条记录的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对这两条记录所属期刊的直接核对，不影响本页其余内容阅读。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P16",
+            "detail": "表5续表中“How Effective Are Monetary Incentives to Vote?”一条的期刊字段在原页为空；其标题、年份、语言和代码行数仍可识读。空缺影响对该记录所属期刊的直接核对，不影响本页其余内容阅读。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P28",
+            "detail": "文字提取仅保留图25图注，遗漏原页堆叠条形图、根因图例及各配置偏差总数。原图显示各配置总数为191至250，并区分智能体、方法摘要、论文、数据和无法解释等来源；遗漏会使读者无法核对归因构成及配置间比较。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P34",
+            "detail": "图27的文字提取仅包含子图标签和图注，未包含四幅截图中的代码。细读原页后可确认：(b)的run_ols实现OLS或WLS及聚类协方差；(c)、(d)展示熵平衡权重和加权回归。遗漏代码会限制对图注所述实现方式的核对，但不影响图注本身的结论。"
+          }
+        ]
+      }
     }
   ],
   "source_status": {
@@ -2759,13 +3135,13 @@
     "unavailable": 46
   },
   "analysis_status": {
-    "ready_core": 4,
+    "ready_core": 6,
     "target_core": 6,
     "ready_extended": 0,
     "target_extended": 0,
     "llm_configured": false,
     "llm_attempts": 0,
-    "pending": 2
+    "pending": 0
   },
   "edition": {
     "id": "45902762514",
