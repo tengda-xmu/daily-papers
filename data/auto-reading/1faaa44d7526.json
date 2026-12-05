@@ -1,0 +1,40 @@
+{
+  "paper_id": "1faaa44d7526",
+  "fingerprint": "b81b8f961ad75d4b5f6e13e7498d0a4c65c36101f2f59b7f596c73c435f85f21",
+  "analysis": {
+    "title_zh": "群体分歧并不总是优于单轨迹评判：大语言模型智能体失败早期预警研究",
+    "summary": "【摘要】论文研究能否利用同一任务下多条轨迹的早期目标遵循度分歧，预警大语言模型智能体失败。研究覆盖五个模型家族、五个领域和3421条可用轨迹。修正评判器接收的任务信息后，群体信号在零售和航空领域降至随机水平；单轨迹评分在多数领域—时间窗口组合中点估计更高。评判器指令、目标信息可见性及缺少人工评分验证，限制了结果的解释与应用。",
+    "recommendation": "【摘要】建议关注智能体失败预警与监控评估的读者阅读：该研究不仅比较群体与单轨迹信号，还展示评判器输入错误和特权信息如何影响结论。",
+    "deep_read": {
+      "problem": "【摘要】研究关注大语言模型智能体执行成本较高时，能否在任务早期预警失败并及时停止运行。具体比较同一任务的轨迹群体分歧信号与单条轨迹评判分数；摘要未说明具体任务内容及失败标签的完整定义。",
+      "method": "【摘要】作者在五个模型家族、五个领域的3421条可用轨迹上，检验轨迹早期目标遵循度相对同任务其他轨迹的分歧，并比较单轨迹评判分数；还考察重新评判、信息限制和误中止率上限下的表现。",
+      "innovation": "【摘要】论文将同任务其他轨迹作为参照，考察早期目标遵循度的分歧能否提供失败预警，并与单轨迹评分比较。【解读】其价值还在于检查评判器指令和信息权限对监控结论的影响；仅凭摘要无法确认方法的原创性。",
+      "findings": "【摘要】修正评判器接收的任务信息后，群体信号在零售和航空领域降至随机水平；十个领域—时间窗口组合中，单轨迹评分有八个点估计更高，且经Holm调整后仅有有利于单轨迹评分的比较仍显著。",
+      "limitations": "【摘要】评判分数未经人工评分验证；两个监控器使用完整目标这一特权信息，限制为智能体已见信息后，多数信号消失。预设失败发生过程特征未获确认，扰动实验无定论；摘要不足以判断其他局限。",
+      "connection": "【解读】失败预警、误中止约束及评判器有效性，与智能运维中的告警可靠性和监控信息边界具有可比性；但摘要研究对象是大语言模型智能体，没有提供结构设计或实体工程可靠性方面的直接证据。",
+      "next_steps": "【建议】可先用人工评分核验评判器，再分别限制监控器与智能体可见信息，比较预警表现，并在预设误中止约束下评估可用阈值。这些是基于摘要局限提出的后续设想，并非作者已验证的结论。"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "abstract",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://doi.org/10.3390/make8110395"
+    ],
+    "analyzed_at": "2026-12-05T06:39:56.766468+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "资料仅提供无法解码的方向标签，未给出具体研究方向，不能确认方向契合，因此暂记为 false；摘要明确报告了比较方法及结果，支持将其列为值得关注的研究，但不足以充分判断其针对特定方向的推荐质量。",
+    "evidence": "A single-rollout judge score has the higher point estimate in eight of ten domain-horizon combinations; only contrasts favouring it survive Holm adjustment."
+  },
+  "material": {
+    "version": "4b769923c50c9b809071ae6b2a399240e595dacf621e5b63ef014a28f24684a1",
+    "total": 1,
+    "covered": 1,
+    "references": {},
+    "excerpt": "A single-rollout judge score has the higher point estimate in eight of ten domain-horizon combinations; only contrasts favouring it survive Holm adjustment."
+  }
+}
