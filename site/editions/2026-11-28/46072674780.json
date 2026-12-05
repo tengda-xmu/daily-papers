@@ -37,7 +37,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Large reasoning models (LRMs) offer potential advantages for clinical diagnosis over standard large language models (LLMs), yet their utility and safety remain unclear. Here we show, on AIMS-LDR, a long-context diagnostic reasoning benchmark built upon real-world electronic health records, covering six matched model pairs and 12 specialties, that LRMs generate over 34% more false positive diagnoses and show approximately 40% lower reproducibility than their LLM counterparts, while making more accurate primary diagnoses and more clinically relevant differentials. Experiments confirm this trade-…",
+      "summary": "本文基于两个电子健康记录数据集，对比六组推理与非推理模型在回顾性出院诊断中的表现。推理模型主要诊断更准确、鉴别诊断覆盖更广，但平均假阳性更多、重复推理一致性更低。开放式诊断和推理强度实验支持这一权衡；15名医生参与的受控验证显示，人机协作有助于提升诊断表现并减少模型假阳性。研究仍受回顾性数据、固定标签空间和潜在时间信息优势限制，不能替代真实临床工作流中的前瞻性验证。[P1][P4][P5][P7][P9]",
       "raw_metadata": {
         "provider": "PubMed",
         "pmid": "43099011",
@@ -166,11 +166,129 @@
       "focus_tags": [
         "大模型"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注高风险人工智能评估与人机协作的读者精读：论文不仅比较准确率，还量化误报、一致性及潜在负担，并检验医生复核；但其结果不宜直接视为临床部署效果。[P5][P7][P9]",
+      "deep_read": {
+        "problem": "研究关注大型推理模型能否在复杂、长上下文电子病历中改善诊断，以及更广的诊断覆盖是否伴随安全代价。作者尤其区分单项诊断相关性与病例整体可靠性：额外生成缺乏证据的疾病，即使提高覆盖，也可能造成假阳性。[P2][P4]",
+        "method": "研究使用LDR-MIMIC和LDR-eICU回顾性数据，对六组推理与非推理模型进行比较，评估主要诊断、鉴别诊断、假阳性及重复一致性。开放式实验先生成自由文本，再由独立评估器映射编码；另以15名医生复核模型输出。[P4][P7][P11]",
+        "innovation": "本文的方法特点是将配对模型比较、开放式诊断验证、推理强度控制和医生复核结合，避免仅以主要诊断准确率评价模型。同时引入疾病相关资源与严重程度负担估计，帮助讨论误报后果；这些特点不等于证明方法具有绝对首创性。[P4][P6][P7][P14]",
+        "findings": "LDR-MIMIC上，推理与非推理模型平均主要诊断准确率分别为52.8%和38.7%，每病例假阳性分别为1.47和1.09；重复实验中的主要诊断一致性分别为52.3%和69.0%。作者认为诊断收益伴随误报增加和输出稳定性下降。[P2][P4][P5]",
+        "limitations": "研究为回顾性全住院期预测，编码噪声及时间上有利的信息可能影响绝对表现；医生实验使用固定候选列表，可能高估协作收益，仍需前瞻性验证。[P9] 原文件第15页参考文献28的访问日期为“2025-06-XX”，具体日期缺失，影响引文完整性但不影响实验结论。[P15]\n原文核对：[P15] 参考文献28的访问日期在原页写为“2025-06-XX”，具体日期缺失；这影响该在线参考资料访问日期的完整性，不影响论文实验结论。",
+        "connection": "解读：论文将准确率、假阳性和重复一致性分开评估，并由专业人员复核模型输出，对智能运维和可靠性研究具有方法借鉴意义。临床疾病标签、工作流及风险后果与工程系统不同，现有证据不能证明这些数值或协作收益可直接迁移。[P5][P7][P9]",
+        "next_steps": "建议在目标应用中构建带时间截断的真实工作流评估，同时记录误报、漏报、重复性、人工复核时间及实际后果；比较固定候选集合与开放输出，并以独立专家核验标签。上述为基于论文局限提出的研究设想，并非作者已完成的实验。[P9][P12]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "大型推理模型在临床诊断中的准确性与安全性权衡",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://www.nature.com/articles/s41467-026-78520-x.pdf"
+      ],
+      "analyzed_at": "2026-12-05T21:04:51.326450+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P2",
+          "P4"
+        ],
+        "method": [
+          "P4",
+          "P7",
+          "P11"
+        ],
+        "innovation": [
+          "P4",
+          "P6",
+          "P7",
+          "P14"
+        ],
+        "findings": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "limitations": [
+          "P9",
+          "P15"
+        ],
+        "connection": [
+          "P5",
+          "P7",
+          "P9"
+        ],
+        "next_steps": [
+          "P9",
+          "P12"
+        ]
+      },
+      "analysis_material_version": "9ce25c5b1031d3d3dc8642ec2f6738ee303ca1306f06813ed744b088831b3a3b",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P1",
+          "detail": "提供的文字提取遗漏了首页发表日期；原页显示“Published online: 29 October 2026”。该遗漏不影响摘要中的实验结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P3",
+          "detail": "图1h 中人机协作标签的箭头被提取为“/g198”；原图为“LRM → Physicians”，表示先由 LRM 处理，再由医生把关。该纠正有助于准确理解协作流程，不改变图注结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P12",
+          "detail": "Top-n accuracy 公式的集合交集、绝对值等符号在文字提取中出现乱码；原页公式为 (1/N)∑ᵢ |Y⁽ⁱ⁾ ∩ Ŷ⁽ⁱ⁾top−n|/|Y⁽ⁱ⁾|。纠正后可知它衡量各病例真实疾病在前n项预测中的覆盖比例，而非整个预测列表的精确匹配率。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P14",
+          "detail": "综合负担的最小—最大归一化公式在文字提取中将减号显示为“/C0”；原页为 B̃ᵢₖ=(Bᵢₖ−minⱼBⱼₖ)/(maxⱼBⱼₖ−minⱼBⱼₖ)。当最大值等于最小值时，正文规定归一化值设为0。该纠正影响综合负担指数的正确计算。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P15",
+          "detail": "参考文献28的访问日期在原页写为“2025-06-XX”，具体日期缺失；这影响该在线参考资料访问日期的完整性，不影响论文实验结论。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "d1eeabb4344e",
+        "state": "published",
+        "updated_at": "2026-12-05T21:04:51.347382+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "total": 16,
+        "covered": 16,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "提供的文字提取遗漏了首页发表日期；原页显示“Published online: 29 October 2026”。该遗漏不影响摘要中的实验结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P3",
+            "detail": "图1h 中人机协作标签的箭头被提取为“/g198”；原图为“LRM → Physicians”，表示先由 LRM 处理，再由医生把关。该纠正有助于准确理解协作流程，不改变图注结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P12",
+            "detail": "Top-n accuracy 公式的集合交集、绝对值等符号在文字提取中出现乱码；原页公式为 (1/N)∑ᵢ |Y⁽ⁱ⁾ ∩ Ŷ⁽ⁱ⁾top−n|/|Y⁽ⁱ⁾|。纠正后可知它衡量各病例真实疾病在前n项预测中的覆盖比例，而非整个预测列表的精确匹配率。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P14",
+            "detail": "综合负担的最小—最大归一化公式在文字提取中将减号显示为“/C0”；原页为 B̃ᵢₖ=(Bᵢₖ−minⱼBⱼₖ)/(maxⱼBⱼₖ−minⱼBⱼₖ)。当最大值等于最小值时，正文规定归一化值设为0。该纠正影响综合负担指数的正确计算。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P15",
+            "detail": "参考文献28的访问日期在原页写为“2025-06-XX”，具体日期缺失；这影响该在线参考资料访问日期的完整性，不影响论文实验结论。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -647,7 +765,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Large reasoning models (LRMs) offer potential advantages for clinical diagnosis over standard large language models (LLMs), yet their utility and safety remain unclear. Here we show, on AIMS-LDR, a long-context diagnostic reasoning benchmark built upon real-world electronic health records, covering six matched model pairs and 12 specialties, that LRMs generate over 34% more false positive diagnoses and show approximately 40% lower reproducibility than their LLM counterparts, while making more accurate primary diagnoses and more clinically relevant differentials. Experiments confirm this trade-…",
+      "summary": "本文基于两个电子健康记录数据集，对比六组推理与非推理模型在回顾性出院诊断中的表现。推理模型主要诊断更准确、鉴别诊断覆盖更广，但平均假阳性更多、重复推理一致性更低。开放式诊断和推理强度实验支持这一权衡；15名医生参与的受控验证显示，人机协作有助于提升诊断表现并减少模型假阳性。研究仍受回顾性数据、固定标签空间和潜在时间信息优势限制，不能替代真实临床工作流中的前瞻性验证。[P1][P4][P5][P7][P9]",
       "raw_metadata": {
         "provider": "PubMed",
         "pmid": "43099011",
@@ -776,11 +894,129 @@
       "focus_tags": [
         "大模型"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "推荐关注高风险人工智能评估与人机协作的读者精读：论文不仅比较准确率，还量化误报、一致性及潜在负担，并检验医生复核；但其结果不宜直接视为临床部署效果。[P5][P7][P9]",
+      "deep_read": {
+        "problem": "研究关注大型推理模型能否在复杂、长上下文电子病历中改善诊断，以及更广的诊断覆盖是否伴随安全代价。作者尤其区分单项诊断相关性与病例整体可靠性：额外生成缺乏证据的疾病，即使提高覆盖，也可能造成假阳性。[P2][P4]",
+        "method": "研究使用LDR-MIMIC和LDR-eICU回顾性数据，对六组推理与非推理模型进行比较，评估主要诊断、鉴别诊断、假阳性及重复一致性。开放式实验先生成自由文本，再由独立评估器映射编码；另以15名医生复核模型输出。[P4][P7][P11]",
+        "innovation": "本文的方法特点是将配对模型比较、开放式诊断验证、推理强度控制和医生复核结合，避免仅以主要诊断准确率评价模型。同时引入疾病相关资源与严重程度负担估计，帮助讨论误报后果；这些特点不等于证明方法具有绝对首创性。[P4][P6][P7][P14]",
+        "findings": "LDR-MIMIC上，推理与非推理模型平均主要诊断准确率分别为52.8%和38.7%，每病例假阳性分别为1.47和1.09；重复实验中的主要诊断一致性分别为52.3%和69.0%。作者认为诊断收益伴随误报增加和输出稳定性下降。[P2][P4][P5]",
+        "limitations": "研究为回顾性全住院期预测，编码噪声及时间上有利的信息可能影响绝对表现；医生实验使用固定候选列表，可能高估协作收益，仍需前瞻性验证。[P9] 原文件第15页参考文献28的访问日期为“2025-06-XX”，具体日期缺失，影响引文完整性但不影响实验结论。[P15]\n原文核对：[P15] 参考文献28的访问日期在原页写为“2025-06-XX”，具体日期缺失；这影响该在线参考资料访问日期的完整性，不影响论文实验结论。",
+        "connection": "解读：论文将准确率、假阳性和重复一致性分开评估，并由专业人员复核模型输出，对智能运维和可靠性研究具有方法借鉴意义。临床疾病标签、工作流及风险后果与工程系统不同，现有证据不能证明这些数值或协作收益可直接迁移。[P5][P7][P9]",
+        "next_steps": "建议在目标应用中构建带时间截断的真实工作流评估，同时记录误报、漏报、重复性、人工复核时间及实际后果；比较固定候选集合与开放输出，并以独立专家核验标签。上述为基于论文局限提出的研究设想，并非作者已完成的实验。[P9][P12]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "大型推理模型在临床诊断中的准确性与安全性权衡",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://www.nature.com/articles/s41467-026-78520-x.pdf"
+      ],
+      "analyzed_at": "2026-12-05T21:04:51.326450+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P2",
+          "P4"
+        ],
+        "method": [
+          "P4",
+          "P7",
+          "P11"
+        ],
+        "innovation": [
+          "P4",
+          "P6",
+          "P7",
+          "P14"
+        ],
+        "findings": [
+          "P2",
+          "P4",
+          "P5"
+        ],
+        "limitations": [
+          "P9",
+          "P15"
+        ],
+        "connection": [
+          "P5",
+          "P7",
+          "P9"
+        ],
+        "next_steps": [
+          "P9",
+          "P12"
+        ]
+      },
+      "analysis_material_version": "9ce25c5b1031d3d3dc8642ec2f6738ee303ca1306f06813ed744b088831b3a3b",
+      "analysis_issues": [
+        {
+          "kind": "extraction_error",
+          "page": "P1",
+          "detail": "提供的文字提取遗漏了首页发表日期；原页显示“Published online: 29 October 2026”。该遗漏不影响摘要中的实验结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P3",
+          "detail": "图1h 中人机协作标签的箭头被提取为“/g198”；原图为“LRM → Physicians”，表示先由 LRM 处理，再由医生把关。该纠正有助于准确理解协作流程，不改变图注结论。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P12",
+          "detail": "Top-n accuracy 公式的集合交集、绝对值等符号在文字提取中出现乱码；原页公式为 (1/N)∑ᵢ |Y⁽ⁱ⁾ ∩ Ŷ⁽ⁱ⁾top−n|/|Y⁽ⁱ⁾|。纠正后可知它衡量各病例真实疾病在前n项预测中的覆盖比例，而非整个预测列表的精确匹配率。"
+        },
+        {
+          "kind": "extraction_error",
+          "page": "P14",
+          "detail": "综合负担的最小—最大归一化公式在文字提取中将减号显示为“/C0”；原页为 B̃ᵢₖ=(Bᵢₖ−minⱼBⱼₖ)/(maxⱼBⱼₖ−minⱼBⱼₖ)。当最大值等于最小值时，正文规定归一化值设为0。该纠正影响综合负担指数的正确计算。"
+        },
+        {
+          "kind": "source_defect",
+          "page": "P15",
+          "detail": "参考文献28的访问日期在原页写为“2025-06-XX”，具体日期缺失；这影响该在线参考资料访问日期的完整性，不影响论文实验结论。"
+        }
+      ],
+      "reading_status": {
+        "paper_id": "d1eeabb4344e",
+        "state": "published",
+        "updated_at": "2026-12-05T21:04:51.347382+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "total": 16,
+        "covered": 16,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P1",
+            "detail": "提供的文字提取遗漏了首页发表日期；原页显示“Published online: 29 October 2026”。该遗漏不影响摘要中的实验结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P3",
+            "detail": "图1h 中人机协作标签的箭头被提取为“/g198”；原图为“LRM → Physicians”，表示先由 LRM 处理，再由医生把关。该纠正有助于准确理解协作流程，不改变图注结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P12",
+            "detail": "Top-n accuracy 公式的集合交集、绝对值等符号在文字提取中出现乱码；原页公式为 (1/N)∑ᵢ |Y⁽ⁱ⁾ ∩ Ŷ⁽ⁱ⁾top−n|/|Y⁽ⁱ⁾|。纠正后可知它衡量各病例真实疾病在前n项预测中的覆盖比例，而非整个预测列表的精确匹配率。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P14",
+            "detail": "综合负担的最小—最大归一化公式在文字提取中将减号显示为“/C0”；原页为 B̃ᵢₖ=(Bᵢₖ−minⱼBⱼₖ)/(maxⱼBⱼₖ−minⱼBⱼₖ)。当最大值等于最小值时，正文规定归一化值设为0。该纠正影响综合负担指数的正确计算。"
+          },
+          {
+            "kind": "source_defect",
+            "page": "P15",
+            "detail": "参考文献28的访问日期在原页写为“2025-06-XX”，具体日期缺失；这影响该在线参考资料访问日期的完整性，不影响论文实验结论。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -2061,13 +2297,13 @@
     "unavailable": 46
   },
   "analysis_status": {
-    "ready_core": 0,
+    "ready_core": 1,
     "target_core": 6,
     "ready_extended": 0,
     "target_extended": 0,
     "llm_configured": false,
     "llm_attempts": 0,
-    "pending": 6
+    "pending": 5
   },
   "edition": {
     "id": "46072674780",
