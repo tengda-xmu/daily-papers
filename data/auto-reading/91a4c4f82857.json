@@ -1,0 +1,97 @@
+{
+  "paper_id": "91a4c4f82857",
+  "fingerprint": "a1089349d48d5d6aa0b552321e3cd89523badaf341a2a4d1e6b2111ce4a03b60",
+  "analysis": {
+    "title_zh": "RECAP：提示持续适应的回归评估",
+    "summary": "论文研究智能体在约束持续变化、尚无真实测试反馈时如何立即适应。作者提出 RECAP，将静态指令数据转化为约束新增、编辑和删除的时序评估流，并以影子约束追踪旧行为。五个模型、三种调度的实验显示，所测适应方法总体未显著优于直接附加活动约束的基线；部分方法还出现遗忘、拒绝或成本增加。确定性规则调度及统计敏感性分析为结果提供补充，但领域迁移仍需验证。[P1][P2][P3][P9]",
+    "recommendation": "推荐关注大模型智能体持续评测、约束管理和回归测试的研究者阅读：论文提供可分解的指标、失效案例及消融分析，适合用于审视提示优化在部署场景中的实际收益与代价。[P2][P14]",
+    "deep_read": {
+      "problem": "部署中的智能体可能接连收到新约束或修改后的要求，必须从下一次交互开始遵守，同时避免损害仍有效的旧要求。作者关注的主动适应不提供真实测试提示或评估反馈，因此不同于固定约束测试及依赖反馈的迭代优化。[P1][P2]",
+      "method": "RECAP 基于 RECAST-30K 构造时序任务，以新增、编辑和删除操作形成约束调度；每步先适应再测试。被替换或删除的约束保留为影子，仅用于生成后的评估，以追踪旧行为；评价还覆盖满足率、遗忘、编辑切换和成本。[P2][P7][P8]",
+      "innovation": "论文的主要贡献是把持续学习中的遗忘与回归问题细化到文本约束层面，而非提出新的适应算法。其影子评估区分活动要求与历史要求，配合编辑切换和遗忘保真度，有助于识别平均满足率掩盖的动态变化。[P2][P8]",
+      "findings": "在五个模型、三种调度的配对分析中，所测方法未显示显著优于基线，单侧优效检验经校正后均为 p_sup≥0.84。Dynamic Cheatsheet 在预设界限内与基线等效而非优效；失效案例包括旧规格锁定、拒绝级联和前缀污染。[P3][P9][P10]",
+      "limitations": "作者的实验仅涉及提示级适应，缺少实时反馈下的反应式对照，且约束主要来自通用指令任务。模型与调度交叉复用使单元级推断可能偏乐观；表12的前缀污染比例与其他页面的样本数表述不一致。核对记录未报告原文件缺项。[P5][P9][P14]",
+      "connection": "解读：该工作的约束变更、影子评估和非目标性能损害指标，可为智能运维中规则更新后的持续合规与回归测试提供方法参考，也与可靠性研究中的退化监测有关。但论文未展示运维或结构设计场景的直接实验。[P2][P8]",
+      "next_steps": "建议在具体运维任务中建立可追溯的规则变更流，分别检验新增要求、旧要求回归及删除后残留，并记录延迟与资源消耗。还可比较有无真实反馈的适应策略；这些均为迁移设想，并非作者已完成的实验。[P5][P8]"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "full_text",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://aclanthology.org/2026.emnlp-main.1684.pdf"
+    ],
+    "analyzed_at": "2026-12-05T06:45:29.026361+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "论文提供明确的约束级持续评测方法、实验和失效分析，具有进一步阅读价值；但输入仅给出未解释的方向标签，无法核实其是否切合指定研究方向，因此整体判断的证据不足。智能运维关联仅为可迁移解读。",
+    "evidence": "Figure 2: Mean satisfaction (±1SD across three schedules) for all six methods and five backbone LLMs."
+  },
+  "material": {
+    "version": "04c1011eee7ef999d194fbe47a6f9867a16b78c321a505e72fc5f6cab3cd2d87",
+    "total": 15,
+    "covered": 15,
+    "references": {
+      "problem": [
+        "P1",
+        "P2"
+      ],
+      "method": [
+        "P2",
+        "P7",
+        "P8"
+      ],
+      "innovation": [
+        "P2",
+        "P8"
+      ],
+      "findings": [
+        "P3",
+        "P9",
+        "P10"
+      ],
+      "limitations": [
+        "P5",
+        "P9",
+        "P14"
+      ],
+      "connection": [
+        "P2",
+        "P8"
+      ],
+      "next_steps": [
+        "P5",
+        "P8"
+      ]
+    },
+    "excerpt": "Figure 2: Mean satisfaction (±1SD across three schedules) for all six methods and five backbone LLMs.",
+    "reader_version": 2,
+    "covered_labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15"
+    ],
+    "issues": [
+      {
+        "kind": "extraction_error",
+        "page": "P9",
+        "detail": "统计方法段落中的上标在文字提取中丢失：bootstrap 为10^4次重采样，精确配对符号翻转为2^15种枚举，而非104次和215种。原页公式清晰，此修正影响统计过程规模的表述，不改变作者报告的结论。"
+      }
+    ]
+  }
+}
