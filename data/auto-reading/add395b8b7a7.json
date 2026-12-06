@@ -1,0 +1,96 @@
+{
+  "paper_id": "add395b8b7a7",
+  "fingerprint": "de7e3cd354ac2642c8fa8e41102e3494c8120973d4690b924c7efc59af8c8912",
+  "analysis": {
+    "title_zh": "PropUQ-MAS：面向大语言模型多智能体系统的传播感知不确定性量化",
+    "summary": "论文研究多智能体协作中上游错误被下游继承的问题，将执行轨迹表示为有向无环图，结合节点局部不确定性和消息采纳权重，递推估计各步骤风险。实验覆盖数学、医疗和代码任务及多种拓扑，报告多数设置下的不确定性排序和拒答指标改善，但个别结果下降。该方法依赖独立性假设和自报告边权，不能仅凭排序改善认定概率已充分校准。[P3][P4][P6][P10]",
+    "recommendation": "建议关注多智能体可靠性监测或错误传播的读者阅读，重点比较其递推假设、边权获取方式及不同场景下的收益与退化。[P4][P6][P10]",
+    "deep_read": {
+      "problem": "论文关注多智能体系统中的级联风险：下游代理可能自信地使用错误的上游消息，使局部不确定性低估系统风险。作者希望在执行过程中逐节点识别此类风险，而不是只在任务结束后评估最终答案。[P1][P2]",
+      "method": "作者按时间展开执行轨迹，以节点表示代理输出、以边表示信息依赖；在污染事件及独立性假设下，结合局部不确定性、父节点风险和自报告采纳权重递推计算。无父节点时，传播感知不确定性等于局部值。[P3][P4][P13]",
+      "innovation": "相较孤立输出的不确定性估计，论文将通信结构和代理对上游信息的采纳程度纳入逐节点传播规则，并给出有界性、条件性衰减及线性图计算复杂度。解读：其贡献主要是传播建模与在线组合，而非新的基础语言模型。[P2][P5]",
+      "findings": "最终输出实验中，作者报告 AUROC 和 PRR 相对增益中位数分别为 +7.32% 和 +41.36%；去中心化中间节点的平均相对增益分别为 +6.10% 和 +47.58%。结果并非处处改善，部分模型与拓扑组合的指标下降。[P6][P7][P15]",
+      "limitations": "自报告采纳分数只是潜在传输概率的代理，可能未校准；多条传入污染事件及局部错误的独立性也可能不成立，结果还依赖局部估计质量。所给阅读笔记未记录已核实的原文件缺项，无法据此列出缺失公式或受影响结论。[P10][P13]",
+      "connection": "解读：对于智能运维中的多代理诊断，可把告警解释、故障定位和处置建议视作相互依赖的步骤，借鉴逐节点风险跟踪以辅助复核。论文未在智能运维或结构设计场景验证该迁移，不能直接推断其工程可靠性效果。[P3][P4]",
+      "next_steps": "建议在目标场景中比较自报告权重与经标注数据校准的边权，检验多父节点相关性，并同时测量风险排序、概率校准及人工复核成本。进一步应以实际干预实验验证预警是否改善最终决策，而非只依据离线指标推断。[P9][P10]"
+    },
+    "analysis_status": "ready",
+    "analysis_basis": "full_text",
+    "analysis_kind": "model",
+    "analysis_sources": [
+      "https://aclanthology.org/2026.emnlp-main.891.pdf"
+    ],
+    "analyzed_at": "2026-12-06T16:01:58.385709+00:00",
+    "llm_model": "gpt-6.1-terra"
+  },
+  "evaluation": {
+    "direction_fit": false,
+    "research_value": true,
+    "evidence_sufficient": false,
+    "reason": "论文有明确的传播感知建模方法及跨任务实验，值得可靠性研究者重点阅读；但资料中的研究方向仅有未解释的标签，无法判断是否切合指定方向，因此方向契合度及整体证据充分性不能肯定。",
+    "evidence": "However, inter-agent\ndependencies introduce reliability risks beyond\nisolated agent failures."
+  },
+  "material": {
+    "version": "2eafef3775cd7d89b2d4cc9aa102bc10d9594d9e8955f96dc92767cbd342f6a9",
+    "total": 21,
+    "covered": 21,
+    "references": {
+      "problem": [
+        "P1",
+        "P2"
+      ],
+      "method": [
+        "P3",
+        "P4",
+        "P13"
+      ],
+      "innovation": [
+        "P2",
+        "P5"
+      ],
+      "findings": [
+        "P6",
+        "P7",
+        "P15"
+      ],
+      "limitations": [
+        "P10",
+        "P13"
+      ],
+      "connection": [
+        "P3",
+        "P4"
+      ],
+      "next_steps": [
+        "P9",
+        "P10"
+      ]
+    },
+    "excerpt": "However, inter-agent\ndependencies introduce reliability risks beyond\nisolated agent failures.",
+    "reader_version": 2,
+    "covered_labels": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7",
+      "P8",
+      "P9",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21"
+    ],
+    "issues": []
+  }
+}
