@@ -255,7 +255,7 @@
         "state": "published",
         "updated_at": "2026-12-05T21:04:51.347382+00:00",
         "basis": "full_text",
-        "article_state": "retry",
+        "article_state": "failed",
         "article_stage": "facts",
         "reason": "",
         "total": 16,
@@ -378,7 +378,72 @@
       "method": "基于原文摘要的规则摘要",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "ea241e8816ce",
+        "state": "retry",
+        "updated_at": "2026-12-06T14:06:39.181558+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "next_retry_at": "2026-12-06T14:11:39.181558+00:00",
+        "total": 33,
+        "covered": 33,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "图1中的方法名称提取为“R⁴L”，原图为“R³L”；图中两组轨迹标签分别为τ₁、τ₂、τ₃、τ₄和τ₁、τ₁′、τ₂、τ₂′。标准GRPO示意梯度为∇J=∑Aᵢ·∇logπ(τᵢ)，R³L示意梯度为∇J=∑Maskᵢ·αᵢ·Aᵢ·∇logπ(τᵢ)。纠正后可看出方法通过掩码和放大系数调整梯度。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "图2训练损失的文字提取遗漏求和符号并损坏上下标；原图为 L_R³L = −E_{τ∼G_explore}[1/|τ| ∑ mask·Â log π_θ(y_k^t|h_k,y_k^{<t})]。该式体现以掩码和调整后的优势加权策略对数概率；图中未标出求和下标，不应自行补写。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P7",
+            "detail": "表1文字提取将相邻单元格拼接：Qwen2.5-1.5B的Critique-GRPO在ScienceWorld和GSM8K分别为0.314、0.798，而非一个数；Qwen3-4B的GSPO在Olympiad和AMC23分别为0.538、0.800。前者影响R³L并非1.5B GSM8K第一的判断，后者表明AMC23为并列第一。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P12",
+            "detail": "式（13）下方的大括号被提取成“/bracehtip…”字符串。原图将p·Ā⁺·∇⁺标为C: Constructive，将(1−p)·Ā⁻·∇⁻标为D: Destructive；该修正恢复了作者对构造性与破坏性梯度的分解。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P15",
+            "detail": "表6文字提取中GRPO行方法名与ALFWorld数值连写，原图为GRPO、0.521；同一行MinervaMath与Olympiad分别为0.128、0.121。Critique-GRPO在Math500和MinervaMath分别为0.426、0.137，在Olympiad和AMC23分别为0.116、0.375。这些分列影响跨架构排名判断。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P16",
+            "detail": "表10文字提取中方法列数值与R³L数值多处连写；例如N=8的ScienceWorld依次为0.366、0.388、0.406、0.482。正确分列后可核对作者关于R³L在各组大小和任务设置中领先的结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P17",
+            "detail": "表12多处相邻数字连写。例如Qwen2.5-1.5B在ALFWorld的总展开轮次依次为114.4、146.8、208.0、75.2；训练token数依次为44,141、52,400、36,200、22,300。分列后才能正确比较方法成本。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P20",
+            "detail": "图5文字提取将中心框的方法名称损坏为“RR3LL”；原图为“R³L Group Advantage & Loss”，表示基础轨迹与蒸馏轨迹进入组优势和损失计算。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P21",
+            "detail": "表14列标题在文字提取中错序拼接。原图顺序为Oracle Agr.、Retry SR (Correct)、Retry SR (Wrong)、Accurate、Partial、Misdiag.；例如ALFWorld 1.5B第100步依次为43%、71%、34%、27%、39%、34%。正确列序影响关键点定位与条件重试成功率的解读。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P24",
+            "detail": "表18部分方法名称与数值连写：Qwen2.5-1.5B在<think>/<answer>格式下，Critique-GRPO的GSM8K为0.798，R³L为0.721；在boxed格式下分别为0.793和0.788。分列后可正确判断两种格式下该列的排名。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -404,7 +469,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Large language models (LLMs) have demonstrated notable advancements in psychological counseling. However, existing models generally do not explicitly model seekers’ emotion shifts across counseling sessions, a core focus in classical psychological schools. Moreover, how to align counselor models’ responses with these emotion shifts while proactively mitigating safety risks remains underexplored. To bridge these gaps, we propose PsychēChat, which explicitly integrates emotion shift tracking and safety risk analysis for psychological counseling. Specifically, we employ interactive role-playing t…",
+      "summary": "【摘要】论文关注心理咨询模型缺乏跨咨询会话情绪变化建模，以及回应与安全风险处理结合不足的问题。作者提出 PsychēChat，通过角色扮演合成咨询对话，设置情绪管理和风险控制模块，并设计多智能体流水线与统一推理两种模式。摘要称，模拟交互、对话级评价、消融研究及专家评估表明，该框架改善了情绪变化感知和风险意识回应生成；但未提供具体实验数据。",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -463,11 +528,167 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "【摘要】若关注心理咨询对话中的情绪变化追踪、安全风险分析或多阶段模型协作，建议阅读；但给定资料未说明研究方向标签的具体含义，无法确认其与目标方向的匹配程度。",
+      "deep_read": {
+        "problem": "【摘要】论文指出，现有模型通常未明确建模求助者跨咨询会话的情绪变化；如何使咨询回应适应这些变化，并主动缓解安全风险，也仍未得到充分探索。研究由此聚焦情绪动态与安全问题的结合。",
+        "method": "【摘要】作者使用交互式角色扮演合成咨询师与求助者的对话，以情绪管理模块捕捉当前情绪及其变化，以风险控制模块预测后续反应并识别潜在风险，再通过两种建模模式组织这些步骤。",
+        "innovation": "【摘要】论文提出将情绪变化追踪与安全风险分析明确纳入同一心理咨询框架，并分别采用协作式多智能体流水线和统一思维链组织处理过程。解读：其具体相对既有工作的独创程度仍需查阅相关对比。",
+        "findings": "【摘要】作者称，模拟交互、对话级评价、消融研究及专家评估表明，PsychēChat 改善了情绪变化感知和具备风险意识的回应生成。摘要未给出评价指标、基线或具体结果，无法判断改善幅度。",
+        "limitations": "【摘要】当前资料仅为摘要，未交代实验规模、数据构成、专家评估细节或各项结果的数值，也未报告模型失效案例。解读：因此不能据此判断真实临床场景中的效果、安全性和适用边界。",
+        "connection": "【摘要】论文讨论心理咨询对话中的情绪追踪与风险识别，而非智能运维、结构设计或可靠性研究。解读：其多阶段风险分析思路或可作为跨领域参考，但摘要未提供相关领域的验证证据。",
+        "next_steps": "建议先查阅全文，核对合成对话的生成方式、风险类别、评价指标、基线及专家评估流程，再区分两种模式的效果与效率。若考虑迁移至其他领域，还应另行设计贴合目标场景的验证。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "PsychēChat：聚焦情绪变化追踪与安全风险分析的心理咨询共情框架",
+      "analysis_basis": "abstract",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://aclanthology.org/2026.emnlp-main.1133/"
+      ],
+      "analyzed_at": "2026-12-06T14:44:21.014420+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "article": {
+        "version": 3,
+        "basis": "abstract",
+        "lead": "心理咨询对话中的情绪会发生变化，大语言模型如何跟随这种变化回应，同时关注潜在安全风险？PsychēChat 将这两个问题放在同一框架中，为理解心理咨询支持系统的设计提供了一个视角。",
+        "sections": [
+          {
+            "id": "context",
+            "title": "从单次回应转向情绪变化",
+            "paragraphs": [
+              "大语言模型在心理咨询领域已取得明显进展，但摘要指出，现有模型通常没有显式建模求助者在咨询过程中的情绪变化，而这一变化是经典心理学流派关注的核心问题。",
+              "除了识别情绪变化，咨询者模型还需要考虑如何让回应与变化相适应，并主动缓解安全风险。摘要认为，这两者如何结合仍有待深入探索。"
+            ]
+          },
+          {
+            "id": "method",
+            "title": "情绪管理与风险控制如何结合",
+            "paragraphs": [
+              "PsychēChat 通过交互式角色扮演合成咨询者与求助者的对话，并引入两个模块：情绪管理模块捕捉求助者的当前情绪及其变化；风险控制模块预测求助者后续可能的反应，并识别潜在风险。",
+              "框架提出两种建模范式。Agent Mode 将情绪管理、风险控制和咨询者回应组织为协作式多智能体流程；LLM Mode 则将这些阶段整合到统一的思维链中，进行端到端推理，以平衡效率与性能。"
+            ]
+          },
+          {
+            "id": "findings",
+            "title": "评估指向情绪变化与风险意识",
+            "paragraphs": [
+              "摘要报告，研究采用了模拟交互、对话级评估、消融研究和专家评估。结果表明，PsychēChat 在心理咨询支持中提升了对情绪变化的感知能力，以及生成风险感知回应的能力。",
+              "这一结论对应的是摘要概述的评估结果；摘要没有给出具体提升幅度，因此不能据此判断不同评估方式下的效果大小。"
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "摘要尚不能回答哪些验证问题",
+            "paragraphs": [
+              "仅凭摘要，无法判断合成对话及评估所用样本的规模和构成，也无法确认具体比较对象、评价指标，以及各类评估覆盖的情境范围。",
+              "摘要还不足以判断结果在真实咨询环境中的验证范围，或两种模式各自的具体表现。这里的限制是当前摘要信息不足，并不意味着论文没有开展相关工作。"
+            ]
+          },
+          {
+            "id": "inspiration",
+            "title": "阅读启发：关注动态状态与风险判断",
+            "paragraphs": [
+              "阅读启发：对于关注大语言模型的读者，可以留意框架如何把对话中的动态情绪变化与潜在风险放在一起考虑，而不是只观察单条回应是否恰当。",
+              "进一步阅读时，建议重点查看两种建模范式的具体实现与比较，以及模拟交互、专家评估分别支持哪些结论，从而更准确地理解摘要所述改进的适用范围。"
+            ]
+          }
+        ],
+        "experiments": [],
+        "routes": [],
+        "diagrams": [
+          {
+            "kind": "study",
+            "basis": "abstract",
+            "title": "依据摘要整理的 PsychēChat 研究过程",
+            "description": "示意图仅概括摘要明确陈述的对话合成、模块功能与两种建模范式，不代表论文原图或未报告的实验配置。",
+            "nodes": [
+              {
+                "id": "a",
+                "stage": 0,
+                "label": "交互式角色扮演",
+                "detail": "合成咨询者与求助者的对话"
+              },
+              {
+                "id": "b",
+                "stage": 1,
+                "label": "情绪管理模块",
+                "detail": "捕捉求助者当前情绪及情绪变化"
+              },
+              {
+                "id": "c",
+                "stage": 1,
+                "label": "风险控制模块",
+                "detail": "预测后续反应并识别潜在风险"
+              },
+              {
+                "id": "d",
+                "stage": 2,
+                "label": "Agent Mode",
+                "detail": "将情绪管理、风险控制与回应组织为多智能体流程"
+              },
+              {
+                "id": "e",
+                "stage": 2,
+                "label": "LLM Mode",
+                "detail": "将相关阶段整合为统一思维链，进行端到端推理"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "合成对话并引入模块"
+              },
+              {
+                "from": "a",
+                "to": "c",
+                "label": "合成对话并引入模块"
+              },
+              {
+                "from": "b",
+                "to": "d",
+                "label": "纳入协作流程"
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "label": "纳入协作流程"
+              },
+              {
+                "from": "b",
+                "to": "e",
+                "label": "整合相关阶段"
+              },
+              {
+                "from": "c",
+                "to": "e",
+                "label": "整合相关阶段"
+              }
+            ]
+          }
+        ],
+        "figure_groups": []
+      },
+      "article_updated_at": "2026-12-06T15:22:09.746431+00:00",
+      "article_profile": "13707e23869c928f8eaa0064490c5f62810242de13dfe535551f97739070177d",
+      "analysis_references": {},
+      "analysis_material_version": "4b0b35be952a3290b08b21647fbaae606bcf378c946eaa44d9514dcc99cefac1",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "07e30866c241",
+        "state": "awaiting_fulltext",
+        "updated_at": "2026-12-06T15:22:09.748432+00:00",
+        "basis": "abstract",
+        "article_state": "complete",
+        "article_stage": "",
+        "reason": "not_found",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -492,7 +713,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "LLM-based multi-agent systems (MAS) solve complex tasks through communication among role-specialized agents. However, inter-agent dependencies introduce reliability risks beyond isolated agent failures. For instance, errors in intermediate messages could be inherited and amplified by downstream agents. Existing uncertainty quantification (UQ) methods mainly target isolated responses or single-agent reasoning, and therefore fail to capture uncertainty propagation in MAS. To this end, we propose PropUQ-MAS, an error propagation-aware UQ framework that represents MAS execution as a communication-…",
+      "summary": "论文研究多智能体协作中上游错误被下游继承的问题，将执行轨迹表示为有向无环图，结合节点局部不确定性和消息采纳权重，递推估计各步骤风险。实验覆盖数学、医疗和代码任务及多种拓扑，报告多数设置下的不确定性排序和拒答指标改善，但个别结果下降。该方法依赖独立性假设和自报告边权，不能仅凭排序改善认定概率已充分校准。[P3][P4][P6][P10]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -551,11 +772,74 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多智能体可靠性监测或错误传播的读者阅读，重点比较其递推假设、边权获取方式及不同场景下的收益与退化。[P4][P6][P10]",
+      "deep_read": {
+        "problem": "论文关注多智能体系统中的级联风险：下游代理可能自信地使用错误的上游消息，使局部不确定性低估系统风险。作者希望在执行过程中逐节点识别此类风险，而不是只在任务结束后评估最终答案。[P1][P2]",
+        "method": "作者按时间展开执行轨迹，以节点表示代理输出、以边表示信息依赖；在污染事件及独立性假设下，结合局部不确定性、父节点风险和自报告采纳权重递推计算。无父节点时，传播感知不确定性等于局部值。[P3][P4][P13]",
+        "innovation": "相较孤立输出的不确定性估计，论文将通信结构和代理对上游信息的采纳程度纳入逐节点传播规则，并给出有界性、条件性衰减及线性图计算复杂度。解读：其贡献主要是传播建模与在线组合，而非新的基础语言模型。[P2][P5]",
+        "findings": "最终输出实验中，作者报告 AUROC 和 PRR 相对增益中位数分别为 +7.32% 和 +41.36%；去中心化中间节点的平均相对增益分别为 +6.10% 和 +47.58%。结果并非处处改善，部分模型与拓扑组合的指标下降。[P6][P7][P15]",
+        "limitations": "自报告采纳分数只是潜在传输概率的代理，可能未校准；多条传入污染事件及局部错误的独立性也可能不成立，结果还依赖局部估计质量。所给阅读笔记未记录已核实的原文件缺项，无法据此列出缺失公式或受影响结论。[P10][P13]",
+        "connection": "解读：对于智能运维中的多代理诊断，可把告警解释、故障定位和处置建议视作相互依赖的步骤，借鉴逐节点风险跟踪以辅助复核。论文未在智能运维或结构设计场景验证该迁移，不能直接推断其工程可靠性效果。[P3][P4]",
+        "next_steps": "建议在目标场景中比较自报告权重与经标注数据校准的边权，检验多父节点相关性，并同时测量风险排序、概率校准及人工复核成本。进一步应以实际干预实验验证预警是否改善最终决策，而非只依据离线指标推断。[P9][P10]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "PropUQ-MAS：面向大语言模型多智能体系统的传播感知不确定性量化",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://aclanthology.org/2026.emnlp-main.891.pdf"
+      ],
+      "analyzed_at": "2026-12-06T16:01:58.385709+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P13"
+        ],
+        "innovation": [
+          "P2",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P7",
+          "P15"
+        ],
+        "limitations": [
+          "P10",
+          "P13"
+        ],
+        "connection": [
+          "P3",
+          "P4"
+        ],
+        "next_steps": [
+          "P9",
+          "P10"
+        ]
+      },
+      "analysis_material_version": "2eafef3775cd7d89b2d4cc9aa102bc10d9594d9e8955f96dc92767cbd342f6a9",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "add395b8b7a7",
+        "state": "published",
+        "updated_at": "2026-12-06T16:01:58.415695+00:00",
+        "basis": "full_text",
+        "article_state": "retry",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 21,
+        "covered": 21,
+        "pdf_available": true,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -983,7 +1267,7 @@
         "state": "published",
         "updated_at": "2026-12-05T21:04:51.347382+00:00",
         "basis": "full_text",
-        "article_state": "retry",
+        "article_state": "failed",
         "article_stage": "facts",
         "reason": "",
         "total": 16,
@@ -1106,7 +1390,72 @@
       "method": "基于原文摘要的规则摘要",
       "recommendation": "",
       "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommended_direction": "direction_7a61b97a",
+      "reading_status": {
+        "paper_id": "ea241e8816ce",
+        "state": "retry",
+        "updated_at": "2026-12-06T14:06:39.181558+00:00",
+        "basis": "full_text",
+        "article_state": "pending",
+        "article_stage": "",
+        "reason": "",
+        "next_retry_at": "2026-12-06T14:11:39.181558+00:00",
+        "total": 33,
+        "covered": 33,
+        "pdf_available": true,
+        "issues": [
+          {
+            "kind": "extraction_error",
+            "page": "P2",
+            "detail": "图1中的方法名称提取为“R⁴L”，原图为“R³L”；图中两组轨迹标签分别为τ₁、τ₂、τ₃、τ₄和τ₁、τ₁′、τ₂、τ₂′。标准GRPO示意梯度为∇J=∑Aᵢ·∇logπ(τᵢ)，R³L示意梯度为∇J=∑Maskᵢ·αᵢ·Aᵢ·∇logπ(τᵢ)。纠正后可看出方法通过掩码和放大系数调整梯度。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P4",
+            "detail": "图2训练损失的文字提取遗漏求和符号并损坏上下标；原图为 L_R³L = −E_{τ∼G_explore}[1/|τ| ∑ mask·Â log π_θ(y_k^t|h_k,y_k^{<t})]。该式体现以掩码和调整后的优势加权策略对数概率；图中未标出求和下标，不应自行补写。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P7",
+            "detail": "表1文字提取将相邻单元格拼接：Qwen2.5-1.5B的Critique-GRPO在ScienceWorld和GSM8K分别为0.314、0.798，而非一个数；Qwen3-4B的GSPO在Olympiad和AMC23分别为0.538、0.800。前者影响R³L并非1.5B GSM8K第一的判断，后者表明AMC23为并列第一。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P12",
+            "detail": "式（13）下方的大括号被提取成“/bracehtip…”字符串。原图将p·Ā⁺·∇⁺标为C: Constructive，将(1−p)·Ā⁻·∇⁻标为D: Destructive；该修正恢复了作者对构造性与破坏性梯度的分解。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P15",
+            "detail": "表6文字提取中GRPO行方法名与ALFWorld数值连写，原图为GRPO、0.521；同一行MinervaMath与Olympiad分别为0.128、0.121。Critique-GRPO在Math500和MinervaMath分别为0.426、0.137，在Olympiad和AMC23分别为0.116、0.375。这些分列影响跨架构排名判断。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P16",
+            "detail": "表10文字提取中方法列数值与R³L数值多处连写；例如N=8的ScienceWorld依次为0.366、0.388、0.406、0.482。正确分列后可核对作者关于R³L在各组大小和任务设置中领先的结论。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P17",
+            "detail": "表12多处相邻数字连写。例如Qwen2.5-1.5B在ALFWorld的总展开轮次依次为114.4、146.8、208.0、75.2；训练token数依次为44,141、52,400、36,200、22,300。分列后才能正确比较方法成本。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P20",
+            "detail": "图5文字提取将中心框的方法名称损坏为“RR3LL”；原图为“R³L Group Advantage & Loss”，表示基础轨迹与蒸馏轨迹进入组优势和损失计算。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P21",
+            "detail": "表14列标题在文字提取中错序拼接。原图顺序为Oracle Agr.、Retry SR (Correct)、Retry SR (Wrong)、Accurate、Partial、Misdiag.；例如ALFWorld 1.5B第100步依次为43%、71%、34%、27%、39%、34%。正确列序影响关键点定位与条件重试成功率的解读。"
+          },
+          {
+            "kind": "extraction_error",
+            "page": "P24",
+            "detail": "表18部分方法名称与数值连写：Qwen2.5-1.5B在<think>/<answer>格式下，Critique-GRPO的GSM8K为0.798，R³L为0.721；在boxed格式下分别为0.793和0.788。分列后可正确判断两种格式下该列的排名。"
+          }
+        ]
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -1132,7 +1481,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "Large language models (LLMs) have demonstrated notable advancements in psychological counseling. However, existing models generally do not explicitly model seekers’ emotion shifts across counseling sessions, a core focus in classical psychological schools. Moreover, how to align counselor models’ responses with these emotion shifts while proactively mitigating safety risks remains underexplored. To bridge these gaps, we propose PsychēChat, which explicitly integrates emotion shift tracking and safety risk analysis for psychological counseling. Specifically, we employ interactive role-playing t…",
+      "summary": "【摘要】论文关注心理咨询模型缺乏跨咨询会话情绪变化建模，以及回应与安全风险处理结合不足的问题。作者提出 PsychēChat，通过角色扮演合成咨询对话，设置情绪管理和风险控制模块，并设计多智能体流水线与统一推理两种模式。摘要称，模拟交互、对话级评价、消融研究及专家评估表明，该框架改善了情绪变化感知和风险意识回应生成；但未提供具体实验数据。",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -1191,11 +1540,167 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "【摘要】若关注心理咨询对话中的情绪变化追踪、安全风险分析或多阶段模型协作，建议阅读；但给定资料未说明研究方向标签的具体含义，无法确认其与目标方向的匹配程度。",
+      "deep_read": {
+        "problem": "【摘要】论文指出，现有模型通常未明确建模求助者跨咨询会话的情绪变化；如何使咨询回应适应这些变化，并主动缓解安全风险，也仍未得到充分探索。研究由此聚焦情绪动态与安全问题的结合。",
+        "method": "【摘要】作者使用交互式角色扮演合成咨询师与求助者的对话，以情绪管理模块捕捉当前情绪及其变化，以风险控制模块预测后续反应并识别潜在风险，再通过两种建模模式组织这些步骤。",
+        "innovation": "【摘要】论文提出将情绪变化追踪与安全风险分析明确纳入同一心理咨询框架，并分别采用协作式多智能体流水线和统一思维链组织处理过程。解读：其具体相对既有工作的独创程度仍需查阅相关对比。",
+        "findings": "【摘要】作者称，模拟交互、对话级评价、消融研究及专家评估表明，PsychēChat 改善了情绪变化感知和具备风险意识的回应生成。摘要未给出评价指标、基线或具体结果，无法判断改善幅度。",
+        "limitations": "【摘要】当前资料仅为摘要，未交代实验规模、数据构成、专家评估细节或各项结果的数值，也未报告模型失效案例。解读：因此不能据此判断真实临床场景中的效果、安全性和适用边界。",
+        "connection": "【摘要】论文讨论心理咨询对话中的情绪追踪与风险识别，而非智能运维、结构设计或可靠性研究。解读：其多阶段风险分析思路或可作为跨领域参考，但摘要未提供相关领域的验证证据。",
+        "next_steps": "建议先查阅全文，核对合成对话的生成方式、风险类别、评价指标、基线及专家评估流程，再区分两种模式的效果与效率。若考虑迁移至其他领域，还应另行设计贴合目标场景的验证。"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "PsychēChat：聚焦情绪变化追踪与安全风险分析的心理咨询共情框架",
+      "analysis_basis": "abstract",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://aclanthology.org/2026.emnlp-main.1133/"
+      ],
+      "analyzed_at": "2026-12-06T14:44:21.014420+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "article": {
+        "version": 3,
+        "basis": "abstract",
+        "lead": "心理咨询对话中的情绪会发生变化，大语言模型如何跟随这种变化回应，同时关注潜在安全风险？PsychēChat 将这两个问题放在同一框架中，为理解心理咨询支持系统的设计提供了一个视角。",
+        "sections": [
+          {
+            "id": "context",
+            "title": "从单次回应转向情绪变化",
+            "paragraphs": [
+              "大语言模型在心理咨询领域已取得明显进展，但摘要指出，现有模型通常没有显式建模求助者在咨询过程中的情绪变化，而这一变化是经典心理学流派关注的核心问题。",
+              "除了识别情绪变化，咨询者模型还需要考虑如何让回应与变化相适应，并主动缓解安全风险。摘要认为，这两者如何结合仍有待深入探索。"
+            ]
+          },
+          {
+            "id": "method",
+            "title": "情绪管理与风险控制如何结合",
+            "paragraphs": [
+              "PsychēChat 通过交互式角色扮演合成咨询者与求助者的对话，并引入两个模块：情绪管理模块捕捉求助者的当前情绪及其变化；风险控制模块预测求助者后续可能的反应，并识别潜在风险。",
+              "框架提出两种建模范式。Agent Mode 将情绪管理、风险控制和咨询者回应组织为协作式多智能体流程；LLM Mode 则将这些阶段整合到统一的思维链中，进行端到端推理，以平衡效率与性能。"
+            ]
+          },
+          {
+            "id": "findings",
+            "title": "评估指向情绪变化与风险意识",
+            "paragraphs": [
+              "摘要报告，研究采用了模拟交互、对话级评估、消融研究和专家评估。结果表明，PsychēChat 在心理咨询支持中提升了对情绪变化的感知能力，以及生成风险感知回应的能力。",
+              "这一结论对应的是摘要概述的评估结果；摘要没有给出具体提升幅度，因此不能据此判断不同评估方式下的效果大小。"
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "摘要尚不能回答哪些验证问题",
+            "paragraphs": [
+              "仅凭摘要，无法判断合成对话及评估所用样本的规模和构成，也无法确认具体比较对象、评价指标，以及各类评估覆盖的情境范围。",
+              "摘要还不足以判断结果在真实咨询环境中的验证范围，或两种模式各自的具体表现。这里的限制是当前摘要信息不足，并不意味着论文没有开展相关工作。"
+            ]
+          },
+          {
+            "id": "inspiration",
+            "title": "阅读启发：关注动态状态与风险判断",
+            "paragraphs": [
+              "阅读启发：对于关注大语言模型的读者，可以留意框架如何把对话中的动态情绪变化与潜在风险放在一起考虑，而不是只观察单条回应是否恰当。",
+              "进一步阅读时，建议重点查看两种建模范式的具体实现与比较，以及模拟交互、专家评估分别支持哪些结论，从而更准确地理解摘要所述改进的适用范围。"
+            ]
+          }
+        ],
+        "experiments": [],
+        "routes": [],
+        "diagrams": [
+          {
+            "kind": "study",
+            "basis": "abstract",
+            "title": "依据摘要整理的 PsychēChat 研究过程",
+            "description": "示意图仅概括摘要明确陈述的对话合成、模块功能与两种建模范式，不代表论文原图或未报告的实验配置。",
+            "nodes": [
+              {
+                "id": "a",
+                "stage": 0,
+                "label": "交互式角色扮演",
+                "detail": "合成咨询者与求助者的对话"
+              },
+              {
+                "id": "b",
+                "stage": 1,
+                "label": "情绪管理模块",
+                "detail": "捕捉求助者当前情绪及情绪变化"
+              },
+              {
+                "id": "c",
+                "stage": 1,
+                "label": "风险控制模块",
+                "detail": "预测后续反应并识别潜在风险"
+              },
+              {
+                "id": "d",
+                "stage": 2,
+                "label": "Agent Mode",
+                "detail": "将情绪管理、风险控制与回应组织为多智能体流程"
+              },
+              {
+                "id": "e",
+                "stage": 2,
+                "label": "LLM Mode",
+                "detail": "将相关阶段整合为统一思维链，进行端到端推理"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "合成对话并引入模块"
+              },
+              {
+                "from": "a",
+                "to": "c",
+                "label": "合成对话并引入模块"
+              },
+              {
+                "from": "b",
+                "to": "d",
+                "label": "纳入协作流程"
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "label": "纳入协作流程"
+              },
+              {
+                "from": "b",
+                "to": "e",
+                "label": "整合相关阶段"
+              },
+              {
+                "from": "c",
+                "to": "e",
+                "label": "整合相关阶段"
+              }
+            ]
+          }
+        ],
+        "figure_groups": []
+      },
+      "article_updated_at": "2026-12-06T15:22:09.746431+00:00",
+      "article_profile": "13707e23869c928f8eaa0064490c5f62810242de13dfe535551f97739070177d",
+      "analysis_references": {},
+      "analysis_material_version": "4b0b35be952a3290b08b21647fbaae606bcf378c946eaa44d9514dcc99cefac1",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "07e30866c241",
+        "state": "awaiting_fulltext",
+        "updated_at": "2026-12-06T15:22:09.748432+00:00",
+        "basis": "abstract",
+        "article_state": "complete",
+        "article_stage": "",
+        "reason": "not_found",
+        "total": 0,
+        "covered": 0,
+        "pdf_available": false,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -1220,7 +1725,7 @@
       "topic_tags": [
         "direction_7a61b97a"
       ],
-      "summary": "LLM-based multi-agent systems (MAS) solve complex tasks through communication among role-specialized agents. However, inter-agent dependencies introduce reliability risks beyond isolated agent failures. For instance, errors in intermediate messages could be inherited and amplified by downstream agents. Existing uncertainty quantification (UQ) methods mainly target isolated responses or single-agent reasoning, and therefore fail to capture uncertainty propagation in MAS. To this end, we propose PropUQ-MAS, an error propagation-aware UQ framework that represents MAS execution as a communication-…",
+      "summary": "论文研究多智能体协作中上游错误被下游继承的问题，将执行轨迹表示为有向无环图，结合节点局部不确定性和消息采纳权重，递推估计各步骤风险。实验覆盖数学、医疗和代码任务及多种拓扑，报告多数设置下的不确定性排序和拒答指标改善，但个别结果下降。该方法依赖独立性假设和自报告边权，不能仅凭排序改善认定概率已充分校准。[P3][P4][P6][P10]",
       "raw_metadata": {
         "conference": {
           "id": "emnlp",
@@ -1279,11 +1784,74 @@
         "大模型",
         "智能体"
       ],
-      "analysis_status": "pending",
+      "analysis_status": "ready",
       "method": "基于原文摘要的规则摘要",
-      "recommendation": "",
-      "deep_read": {},
-      "recommended_direction": "direction_7a61b97a"
+      "recommendation": "建议关注多智能体可靠性监测或错误传播的读者阅读，重点比较其递推假设、边权获取方式及不同场景下的收益与退化。[P4][P6][P10]",
+      "deep_read": {
+        "problem": "论文关注多智能体系统中的级联风险：下游代理可能自信地使用错误的上游消息，使局部不确定性低估系统风险。作者希望在执行过程中逐节点识别此类风险，而不是只在任务结束后评估最终答案。[P1][P2]",
+        "method": "作者按时间展开执行轨迹，以节点表示代理输出、以边表示信息依赖；在污染事件及独立性假设下，结合局部不确定性、父节点风险和自报告采纳权重递推计算。无父节点时，传播感知不确定性等于局部值。[P3][P4][P13]",
+        "innovation": "相较孤立输出的不确定性估计，论文将通信结构和代理对上游信息的采纳程度纳入逐节点传播规则，并给出有界性、条件性衰减及线性图计算复杂度。解读：其贡献主要是传播建模与在线组合，而非新的基础语言模型。[P2][P5]",
+        "findings": "最终输出实验中，作者报告 AUROC 和 PRR 相对增益中位数分别为 +7.32% 和 +41.36%；去中心化中间节点的平均相对增益分别为 +6.10% 和 +47.58%。结果并非处处改善，部分模型与拓扑组合的指标下降。[P6][P7][P15]",
+        "limitations": "自报告采纳分数只是潜在传输概率的代理，可能未校准；多条传入污染事件及局部错误的独立性也可能不成立，结果还依赖局部估计质量。所给阅读笔记未记录已核实的原文件缺项，无法据此列出缺失公式或受影响结论。[P10][P13]",
+        "connection": "解读：对于智能运维中的多代理诊断，可把告警解释、故障定位和处置建议视作相互依赖的步骤，借鉴逐节点风险跟踪以辅助复核。论文未在智能运维或结构设计场景验证该迁移，不能直接推断其工程可靠性效果。[P3][P4]",
+        "next_steps": "建议在目标场景中比较自报告权重与经标注数据校准的边权，检验多父节点相关性，并同时测量风险排序、概率校准及人工复核成本。进一步应以实际干预实验验证预警是否改善最终决策，而非只依据离线指标推断。[P9][P10]"
+      },
+      "recommended_direction": "direction_7a61b97a",
+      "title_zh": "PropUQ-MAS：面向大语言模型多智能体系统的传播感知不确定性量化",
+      "analysis_basis": "full_text",
+      "analysis_kind": "model",
+      "analysis_sources": [
+        "https://aclanthology.org/2026.emnlp-main.891.pdf"
+      ],
+      "analyzed_at": "2026-12-06T16:01:58.385709+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "analysis_references": {
+        "problem": [
+          "P1",
+          "P2"
+        ],
+        "method": [
+          "P3",
+          "P4",
+          "P13"
+        ],
+        "innovation": [
+          "P2",
+          "P5"
+        ],
+        "findings": [
+          "P6",
+          "P7",
+          "P15"
+        ],
+        "limitations": [
+          "P10",
+          "P13"
+        ],
+        "connection": [
+          "P3",
+          "P4"
+        ],
+        "next_steps": [
+          "P9",
+          "P10"
+        ]
+      },
+      "analysis_material_version": "2eafef3775cd7d89b2d4cc9aa102bc10d9594d9e8955f96dc92767cbd342f6a9",
+      "analysis_issues": [],
+      "reading_status": {
+        "paper_id": "add395b8b7a7",
+        "state": "published",
+        "updated_at": "2026-12-06T16:01:58.415695+00:00",
+        "basis": "full_text",
+        "article_state": "retry",
+        "article_stage": "facts",
+        "reason": "",
+        "total": 21,
+        "covered": 21,
+        "pdf_available": true,
+        "issues": []
+      }
     },
     {
       "source": "AI 顶会论文",
@@ -2297,13 +2865,13 @@
     "unavailable": 46
   },
   "analysis_status": {
-    "ready_core": 1,
+    "ready_core": 3,
     "target_core": 6,
     "ready_extended": 0,
     "target_extended": 0,
     "llm_configured": false,
     "llm_attempts": 0,
-    "pending": 5
+    "pending": 3
   },
   "edition": {
     "id": "46072674780",
