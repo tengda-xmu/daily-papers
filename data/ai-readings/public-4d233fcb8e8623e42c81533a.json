@@ -1,20 +1,20 @@
 {
   "id": "public-4d233fcb8e8623e42c81533a",
-  "content_version": "bc6ad18d2412c8e4d2b7b4eb7525d0620f5d23a4886962dbc716b850493f0fe7",
+  "content_version": "f7dc57ca7d6c2237ad251543b9cd644fe360a74e7d1fe56e65406e5806b986d2",
   "analysis": {
-    "title_zh": "Ash：面向边缘部署的 Physical AI 模型",
-    "summary": "【官方公告】文章介绍面向边缘部署的 Physical AI 模型 Ash，应用方向是机器人端侧智能。所给片段指出，机器人底层控制在机载端运行，但驱动机器人的 AI 模型往往无法同时在机载端运行；视觉—语言—动作模型需要与运动、感知和能源管理等控制栈争用计算与内存资源。云端方案则使决策依赖网络连接并引入延迟。片段未给出 Ash 的具体部署方法、模型规格或实验结果。",
-    "application": "建议：【科研迁移建议】可结合智能运维机器人或自主巡检任务，研究机载计算、内存约束与网络依赖对决策的影响；这是基于问题背景的研究设想，并非公告验证的效果。【官方已验证效果】所给片段未提供 Ash 的实验结果或性能数据。",
-    "requirements": "使用条件见官方文档。",
+    "title_zh": "Ash：面向边缘端的 Physical AI 模型",
+    "summary": "【官方公告】标题将 Ash 介绍为面向边缘端的 Physical AI 模型。所给片段说明，机器人低层控制通常在机载设备上运行，而驱动机器人的视觉—语言—动作模型需要与运动、感知及能源管理等控制任务竞争计算和内存资源；使用云端则使决策依赖网络并增加延迟。该方向面向机器人端侧决策任务，但片段未说明 Ash 的具体技术变化或实测效果，无法据此判断其性能。",
+    "application": "建议：科研迁移方面，可将机器人端侧决策的计算与内存约束作为智能运维或可靠性研究中的资源配置问题加以探索；这是研究设想，而非官方结论。官方已验证效果方面，所给片段未提供 Ash 的实验结果或性能数据。",
+    "requirements": "使用条件见官方文档",
     "steps": [],
     "evidence": [
       "Ash: a leading Physical AI model built for the edge",
       "While a robot's low-level controls run on board, the AI models driving them often can't.",
       "Vision-Language-Action models (VLAs) are currently the standard for this kind of task",
-      "All of these compete for computing and memory on a board",
-      "it ties every decision to a network link that adds delay"
+      "All of these compete for computing and memory on a board already busy enough running the controller's stack",
+      "The cloud is the usual workaround, but it ties every decision to a network link that adds delay"
     ],
     "basis_url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
   },
-  "analyzed_at": "2026-12-06T12:57:51.464454+00:00"
+  "analyzed_at": "2026-12-07T00:50:14.879829+00:00"
 }
