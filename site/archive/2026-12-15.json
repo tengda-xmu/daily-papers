@@ -1,0 +1,1823 @@
+{
+  "generated_at": "2026-12-15T10:50:06.984116+00:00",
+  "update_run_id": "49519969340",
+  "since": "2026-11-15T10:36:58.797258+00:00",
+  "until": "2026-12-15T10:36:58.797258+00:00",
+  "core": [
+    {
+      "source": "Crossref",
+      "source_id": "10.1038/s41524-026-02387-1",
+      "title": "FRAME: finite element reasoning and AI-agent model engine for generative physics understanding benchmark and fine-tuning",
+      "authors": [
+        "Mahish K. Guru",
+        "Vipul Gupta",
+        "Kartik Bali",
+        "Kevin Linka",
+        "Florian Pyczak",
+        "Noomane Ben Khalifa",
+        "Roland C. Aydin"
+      ],
+      "venue": "npj Computational Materials",
+      "abstract": "Abstract Finite element analysis (FEA) is central to computational materials and engineering design, yet interpreting simulation fields remains a manual, expert-intensive bottleneck. Existing AI-for-science benchmarks rarely test post-processing that links contour plots, boundary conditions, material response, and design objectives to physical explanations and redesign strategies. We introduce FRAME (Finite Element Reasoning and AI-Agent Model Engine), a multimodal benchmark and fine-tuning framework for physics-grounded FEA interpretation. FRAME contains 4363 datapoints pairing simulation context and images with outputs for physical-behavior analysis and optimization-strategy generation. We evaluate six general-purpose multimodal models and three open vision-language models before and after fine-tuning using lexical, semantic, factuality, optimal-transport, and LLM-as-judge metrics, supplemented by author checks and a randomized audit by three domain experts. In this audit, 90.0% of ratings are 4 or 5, with a mean Gwet’s AC 2 of 0.91. GPT-5.1 achieves the strongest general-purpose performance, scoring 4.732/5 for problem understanding and 4.320/5 for optimization strategy, indicating that broad physical description is mature, while source-grounded recommendation remains less saturated. Domain adaptation via fine-tuning most improves optimization generation: Pixtral-12B rises from 1.986 to 3.799 in judge score and from 0.153 to 0.272 in factual coverage. This gain holds across three LLM judges from independent model families and three stochastic reference draws, while differences among leading models remain within three-reference noise and 94–107% of an attainable coverage ceiling. FRAME provides a diagnostic layer for evaluating and adapting AI systems that interpret simulation outputs, revealing progress toward physics-understanding agents.",
+      "published_at": "2026-12-15",
+      "doi": "10.1038/s41524-026-02387-1",
+      "landing_url": "https://doi.org/10.1038/s41524-026-02387-1",
+      "oa_url": "",
+      "citation_count": 0,
+      "source_score": 0.58,
+      "topic_tags": [
+        "generative_design",
+        "direction_7a61b97a"
+      ],
+      "summary": "Abstract Finite element analysis (FEA) is central to computational materials and engineering design, yet interpreting simulation fields remains a manual, expert-intensive bottleneck. Existing AI-for-science benchmarks rarely test post-processing that links contour plots, boundary conditions, material response, and design objectives to physical explanations and redesign strategies. We introduce FRAME (Finite Element Reasoning and AI-Agent Model Engine), a multimodal benchmark and fine-tuning framework for physics-grounded FEA interpretation. FRAME contains 4363 datapoints pairing simulation con…",
+      "raw_metadata": {
+        "provider": "Crossref",
+        "publisher": "Springer Science and Business Media LLC",
+        "query_scope": "CNS 子刊专项",
+        "sources": [
+          "CNS 子刊专项",
+          "Crossref"
+        ],
+        "source_links": [
+          "https://doi.org/10.1038/s41524-026-02387-1"
+        ],
+        "identity_aliases": [
+          [
+            "doi",
+            "10.1038/s41524-026-02387-1"
+          ],
+          [
+            "title_author_names",
+            "framefiniteelementreasoningandaiagentmodelengineforgenerativephysicsunderstandingbenchmarkandfinetuning|aydin:r|bali:k|gupta:v|guru:m|khalifa:n|linka:k|pyczak:f"
+          ],
+          [
+            "title_authors",
+            "framefiniteelementreasoningandaiagentmodelengineforgenerativephysicsunderstandingbenchmarkandfinetuning|florianpyczak|kartikbali|kevinlinka|mahishkguru|noomanebenkhalifa|rolandcaydin|vipulgupta"
+          ]
+        ],
+        "research_directions": [
+          "结构生成式设计与可靠性优化",
+          "大语言模型"
+        ]
+      },
+      "id": "ade64d8a8f7a",
+      "source_ids": [
+        "CNS 子刊专项",
+        "Crossref",
+        "Nature Portfolio"
+      ],
+      "venue_group": "CNS 子刊",
+      "journal": "npj Computational Materials",
+      "topic_ids": [
+        "generative_design",
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型",
+        "智能体"
+      ],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "generative_design"
+    },
+    {
+      "source": "Crossref",
+      "source_id": "10.1038/s42256-026-01341-6",
+      "title": "User-aligned optimization of a compact particle accelerator",
+      "authors": [
+        "Christoph Eberle",
+        "Faran Irshad",
+        "Nils Weiße",
+        "Shingo Sato",
+        "Kai Huang",
+        "Zhan Jin",
+        "Tomonao Hosokai",
+        "Masaki Kando",
+        "Andreas Döpp"
+      ],
+      "venue": "Nature Machine Intelligence",
+      "abstract": "Abstract The automation of experimental science promises to accelerate discovery by delegating complex tuning tasks to autonomous agents. However, the efficacy of these agents is fundamentally limited by the difficulty of defining ‘utility’: explicit objective functions are prone to reward hacking and fail to capture the tacit, intuition-driven judgement of human experts. Here we introduce a preference-aligned Bayesian optimization framework that transcends the need for rigid scalar objectives by learning a probabilistic digital twin of the expert’s intent. Rather than forcing scientists to articulate opaque decision rules, our method infers a utility landscape directly from sparse, pairwise comparisons of experimental outcomes. We achieve this by decoupling learning the scope of possible features from inferring valuation: a deep generative model first captures the low-dimensional manifold of outcomes the user considers through self-supervision, upon which a Bayesian preference model discriminates decision-relevant features based on human feedback. Our doubly stochastic approach then combines this ‘honest’ preference model with a ‘humble’ Bayesian optimizer that more faithfully pursues the user’s goals while avoiding excessive exploitation. We demonstrate this approach on a laser wakefield acceleration experiment. The system successfully navigated the complex control space to produce electron energy spectra aligned with expert intuition, effectively cloning the researcher’s nuanced criteria and autonomously tuned the accelerator to regimes aligned with their unwritten preferences. In generalizing common single- and multi-objective methodologies, this work provides a blueprint for human-centric automation, opening up avenues for future self-driving laboratories that are effectively guided by the experience of human experts.",
+      "published_at": "2026-12-14",
+      "doi": "10.1038/s42256-026-01341-6",
+      "landing_url": "https://doi.org/10.1038/s42256-026-01341-6",
+      "oa_url": "",
+      "citation_count": 0,
+      "source_score": 0.58,
+      "topic_tags": [
+        "ai_maintenance"
+      ],
+      "summary": "Abstract The automation of experimental science promises to accelerate discovery by delegating complex tuning tasks to autonomous agents. However, the efficacy of these agents is fundamentally limited by the difficulty of defining ‘utility’: explicit objective functions are prone to reward hacking and fail to capture the tacit, intuition-driven judgement of human experts. Here we introduce a preference-aligned Bayesian optimization framework that transcends the need for rigid scalar objectives by learning a probabilistic digital twin of the expert’s intent. Rather than forcing scientists to ar…",
+      "raw_metadata": {
+        "provider": "Crossref",
+        "publisher": "Springer Science and Business Media LLC",
+        "query_scope": "CNS 子刊专项",
+        "sources": [
+          "CNS 子刊专项",
+          "Crossref"
+        ],
+        "source_links": [
+          "https://doi.org/10.1038/s42256-026-01341-6"
+        ],
+        "identity_aliases": [
+          [
+            "doi",
+            "10.1038/s42256-026-01341-6"
+          ],
+          [
+            "title_author_names",
+            "useralignedoptimizationofacompactparticleaccelerator|dpp:a|eberle:c|hosokai:t|huang:k|irshad:f|jin:z|kando:m|sato:s|weisse:n"
+          ],
+          [
+            "title_authors",
+            "useralignedoptimizationofacompactparticleaccelerator|andreasdpp|christopheberle|faranirshad|kaihuang|masakikando|nilsweisse|shingosato|tomonaohosokai|zhanjin"
+          ]
+        ],
+        "research_directions": [
+          "AI 智能运维"
+        ]
+      },
+      "id": "de57ce951366",
+      "source_ids": [
+        "CNS 子刊专项",
+        "Crossref",
+        "Nature Portfolio"
+      ],
+      "venue_group": "CNS 子刊",
+      "journal": "Nature Machine Intelligence",
+      "topic_ids": [
+        "ai_maintenance"
+      ],
+      "focus_tags": [],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "ai_maintenance"
+    },
+    {
+      "source": "Web of Science",
+      "source_id": "WOS:001934521400229",
+      "title": "Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use",
+      "authors": [
+        "Thaman, Kunvar"
+      ],
+      "venue": "INTERNATIONAL CONFERENCE ON MACHINE LEARNING",
+      "abstract": "",
+      "published_at": "2026",
+      "doi": "",
+      "landing_url": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=FullRecord&DestApp=WOS_CPL",
+      "oa_url": "",
+      "citation_count": 0,
+      "source_score": 0.85,
+      "topic_tags": [
+        "direction_7a61b97a"
+      ],
+      "summary": "本文聚焦《Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use》，暂未提供可用摘要，请查看原文。",
+      "raw_metadata": {
+        "uid": "WOS:001934521400229",
+        "title": "Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use",
+        "types": [
+          "Meeting"
+        ],
+        "sourceTypes": [
+          "Proceedings Paper"
+        ],
+        "source": {
+          "sourceTitle": "INTERNATIONAL CONFERENCE ON MACHINE LEARNING",
+          "publishYear": 2026,
+          "volume": "306",
+          "pages": {
+            "range": "120372-120389",
+            "begin": "120372",
+            "end": "120389",
+            "count": 18
+          }
+        },
+        "names": {
+          "authors": [
+            {
+              "displayName": "Thaman, Kunvar",
+              "wosStandard": "Thaman, K"
+            }
+          ],
+          "bookEditors": [
+            {
+              "displayName": "Zhang, T"
+            },
+            {
+              "displayName": "Dudik, M"
+            },
+            {
+              "displayName": "Jaggi, M"
+            },
+            {
+              "displayName": "Agarwal, A"
+            },
+            {
+              "displayName": "Li, S"
+            },
+            {
+              "displayName": "Schuurmans, D"
+            },
+            {
+              "displayName": "Zhu, J"
+            },
+            {
+              "displayName": "Berkenkamp, F"
+            },
+            {
+              "displayName": "Dong, H"
+            },
+            {
+              "displayName": "Bietti, A"
+            }
+          ]
+        },
+        "links": {
+          "record": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=FullRecord&DestApp=WOS_CPL",
+          "references": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=CitedReferences&DestApp=WOS",
+          "related": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=RelatedRecords&DestApp=WOS_CPL"
+        },
+        "citations": [
+          {
+            "db": "WOS",
+            "count": 0
+          }
+        ],
+        "identifiers": {
+          "issn": "2640-3498",
+          "eisbn": "*****************"
+        },
+        "keywords": {
+          "authorKeywords": []
+        },
+        "sources": [
+          "Web of Science"
+        ],
+        "source_links": [
+          "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=FullRecord&DestApp=WOS_CPL"
+        ],
+        "identity_aliases": [
+          [
+            "title_author_names",
+            "rewardhackingbenchmarkmeasuringexploitsinllmagentswithtooluse|thaman:k"
+          ],
+          [
+            "title_authors",
+            "rewardhackingbenchmarkmeasuringexploitsinllmagentswithtooluse|thamankunvar"
+          ]
+        ],
+        "research_directions": [
+          "大语言模型"
+        ]
+      },
+      "id": "1393de2a38c3",
+      "source_ids": [
+        "Springer Nature Link",
+        "Web of Science"
+      ],
+      "venue_group": "Springer Nature 工程期刊",
+      "journal": "Machine Learning",
+      "topic_ids": [
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型",
+        "智能体"
+      ],
+      "analysis_status": "pending",
+      "method": "原文未提供摘要，基于标题生成",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "direction_7a61b97a"
+    },
+    {
+      "source": "AI 顶会论文",
+      "source_id": "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+      "title": "VOLD: Reasoning Transfer from LLMs to Vision-Language Models via On-Policy Distillation",
+      "authors": [
+        "Bousselham, Walid",
+        "Kuehne, Hilde",
+        "Schmid, Cordelia"
+      ],
+      "venue": "CVPR 2026",
+      "abstract": "Training vision-language models (VLMs) for complex reasoning remains a challenging task, i.a. due to the scarcity of high-quality image-text reasoning data. Conversely, text-based reasoning resources are abundant and scalable, but it is still an open question how to leveraging them for VLM reasoning. To address this problem, we propose VOLD, a framework to transfer reasoning capabilities from text-only teacher models to VLM student models. To this end, VOLD combines reinforcement learning via Group Relative Policy Optimization (GRPO) with on-policy distillation, which allows the student reasoning traces to be guided by the teacher model, resulting in a significant gain over using GRPO alone.We further show that a cold-start alignment is essential for an effective transfer during the online training phase in this scenario and that without sufficient distributional alignment between teacher and student, on-policy distillation fails to provide meaningful guidance.We evaluate VOLD across diverse benchmarks including MMMU-Pro, MathVision, MathVista, and LogicVista, showing that VOLD outperforms the baseline model significantly and improves over the state of the art by a margin.Our ablation shows the importance of a cold-start alignment via SFT for on-policy distillation with a text-only teacher",
+      "published_at": "2026",
+      "doi": "",
+      "landing_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+      "oa_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.pdf",
+      "citation_count": null,
+      "source_score": 0.68,
+      "topic_tags": [
+        "direction_7a61b97a"
+      ],
+      "summary": "Training vision-language models (VLMs) for complex reasoning remains a challenging task, i.a. due to the scarcity of high-quality image-text reasoning data. Conversely, text-based reasoning resources are abundant and scalable, but it is still an open question how to leveraging them for VLM reasoning. To address this problem, we propose VOLD, a framework to transfer reasoning capabilities from text-only teacher models to VLM student models. To this end, VOLD combines reinforcement learning via Group Relative Policy Optimization (GRPO) with on-policy distillation, which allows the student reason…",
+      "raw_metadata": {
+        "conference": {
+          "id": "cvpr",
+          "name": "CVPR",
+          "year": 2026,
+          "track": "main",
+          "verified": true,
+          "proof_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+          "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+          "doi": "",
+          "pdf_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.pdf",
+          "date_kind": "publication",
+          "date_precision": "year"
+        },
+        "abstract_kind": "publisher_abstract",
+        "date_precision": "year",
+        "date_kind": "publication",
+        "bibliography": {
+          "type": "proceedings-article"
+        },
+        "sources": [
+          "AI 顶会论文"
+        ],
+        "source_links": [
+          "https://arxiv.org/abs/2510.23497",
+          "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.pdf"
+        ],
+        "identity_aliases": [
+          [
+            "arxiv",
+            "2510.23497"
+          ],
+          [
+            "title_author_names",
+            "voldreasoningtransferfromllmstovisionlanguagemodelsviaonpolicydistillation|bousselham:w|kuehne:h|schmid:c"
+          ],
+          [
+            "title_authors",
+            "voldreasoningtransferfromllmstovisionlanguagemodelsviaonpolicydistillation|bousselhamwalid|kuehnehilde|schmidcordelia"
+          ]
+        ],
+        "research_directions": [
+          "大语言模型"
+        ]
+      },
+      "id": "a605f16dbf98",
+      "source_ids": [
+        "AI 顶会论文"
+      ],
+      "venue_group": "AI 顶会主会论文",
+      "journal": "CVPR",
+      "topic_ids": [
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型"
+      ],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "direction_7a61b97a"
+    },
+    {
+      "source": "AI 顶会论文",
+      "source_id": "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+      "title": "VKG-QA: Visual Knowledge Graph-based Question Answer for Large Multimodal Models",
+      "authors": [
+        "Du, Yuntao",
+        "Wang, Yiming",
+        "Yuan, Renshuo",
+        "Yue, Jincheng",
+        "Chen, Yijing",
+        "Fan, Yue",
+        "Zhang, Bo",
+        "Li, Qian",
+        "Cui, Lizhen"
+      ],
+      "venue": "CVPR 2026",
+      "abstract": "Understanding and reasoning over structured knowledge is a fundamental capability for intelligent systems. While Large Language Models (LLMs) have leveraged textual knowledge graphs for relational reasoning, linearizing graph structures into text often leads to token inefficiency and loss of higher-order relational cues. Inspired by the advances of Large Multimodal Model to capture higher-order relational structures explicitly novel paradigm of visualized knowledge representation, where knowledge graphs are transformed into graphical visualizations that LMMs can directly perceive and reason over. To systematically evaluate this capability, we introduce VKG-QA, a benchmark for Visual Knowledge Graph-based Question Answering, covering three major categories and fourteen subtasks. VKG-QA is constructed via a semi-automatic pipeline ensuring high-quality, semantically aligned, and visually clear data. We evaluate 19 representative LMMs on VKG-QA and perform extensive quantitative and qualitative analyses. Results reveal that current models struggle with visualized relational understanding, graph-specific comprehension remains challenging, and closed-source models significantly outperform open-source counterparts. VKG-QA thus highlights critical limitations in current LMMs and provides a scalable platform for advancing graph-aware visual reasoning.",
+      "published_at": "2026",
+      "doi": "",
+      "landing_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+      "oa_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.pdf",
+      "citation_count": null,
+      "source_score": 0.68,
+      "topic_tags": [
+        "direction_7a61b97a"
+      ],
+      "summary": "Understanding and reasoning over structured knowledge is a fundamental capability for intelligent systems. While Large Language Models (LLMs) have leveraged textual knowledge graphs for relational reasoning, linearizing graph structures into text often leads to token inefficiency and loss of higher-order relational cues. Inspired by the advances of Large Multimodal Model to capture higher-order relational structures explicitly novel paradigm of visualized knowledge representation, where knowledge graphs are transformed into graphical visualizations that LMMs can directly perceive and reason ov…",
+      "raw_metadata": {
+        "conference": {
+          "id": "cvpr",
+          "name": "CVPR",
+          "year": 2026,
+          "track": "main",
+          "verified": true,
+          "proof_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+          "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+          "doi": "",
+          "pdf_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.pdf",
+          "date_kind": "publication",
+          "date_precision": "year"
+        },
+        "abstract_kind": "publisher_abstract",
+        "date_precision": "year",
+        "date_kind": "publication",
+        "bibliography": {
+          "type": "proceedings-article"
+        },
+        "sources": [
+          "AI 顶会论文"
+        ],
+        "source_links": [
+          "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.pdf"
+        ],
+        "identity_aliases": [
+          [
+            "title_author_names",
+            "vkgqavisualknowledgegraphbasedquestionanswerforlargemultimodalmodels|chen:y|cui:l|du:y|fan:y|li:q|wang:y|yuan:r|yue:j|zhang:b"
+          ],
+          [
+            "title_authors",
+            "vkgqavisualknowledgegraphbasedquestionanswerforlargemultimodalmodels|chenyijing|cuilizhen|duyuntao|fanyue|liqian|wangyiming|yuanrenshuo|yuejincheng|zhangbo"
+          ]
+        ],
+        "research_directions": [
+          "大语言模型"
+        ]
+      },
+      "id": "fc231681a591",
+      "source_ids": [
+        "AI 顶会论文"
+      ],
+      "venue_group": "AI 顶会主会论文",
+      "journal": "CVPR",
+      "topic_ids": [
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型"
+      ],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "direction_7a61b97a"
+    },
+    {
+      "source": "AI 顶会论文",
+      "source_id": "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+      "title": "VGent: Visual Grounding via Modular Design for Disentangling Reasoning and Prediction",
+      "authors": [
+        "Kang, Weitai",
+        "Kuen, Jason",
+        "Ren, Mengwei",
+        "Wei, Zijun",
+        "Yan, Yan",
+        "Liu, Kangning"
+      ],
+      "venue": "CVPR 2026",
+      "abstract": "Current visual grounding models are either based on a Multimodal Large Language Model (MLLM) that performs auto-regressive decoding, which is slow and risks hallucinations, or on re-aligning an LLM with vision features to learn new special or object tokens for grounding, which may undermine the LLM's pretrained reasoning ability. In contrast, we propose **VGent**, a modular encoder-decoder architecture that explicitly disentangles high-level reasoning and low-level bounding box prediction. Specifically, a frozen MLLM serves as the encoder to provide untouched powerful reasoning capabilities, while a decoder takes high-quality boxes proposed by detectors as queries and selects target box(es) via cross-attending on encoder's hidden states. This design fully leverages advances in both object detection and MLLM, avoids the pitfalls of auto-regressive decoding, and enables fast inference. Moreover, it supports modular upgrades of both the encoder and decoder to benefit the whole system: we introduce (i) **QuadThinker**, an RL-based training paradigm for enhancing multi-target reasoning ability of the encoder; (ii) **mask-aware label** for resolving detection-segmentation ambiguity; and (iii) **global target recognition** to improve the recognition of all the targets which benefits the selection among augmented proposals. Experiments on multi-target visual grounding benchmarks show that VGent achieves a new state-of-the-art with **+20.6%** F1 improvement over prior methods, and further boosts gIoU by **+8.2%** and cIoU by **+5.8%** under visual reference challenges, while maintaining constant, fast inference latency.",
+      "published_at": "2026",
+      "doi": "",
+      "landing_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+      "oa_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.pdf",
+      "citation_count": null,
+      "source_score": 0.68,
+      "topic_tags": [
+        "direction_7a61b97a"
+      ],
+      "summary": "Current visual grounding models are either based on a Multimodal Large Language Model (MLLM) that performs auto-regressive decoding, which is slow and risks hallucinations, or on re-aligning an LLM with vision features to learn new special or object tokens for grounding, which may undermine the LLM's pretrained reasoning ability. In contrast, we propose **VGent**, a modular encoder-decoder architecture that explicitly disentangles high-level reasoning and low-level bounding box prediction. Specifically, a frozen MLLM serves as the encoder to provide untouched powerful reasoning capabilities, w…",
+      "raw_metadata": {
+        "conference": {
+          "id": "cvpr",
+          "name": "CVPR",
+          "year": 2026,
+          "track": "main",
+          "verified": true,
+          "proof_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+          "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+          "doi": "",
+          "pdf_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.pdf",
+          "date_kind": "publication",
+          "date_precision": "year"
+        },
+        "abstract_kind": "publisher_abstract",
+        "date_precision": "year",
+        "date_kind": "publication",
+        "bibliography": {
+          "type": "proceedings-article"
+        },
+        "sources": [
+          "AI 顶会论文"
+        ],
+        "source_links": [
+          "https://arxiv.org/abs/2512.11099",
+          "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.pdf"
+        ],
+        "identity_aliases": [
+          [
+            "arxiv",
+            "2512.11099"
+          ],
+          [
+            "title_author_names",
+            "vgentvisualgroundingviamodulardesignfordisentanglingreasoningandprediction|kang:w|kuen:j|liu:k|ren:m|wei:z|yan:y"
+          ],
+          [
+            "title_authors",
+            "vgentvisualgroundingviamodulardesignfordisentanglingreasoningandprediction|kangweitai|kuenjason|liukangning|renmengwei|weizijun|yanyan"
+          ]
+        ],
+        "research_directions": [
+          "大语言模型"
+        ]
+      },
+      "id": "39247bfa6ce4",
+      "source_ids": [
+        "AI 顶会论文"
+      ],
+      "venue_group": "AI 顶会主会论文",
+      "journal": "CVPR",
+      "topic_ids": [
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型"
+      ],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "direction_7a61b97a"
+    }
+  ],
+  "extended": [],
+  "papers": [
+    {
+      "source": "Crossref",
+      "source_id": "10.1038/s41524-026-02387-1",
+      "title": "FRAME: finite element reasoning and AI-agent model engine for generative physics understanding benchmark and fine-tuning",
+      "authors": [
+        "Mahish K. Guru",
+        "Vipul Gupta",
+        "Kartik Bali",
+        "Kevin Linka",
+        "Florian Pyczak",
+        "Noomane Ben Khalifa",
+        "Roland C. Aydin"
+      ],
+      "venue": "npj Computational Materials",
+      "abstract": "Abstract Finite element analysis (FEA) is central to computational materials and engineering design, yet interpreting simulation fields remains a manual, expert-intensive bottleneck. Existing AI-for-science benchmarks rarely test post-processing that links contour plots, boundary conditions, material response, and design objectives to physical explanations and redesign strategies. We introduce FRAME (Finite Element Reasoning and AI-Agent Model Engine), a multimodal benchmark and fine-tuning framework for physics-grounded FEA interpretation. FRAME contains 4363 datapoints pairing simulation context and images with outputs for physical-behavior analysis and optimization-strategy generation. We evaluate six general-purpose multimodal models and three open vision-language models before and after fine-tuning using lexical, semantic, factuality, optimal-transport, and LLM-as-judge metrics, supplemented by author checks and a randomized audit by three domain experts. In this audit, 90.0% of ratings are 4 or 5, with a mean Gwet’s AC 2 of 0.91. GPT-5.1 achieves the strongest general-purpose performance, scoring 4.732/5 for problem understanding and 4.320/5 for optimization strategy, indicating that broad physical description is mature, while source-grounded recommendation remains less saturated. Domain adaptation via fine-tuning most improves optimization generation: Pixtral-12B rises from 1.986 to 3.799 in judge score and from 0.153 to 0.272 in factual coverage. This gain holds across three LLM judges from independent model families and three stochastic reference draws, while differences among leading models remain within three-reference noise and 94–107% of an attainable coverage ceiling. FRAME provides a diagnostic layer for evaluating and adapting AI systems that interpret simulation outputs, revealing progress toward physics-understanding agents.",
+      "published_at": "2026-12-15",
+      "doi": "10.1038/s41524-026-02387-1",
+      "landing_url": "https://doi.org/10.1038/s41524-026-02387-1",
+      "oa_url": "",
+      "citation_count": 0,
+      "source_score": 0.58,
+      "topic_tags": [
+        "generative_design",
+        "direction_7a61b97a"
+      ],
+      "summary": "Abstract Finite element analysis (FEA) is central to computational materials and engineering design, yet interpreting simulation fields remains a manual, expert-intensive bottleneck. Existing AI-for-science benchmarks rarely test post-processing that links contour plots, boundary conditions, material response, and design objectives to physical explanations and redesign strategies. We introduce FRAME (Finite Element Reasoning and AI-Agent Model Engine), a multimodal benchmark and fine-tuning framework for physics-grounded FEA interpretation. FRAME contains 4363 datapoints pairing simulation con…",
+      "raw_metadata": {
+        "provider": "Crossref",
+        "publisher": "Springer Science and Business Media LLC",
+        "query_scope": "CNS 子刊专项",
+        "sources": [
+          "CNS 子刊专项",
+          "Crossref"
+        ],
+        "source_links": [
+          "https://doi.org/10.1038/s41524-026-02387-1"
+        ],
+        "identity_aliases": [
+          [
+            "doi",
+            "10.1038/s41524-026-02387-1"
+          ],
+          [
+            "title_author_names",
+            "framefiniteelementreasoningandaiagentmodelengineforgenerativephysicsunderstandingbenchmarkandfinetuning|aydin:r|bali:k|gupta:v|guru:m|khalifa:n|linka:k|pyczak:f"
+          ],
+          [
+            "title_authors",
+            "framefiniteelementreasoningandaiagentmodelengineforgenerativephysicsunderstandingbenchmarkandfinetuning|florianpyczak|kartikbali|kevinlinka|mahishkguru|noomanebenkhalifa|rolandcaydin|vipulgupta"
+          ]
+        ],
+        "research_directions": [
+          "结构生成式设计与可靠性优化",
+          "大语言模型"
+        ]
+      },
+      "id": "ade64d8a8f7a",
+      "source_ids": [
+        "CNS 子刊专项",
+        "Crossref",
+        "Nature Portfolio"
+      ],
+      "venue_group": "CNS 子刊",
+      "journal": "npj Computational Materials",
+      "topic_ids": [
+        "generative_design",
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型",
+        "智能体"
+      ],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "generative_design"
+    },
+    {
+      "source": "Crossref",
+      "source_id": "10.1038/s42256-026-01341-6",
+      "title": "User-aligned optimization of a compact particle accelerator",
+      "authors": [
+        "Christoph Eberle",
+        "Faran Irshad",
+        "Nils Weiße",
+        "Shingo Sato",
+        "Kai Huang",
+        "Zhan Jin",
+        "Tomonao Hosokai",
+        "Masaki Kando",
+        "Andreas Döpp"
+      ],
+      "venue": "Nature Machine Intelligence",
+      "abstract": "Abstract The automation of experimental science promises to accelerate discovery by delegating complex tuning tasks to autonomous agents. However, the efficacy of these agents is fundamentally limited by the difficulty of defining ‘utility’: explicit objective functions are prone to reward hacking and fail to capture the tacit, intuition-driven judgement of human experts. Here we introduce a preference-aligned Bayesian optimization framework that transcends the need for rigid scalar objectives by learning a probabilistic digital twin of the expert’s intent. Rather than forcing scientists to articulate opaque decision rules, our method infers a utility landscape directly from sparse, pairwise comparisons of experimental outcomes. We achieve this by decoupling learning the scope of possible features from inferring valuation: a deep generative model first captures the low-dimensional manifold of outcomes the user considers through self-supervision, upon which a Bayesian preference model discriminates decision-relevant features based on human feedback. Our doubly stochastic approach then combines this ‘honest’ preference model with a ‘humble’ Bayesian optimizer that more faithfully pursues the user’s goals while avoiding excessive exploitation. We demonstrate this approach on a laser wakefield acceleration experiment. The system successfully navigated the complex control space to produce electron energy spectra aligned with expert intuition, effectively cloning the researcher’s nuanced criteria and autonomously tuned the accelerator to regimes aligned with their unwritten preferences. In generalizing common single- and multi-objective methodologies, this work provides a blueprint for human-centric automation, opening up avenues for future self-driving laboratories that are effectively guided by the experience of human experts.",
+      "published_at": "2026-12-14",
+      "doi": "10.1038/s42256-026-01341-6",
+      "landing_url": "https://doi.org/10.1038/s42256-026-01341-6",
+      "oa_url": "",
+      "citation_count": 0,
+      "source_score": 0.58,
+      "topic_tags": [
+        "ai_maintenance"
+      ],
+      "summary": "Abstract The automation of experimental science promises to accelerate discovery by delegating complex tuning tasks to autonomous agents. However, the efficacy of these agents is fundamentally limited by the difficulty of defining ‘utility’: explicit objective functions are prone to reward hacking and fail to capture the tacit, intuition-driven judgement of human experts. Here we introduce a preference-aligned Bayesian optimization framework that transcends the need for rigid scalar objectives by learning a probabilistic digital twin of the expert’s intent. Rather than forcing scientists to ar…",
+      "raw_metadata": {
+        "provider": "Crossref",
+        "publisher": "Springer Science and Business Media LLC",
+        "query_scope": "CNS 子刊专项",
+        "sources": [
+          "CNS 子刊专项",
+          "Crossref"
+        ],
+        "source_links": [
+          "https://doi.org/10.1038/s42256-026-01341-6"
+        ],
+        "identity_aliases": [
+          [
+            "doi",
+            "10.1038/s42256-026-01341-6"
+          ],
+          [
+            "title_author_names",
+            "useralignedoptimizationofacompactparticleaccelerator|dpp:a|eberle:c|hosokai:t|huang:k|irshad:f|jin:z|kando:m|sato:s|weisse:n"
+          ],
+          [
+            "title_authors",
+            "useralignedoptimizationofacompactparticleaccelerator|andreasdpp|christopheberle|faranirshad|kaihuang|masakikando|nilsweisse|shingosato|tomonaohosokai|zhanjin"
+          ]
+        ],
+        "research_directions": [
+          "AI 智能运维"
+        ]
+      },
+      "id": "de57ce951366",
+      "source_ids": [
+        "CNS 子刊专项",
+        "Crossref",
+        "Nature Portfolio"
+      ],
+      "venue_group": "CNS 子刊",
+      "journal": "Nature Machine Intelligence",
+      "topic_ids": [
+        "ai_maintenance"
+      ],
+      "focus_tags": [],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "ai_maintenance"
+    },
+    {
+      "source": "Web of Science",
+      "source_id": "WOS:001934521400229",
+      "title": "Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use",
+      "authors": [
+        "Thaman, Kunvar"
+      ],
+      "venue": "INTERNATIONAL CONFERENCE ON MACHINE LEARNING",
+      "abstract": "",
+      "published_at": "2026",
+      "doi": "",
+      "landing_url": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=FullRecord&DestApp=WOS_CPL",
+      "oa_url": "",
+      "citation_count": 0,
+      "source_score": 0.85,
+      "topic_tags": [
+        "direction_7a61b97a"
+      ],
+      "summary": "本文聚焦《Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use》，暂未提供可用摘要，请查看原文。",
+      "raw_metadata": {
+        "uid": "WOS:001934521400229",
+        "title": "Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use",
+        "types": [
+          "Meeting"
+        ],
+        "sourceTypes": [
+          "Proceedings Paper"
+        ],
+        "source": {
+          "sourceTitle": "INTERNATIONAL CONFERENCE ON MACHINE LEARNING",
+          "publishYear": 2026,
+          "volume": "306",
+          "pages": {
+            "range": "120372-120389",
+            "begin": "120372",
+            "end": "120389",
+            "count": 18
+          }
+        },
+        "names": {
+          "authors": [
+            {
+              "displayName": "Thaman, Kunvar",
+              "wosStandard": "Thaman, K"
+            }
+          ],
+          "bookEditors": [
+            {
+              "displayName": "Zhang, T"
+            },
+            {
+              "displayName": "Dudik, M"
+            },
+            {
+              "displayName": "Jaggi, M"
+            },
+            {
+              "displayName": "Agarwal, A"
+            },
+            {
+              "displayName": "Li, S"
+            },
+            {
+              "displayName": "Schuurmans, D"
+            },
+            {
+              "displayName": "Zhu, J"
+            },
+            {
+              "displayName": "Berkenkamp, F"
+            },
+            {
+              "displayName": "Dong, H"
+            },
+            {
+              "displayName": "Bietti, A"
+            }
+          ]
+        },
+        "links": {
+          "record": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=FullRecord&DestApp=WOS_CPL",
+          "references": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=CitedReferences&DestApp=WOS",
+          "related": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=RelatedRecords&DestApp=WOS_CPL"
+        },
+        "citations": [
+          {
+            "db": "WOS",
+            "count": 0
+          }
+        ],
+        "identifiers": {
+          "issn": "2640-3498",
+          "eisbn": "*****************"
+        },
+        "keywords": {
+          "authorKeywords": []
+        },
+        "sources": [
+          "Web of Science"
+        ],
+        "source_links": [
+          "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=daily-paper-research-xmu&SrcAuth=WosAPI&KeyUT=WOS:001934521400229&DestLinkType=FullRecord&DestApp=WOS_CPL"
+        ],
+        "identity_aliases": [
+          [
+            "title_author_names",
+            "rewardhackingbenchmarkmeasuringexploitsinllmagentswithtooluse|thaman:k"
+          ],
+          [
+            "title_authors",
+            "rewardhackingbenchmarkmeasuringexploitsinllmagentswithtooluse|thamankunvar"
+          ]
+        ],
+        "research_directions": [
+          "大语言模型"
+        ]
+      },
+      "id": "1393de2a38c3",
+      "source_ids": [
+        "Springer Nature Link",
+        "Web of Science"
+      ],
+      "venue_group": "Springer Nature 工程期刊",
+      "journal": "Machine Learning",
+      "topic_ids": [
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型",
+        "智能体"
+      ],
+      "analysis_status": "pending",
+      "method": "原文未提供摘要，基于标题生成",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "direction_7a61b97a"
+    },
+    {
+      "source": "AI 顶会论文",
+      "source_id": "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+      "title": "VOLD: Reasoning Transfer from LLMs to Vision-Language Models via On-Policy Distillation",
+      "authors": [
+        "Bousselham, Walid",
+        "Kuehne, Hilde",
+        "Schmid, Cordelia"
+      ],
+      "venue": "CVPR 2026",
+      "abstract": "Training vision-language models (VLMs) for complex reasoning remains a challenging task, i.a. due to the scarcity of high-quality image-text reasoning data. Conversely, text-based reasoning resources are abundant and scalable, but it is still an open question how to leveraging them for VLM reasoning. To address this problem, we propose VOLD, a framework to transfer reasoning capabilities from text-only teacher models to VLM student models. To this end, VOLD combines reinforcement learning via Group Relative Policy Optimization (GRPO) with on-policy distillation, which allows the student reasoning traces to be guided by the teacher model, resulting in a significant gain over using GRPO alone.We further show that a cold-start alignment is essential for an effective transfer during the online training phase in this scenario and that without sufficient distributional alignment between teacher and student, on-policy distillation fails to provide meaningful guidance.We evaluate VOLD across diverse benchmarks including MMMU-Pro, MathVision, MathVista, and LogicVista, showing that VOLD outperforms the baseline model significantly and improves over the state of the art by a margin.Our ablation shows the importance of a cold-start alignment via SFT for on-policy distillation with a text-only teacher",
+      "published_at": "2026",
+      "doi": "",
+      "landing_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+      "oa_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.pdf",
+      "citation_count": null,
+      "source_score": 0.68,
+      "topic_tags": [
+        "direction_7a61b97a"
+      ],
+      "summary": "Training vision-language models (VLMs) for complex reasoning remains a challenging task, i.a. due to the scarcity of high-quality image-text reasoning data. Conversely, text-based reasoning resources are abundant and scalable, but it is still an open question how to leveraging them for VLM reasoning. To address this problem, we propose VOLD, a framework to transfer reasoning capabilities from text-only teacher models to VLM student models. To this end, VOLD combines reinforcement learning via Group Relative Policy Optimization (GRPO) with on-policy distillation, which allows the student reason…",
+      "raw_metadata": {
+        "conference": {
+          "id": "cvpr",
+          "name": "CVPR",
+          "year": 2026,
+          "track": "main",
+          "verified": true,
+          "proof_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+          "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+          "doi": "",
+          "pdf_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.pdf",
+          "date_kind": "publication",
+          "date_precision": "year"
+        },
+        "abstract_kind": "publisher_abstract",
+        "date_precision": "year",
+        "date_kind": "publication",
+        "bibliography": {
+          "type": "proceedings-article"
+        },
+        "sources": [
+          "AI 顶会论文"
+        ],
+        "source_links": [
+          "https://arxiv.org/abs/2510.23497",
+          "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.pdf"
+        ],
+        "identity_aliases": [
+          [
+            "arxiv",
+            "2510.23497"
+          ],
+          [
+            "title_author_names",
+            "voldreasoningtransferfromllmstovisionlanguagemodelsviaonpolicydistillation|bousselham:w|kuehne:h|schmid:c"
+          ],
+          [
+            "title_authors",
+            "voldreasoningtransferfromllmstovisionlanguagemodelsviaonpolicydistillation|bousselhamwalid|kuehnehilde|schmidcordelia"
+          ]
+        ],
+        "research_directions": [
+          "大语言模型"
+        ]
+      },
+      "id": "a605f16dbf98",
+      "source_ids": [
+        "AI 顶会论文"
+      ],
+      "venue_group": "AI 顶会主会论文",
+      "journal": "CVPR",
+      "topic_ids": [
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型"
+      ],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "direction_7a61b97a"
+    },
+    {
+      "source": "AI 顶会论文",
+      "source_id": "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+      "title": "VKG-QA: Visual Knowledge Graph-based Question Answer for Large Multimodal Models",
+      "authors": [
+        "Du, Yuntao",
+        "Wang, Yiming",
+        "Yuan, Renshuo",
+        "Yue, Jincheng",
+        "Chen, Yijing",
+        "Fan, Yue",
+        "Zhang, Bo",
+        "Li, Qian",
+        "Cui, Lizhen"
+      ],
+      "venue": "CVPR 2026",
+      "abstract": "Understanding and reasoning over structured knowledge is a fundamental capability for intelligent systems. While Large Language Models (LLMs) have leveraged textual knowledge graphs for relational reasoning, linearizing graph structures into text often leads to token inefficiency and loss of higher-order relational cues. Inspired by the advances of Large Multimodal Model to capture higher-order relational structures explicitly novel paradigm of visualized knowledge representation, where knowledge graphs are transformed into graphical visualizations that LMMs can directly perceive and reason over. To systematically evaluate this capability, we introduce VKG-QA, a benchmark for Visual Knowledge Graph-based Question Answering, covering three major categories and fourteen subtasks. VKG-QA is constructed via a semi-automatic pipeline ensuring high-quality, semantically aligned, and visually clear data. We evaluate 19 representative LMMs on VKG-QA and perform extensive quantitative and qualitative analyses. Results reveal that current models struggle with visualized relational understanding, graph-specific comprehension remains challenging, and closed-source models significantly outperform open-source counterparts. VKG-QA thus highlights critical limitations in current LMMs and provides a scalable platform for advancing graph-aware visual reasoning.",
+      "published_at": "2026",
+      "doi": "",
+      "landing_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+      "oa_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.pdf",
+      "citation_count": null,
+      "source_score": 0.68,
+      "topic_tags": [
+        "direction_7a61b97a"
+      ],
+      "summary": "Understanding and reasoning over structured knowledge is a fundamental capability for intelligent systems. While Large Language Models (LLMs) have leveraged textual knowledge graphs for relational reasoning, linearizing graph structures into text often leads to token inefficiency and loss of higher-order relational cues. Inspired by the advances of Large Multimodal Model to capture higher-order relational structures explicitly novel paradigm of visualized knowledge representation, where knowledge graphs are transformed into graphical visualizations that LMMs can directly perceive and reason ov…",
+      "raw_metadata": {
+        "conference": {
+          "id": "cvpr",
+          "name": "CVPR",
+          "year": 2026,
+          "track": "main",
+          "verified": true,
+          "proof_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+          "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+          "doi": "",
+          "pdf_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.pdf",
+          "date_kind": "publication",
+          "date_precision": "year"
+        },
+        "abstract_kind": "publisher_abstract",
+        "date_precision": "year",
+        "date_kind": "publication",
+        "bibliography": {
+          "type": "proceedings-article"
+        },
+        "sources": [
+          "AI 顶会论文"
+        ],
+        "source_links": [
+          "https://openaccess.thecvf.com/content/CVPR2026/html/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.html",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Du_VKG-QA_Visual_Knowledge_Graph-based_Question_Answer_for_Large_Multimodal_Models_CVPR_2026_paper.pdf"
+        ],
+        "identity_aliases": [
+          [
+            "title_author_names",
+            "vkgqavisualknowledgegraphbasedquestionanswerforlargemultimodalmodels|chen:y|cui:l|du:y|fan:y|li:q|wang:y|yuan:r|yue:j|zhang:b"
+          ],
+          [
+            "title_authors",
+            "vkgqavisualknowledgegraphbasedquestionanswerforlargemultimodalmodels|chenyijing|cuilizhen|duyuntao|fanyue|liqian|wangyiming|yuanrenshuo|yuejincheng|zhangbo"
+          ]
+        ],
+        "research_directions": [
+          "大语言模型"
+        ]
+      },
+      "id": "fc231681a591",
+      "source_ids": [
+        "AI 顶会论文"
+      ],
+      "venue_group": "AI 顶会主会论文",
+      "journal": "CVPR",
+      "topic_ids": [
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型"
+      ],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "direction_7a61b97a"
+    },
+    {
+      "source": "AI 顶会论文",
+      "source_id": "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+      "title": "VGent: Visual Grounding via Modular Design for Disentangling Reasoning and Prediction",
+      "authors": [
+        "Kang, Weitai",
+        "Kuen, Jason",
+        "Ren, Mengwei",
+        "Wei, Zijun",
+        "Yan, Yan",
+        "Liu, Kangning"
+      ],
+      "venue": "CVPR 2026",
+      "abstract": "Current visual grounding models are either based on a Multimodal Large Language Model (MLLM) that performs auto-regressive decoding, which is slow and risks hallucinations, or on re-aligning an LLM with vision features to learn new special or object tokens for grounding, which may undermine the LLM's pretrained reasoning ability. In contrast, we propose **VGent**, a modular encoder-decoder architecture that explicitly disentangles high-level reasoning and low-level bounding box prediction. Specifically, a frozen MLLM serves as the encoder to provide untouched powerful reasoning capabilities, while a decoder takes high-quality boxes proposed by detectors as queries and selects target box(es) via cross-attending on encoder's hidden states. This design fully leverages advances in both object detection and MLLM, avoids the pitfalls of auto-regressive decoding, and enables fast inference. Moreover, it supports modular upgrades of both the encoder and decoder to benefit the whole system: we introduce (i) **QuadThinker**, an RL-based training paradigm for enhancing multi-target reasoning ability of the encoder; (ii) **mask-aware label** for resolving detection-segmentation ambiguity; and (iii) **global target recognition** to improve the recognition of all the targets which benefits the selection among augmented proposals. Experiments on multi-target visual grounding benchmarks show that VGent achieves a new state-of-the-art with **+20.6%** F1 improvement over prior methods, and further boosts gIoU by **+8.2%** and cIoU by **+5.8%** under visual reference challenges, while maintaining constant, fast inference latency.",
+      "published_at": "2026",
+      "doi": "",
+      "landing_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+      "oa_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.pdf",
+      "citation_count": null,
+      "source_score": 0.68,
+      "topic_tags": [
+        "direction_7a61b97a"
+      ],
+      "summary": "Current visual grounding models are either based on a Multimodal Large Language Model (MLLM) that performs auto-regressive decoding, which is slow and risks hallucinations, or on re-aligning an LLM with vision features to learn new special or object tokens for grounding, which may undermine the LLM's pretrained reasoning ability. In contrast, we propose **VGent**, a modular encoder-decoder architecture that explicitly disentangles high-level reasoning and low-level bounding box prediction. Specifically, a frozen MLLM serves as the encoder to provide untouched powerful reasoning capabilities, w…",
+      "raw_metadata": {
+        "conference": {
+          "id": "cvpr",
+          "name": "CVPR",
+          "year": 2026,
+          "track": "main",
+          "verified": true,
+          "proof_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+          "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+          "doi": "",
+          "pdf_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.pdf",
+          "date_kind": "publication",
+          "date_precision": "year"
+        },
+        "abstract_kind": "publisher_abstract",
+        "date_precision": "year",
+        "date_kind": "publication",
+        "bibliography": {
+          "type": "proceedings-article"
+        },
+        "sources": [
+          "AI 顶会论文"
+        ],
+        "source_links": [
+          "https://arxiv.org/abs/2512.11099",
+          "https://openaccess.thecvf.com/content/CVPR2026/html/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.html",
+          "https://openaccess.thecvf.com/content/CVPR2026/papers/Kang_VGent_Visual_Grounding_via_Modular_Design_for_Disentangling_Reasoning_and_CVPR_2026_paper.pdf"
+        ],
+        "identity_aliases": [
+          [
+            "arxiv",
+            "2512.11099"
+          ],
+          [
+            "title_author_names",
+            "vgentvisualgroundingviamodulardesignfordisentanglingreasoningandprediction|kang:w|kuen:j|liu:k|ren:m|wei:z|yan:y"
+          ],
+          [
+            "title_authors",
+            "vgentvisualgroundingviamodulardesignfordisentanglingreasoningandprediction|kangweitai|kuenjason|liukangning|renmengwei|weizijun|yanyan"
+          ]
+        ],
+        "research_directions": [
+          "大语言模型"
+        ]
+      },
+      "id": "39247bfa6ce4",
+      "source_ids": [
+        "AI 顶会论文"
+      ],
+      "venue_group": "AI 顶会主会论文",
+      "journal": "CVPR",
+      "topic_ids": [
+        "direction_7a61b97a"
+      ],
+      "focus_tags": [
+        "大模型"
+      ],
+      "analysis_status": "pending",
+      "method": "基于原文摘要的规则摘要",
+      "recommendation": "",
+      "deep_read": {},
+      "recommended_direction": "direction_7a61b97a"
+    }
+  ],
+  "source_status": {
+    "CNS 子刊专项": {
+      "source": "CNS 子刊专项",
+      "status": "ok",
+      "count": 2897,
+      "message": "152/152 journal queries across 19 journals; window 365 days; 0 pending; "
+    },
+    "AI 顶会论文": {
+      "source": "AI 顶会论文",
+      "status": "partial",
+      "count": 787,
+      "message": "官方主会论文；缓存 24 小时；按研究方向和现有时间窗口筛选。",
+      "conferences": [
+        {
+          "id": "neurips",
+          "name": "NeurIPS",
+          "status": "no_data",
+          "count": 1578,
+          "matched": 0,
+          "cached": 0,
+          "last_success": "2026-12-15T10:45:02.235842+00:00",
+          "message": "",
+          "pending": 7742
+        },
+        {
+          "id": "icml",
+          "name": "ICML",
+          "status": "no_data",
+          "count": 1655,
+          "matched": 0,
+          "cached": 0,
+          "last_success": "2026-12-15T10:45:19.254097+00:00",
+          "message": "",
+          "pending": 8227
+        },
+        {
+          "id": "iclr",
+          "name": "ICLR",
+          "status": "ok",
+          "count": 9493,
+          "matched": 636,
+          "cached": 0,
+          "last_success": "2026-12-15T10:45:26.194989+00:00",
+          "message": "2026 使用官方 Oral/Poster 录用目录；2025 使用官方 Oral/Poster 录用目录",
+          "pending": 0
+        },
+        {
+          "id": "aaai",
+          "name": "AAAI",
+          "status": "no_data",
+          "count": 1551,
+          "matched": 0,
+          "cached": 0,
+          "last_success": "2026-12-15T10:45:43.213660+00:00",
+          "message": "",
+          "pending": 824
+        },
+        {
+          "id": "ijcai",
+          "name": "IJCAI",
+          "status": "ok",
+          "count": 1660,
+          "matched": 21,
+          "cached": 0,
+          "last_success": "2026-12-15T10:46:01.887128+00:00",
+          "message": "",
+          "pending": 33
+        },
+        {
+          "id": "kdd",
+          "name": "KDD",
+          "status": "partial",
+          "count": 1283,
+          "matched": 0,
+          "cached": 0,
+          "last_success": "2026-12-09T00:09:57.723484+00:00",
+          "message": "论文详情：Conference title mismatch",
+          "pending": 54
+        },
+        {
+          "id": "cvpr",
+          "name": "CVPR",
+          "status": "ok",
+          "count": 1657,
+          "matched": 130,
+          "cached": 0,
+          "last_success": "2026-12-15T10:47:13.438680+00:00",
+          "message": "",
+          "pending": 5256
+        },
+        {
+          "id": "iccv",
+          "name": "ICCV",
+          "status": "no_data",
+          "count": 1659,
+          "matched": 0,
+          "cached": 1,
+          "last_success": "2026-12-15T10:47:46.318118+00:00",
+          "message": "",
+          "pending": 3198
+        },
+        {
+          "id": "eccv",
+          "name": "ECCV",
+          "status": "no_data",
+          "count": 1660,
+          "matched": 0,
+          "cached": 2,
+          "last_success": "2026-12-15T10:48:12.366284+00:00",
+          "message": "",
+          "pending": 2372
+        },
+        {
+          "id": "acl",
+          "name": "ACL",
+          "status": "no_data",
+          "count": 3995,
+          "matched": 0,
+          "cached": 0,
+          "last_success": "2026-12-15T10:48:16.125928+00:00",
+          "message": "",
+          "pending": 0
+        },
+        {
+          "id": "emnlp",
+          "name": "EMNLP",
+          "status": "no_data",
+          "count": 4513,
+          "matched": 0,
+          "cached": 0,
+          "last_success": "2026-12-15T10:48:19.869341+00:00",
+          "message": "",
+          "pending": 0
+        }
+      ]
+    },
+    "Elsevier": {
+      "source": "Elsevier",
+      "status": "ok",
+      "count": 97,
+      "message": "Scopus STANDARD metadata; COMPLETE unavailable under current authorization"
+    },
+    "Google Scholar": {
+      "source": "Google Scholar",
+      "status": "quota_exhausted",
+      "count": 0,
+      "message": "HTTP 429"
+    },
+    "ResearchGate": {
+      "source": "ResearchGate",
+      "status": "quota_exhausted",
+      "count": 0,
+      "message": "ResearchGate 本地导出不可用；公开索引本轮失败（quota_exhausted）：HTTP 429"
+    },
+    "微信公众号": {
+      "source": "微信公众号",
+      "status": "partial",
+      "count": 1,
+      "message": "公众号独立采集：最近检查 12-15 18:35（北京时间）。公众号订阅与同步：公开索引已接入：读取 6 条文章元数据，本期 6 条。 微信后台文章列表受限；已通过公开搜索获取线索，链接为检索入口，非已核验全文。 最近同步：11-23 20:35（北京时间）。 导出超过 3 天，请检查同步任务；将尝试公开索引。 公开查询完成 0/3 项（复用缓存 0 项）。 3 项失败。 公开搜索未返回可识别的文章列表。 最近检查：12-14 20:35（北京时间）。 公众号公开索引：公开索引已接入：本期读取 0 条公众号文章线索，按 35 个订阅筛选。 微信后台文章列表受限；线索提供公开检索入口，非已核验全文。 公开查询完成 0/3 项（复用缓存 0 项）。 3 项失败。 公开搜索未返回可识别的文章列表。"
+    },
+    "arXiv": {
+      "source": "arXiv",
+      "status": "ok",
+      "count": 50,
+      "message": "public API"
+    },
+    "OpenAlex": {
+      "source": "OpenAlex",
+      "status": "ok",
+      "count": 182,
+      "message": "public API"
+    },
+    "Crossref": {
+      "source": "Crossref",
+      "status": "ok",
+      "count": 184,
+      "message": "常规检索：ok；自定义期刊 1/1 本完成 ISSN 定向检索。"
+    },
+    "Semantic Scholar": {
+      "source": "Semantic Scholar",
+      "status": "ok",
+      "count": 1000,
+      "message": "public API"
+    },
+    "PubMed": {
+      "source": "PubMed",
+      "status": "ok",
+      "count": 50,
+      "message": "public API"
+    },
+    "Web of Science": {
+      "source": "Web of Science",
+      "status": "ok",
+      "count": 53,
+      "message": "Clarivate Starter API 已授权：检索 3 个方向，本期获取 53 条元数据。"
+    }
+  },
+  "cns_statistics": [
+    {
+      "journal": "Nature",
+      "issn": "1476-4687",
+      "relevant": 3,
+      "new": 0,
+      "historical_excluded": 3,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 1,
+      "available": 159,
+      "status": "ok"
+    },
+    {
+      "journal": "Science",
+      "issn": "1095-9203",
+      "relevant": 1,
+      "new": 0,
+      "historical_excluded": 1,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 4,
+      "available": 96,
+      "status": "ok"
+    },
+    {
+      "journal": "Cell",
+      "issn": "0092-8674",
+      "relevant": 0,
+      "new": 0,
+      "historical_excluded": 0,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 0,
+      "available": 45,
+      "status": "ok"
+    },
+    {
+      "journal": "Nature Communications",
+      "issn": "2041-1723",
+      "relevant": 25,
+      "new": 0,
+      "historical_excluded": 25,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 31,
+      "available": 1078,
+      "status": "ok"
+    },
+    {
+      "journal": "Nature Machine Intelligence",
+      "issn": "2522-5839",
+      "relevant": 11,
+      "new": 1,
+      "historical_excluded": 10,
+      "selected": 1,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 7,
+      "available": 198,
+      "status": "ok"
+    },
+    {
+      "journal": "Nature Computational Science",
+      "issn": "2662-8457",
+      "relevant": 2,
+      "new": 0,
+      "historical_excluded": 2,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 0,
+      "available": 47,
+      "status": "ok"
+    },
+    {
+      "journal": "Nature Biomedical Engineering",
+      "issn": "2157-846X",
+      "relevant": 1,
+      "new": 0,
+      "historical_excluded": 1,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 0,
+      "available": 30,
+      "status": "ok"
+    },
+    {
+      "journal": "Nature Electronics",
+      "issn": "2520-1131",
+      "relevant": 1,
+      "new": 0,
+      "historical_excluded": 1,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 0,
+      "available": 10,
+      "status": "ok"
+    },
+    {
+      "journal": "Nature Materials",
+      "issn": "1476-4660",
+      "relevant": 0,
+      "new": 0,
+      "historical_excluded": 0,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 1,
+      "available": 11,
+      "status": "ok"
+    },
+    {
+      "journal": "npj Computational Materials",
+      "issn": "2057-3960",
+      "relevant": 11,
+      "new": 1,
+      "historical_excluded": 10,
+      "selected": 1,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 8,
+      "available": 215,
+      "status": "ok"
+    },
+    {
+      "journal": "npj Artificial Intelligence",
+      "issn": "3005-1460",
+      "relevant": 8,
+      "new": 0,
+      "historical_excluded": 8,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 1,
+      "available": 33,
+      "status": "ok"
+    },
+    {
+      "journal": "Microsystems & Nanoengineering",
+      "issn": "2055-7434",
+      "relevant": 2,
+      "new": 0,
+      "historical_excluded": 2,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 0,
+      "available": 30,
+      "status": "ok"
+    },
+    {
+      "journal": "Communications Engineering",
+      "issn": "2731-3395",
+      "relevant": 10,
+      "new": 0,
+      "historical_excluded": 10,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 1,
+      "available": 47,
+      "status": "ok"
+    },
+    {
+      "journal": "Science Advances",
+      "issn": "2375-2548",
+      "relevant": 9,
+      "new": 0,
+      "historical_excluded": 9,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 9,
+      "available": 308,
+      "status": "ok"
+    },
+    {
+      "journal": "Science Robotics",
+      "issn": "2470-9476",
+      "relevant": 0,
+      "new": 0,
+      "historical_excluded": 0,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 1,
+      "available": 19,
+      "status": "ok"
+    },
+    {
+      "journal": "Cell Reports",
+      "issn": "2211-1247",
+      "relevant": 1,
+      "new": 0,
+      "historical_excluded": 1,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 0,
+      "available": 92,
+      "status": "ok"
+    },
+    {
+      "journal": "Cell Systems",
+      "issn": "2405-4712",
+      "relevant": 0,
+      "new": 0,
+      "historical_excluded": 0,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 0,
+      "available": 26,
+      "status": "ok"
+    },
+    {
+      "journal": "Cell Reports Physical Science",
+      "issn": "2666-3864",
+      "relevant": 5,
+      "new": 0,
+      "historical_excluded": 5,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 0,
+      "available": 74,
+      "status": "ok"
+    },
+    {
+      "journal": "iScience",
+      "issn": "2589-0042",
+      "relevant": 4,
+      "new": 0,
+      "historical_excluded": 4,
+      "selected": 0,
+      "query_count": 8,
+      "completed_queries": 8,
+      "pending_queries": 0,
+      "failed_queries": 0,
+      "errors": [],
+      "fetched": 0,
+      "available": 379,
+      "status": "ok"
+    }
+  ],
+  "wechat_articles": [
+    {
+      "source": "微信公众号",
+      "source_id": "wechat-29dd39f5dd5460aa05fe",
+      "title": "【信息速递】欢迎报名第十六届国际断裂大会(2027.6.28-7.2墨尔本)",
+      "authors": [],
+      "venue": "材料疲劳CFS",
+      "abstract": "会议涵盖了从宏观、介观到微观的材料力学行为,包括断裂、疲劳... 2026年11月30日优惠缴费日期:2027年4月15日皇家墨尔本理工...",
+      "published_at": "2026-11-16T00:32:40+00:00",
+      "doi": "",
+      "landing_url": "https://weixin.sogou.com/weixin?type=2&query=%E6%9D%90%E6%96%99%E7%96%B2%E5%8A%B3CFS%20%E3%80%90%E4%BF%A1%E6%81%AF%E9%80%9F%E9%80%92%E3%80%91%E6%AC%A2%E8%BF%8E%E6%8A%A5%E5%90%8D%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%8A%E5%9B%BD%E9%99%85%E6%96%AD%E8%A3%82%E5%A4%A7%E4%BC%9A%282027.6.28-7.2%E5%A2%A8%E5%B0%94%E6%9C%AC%29",
+      "oa_url": "",
+      "citation_count": null,
+      "source_score": 0.0,
+      "topic_tags": [],
+      "summary": "",
+      "raw_metadata": {
+        "access_mode": "public_index",
+        "social_column": "leads"
+      }
+    }
+  ],
+  "research_profile": {
+    "version": 1,
+    "core_count": 6,
+    "extended_count": 0,
+    "directions": [
+      {
+        "id": "ai_maintenance",
+        "name": "AI 智能运维",
+        "enabled": true,
+        "core": true,
+        "extended": true,
+        "weight": 1,
+        "keywords": [
+          "predictive maintenance",
+          "fault diagnosis",
+          "maintenance",
+          "fault detection",
+          "prognostics",
+          "condition monitoring",
+          "health monitoring",
+          "remaining useful life",
+          "digital twin",
+          "智能运维",
+          "故障诊断",
+          "预测维护"
+        ],
+        "require_any": [
+          "machine learning",
+          "large language model",
+          "deep learning",
+          "neural network",
+          "artificial intelligence",
+          "AI",
+          "LLM",
+          "agentic",
+          "multi-agent",
+          "generative",
+          "surrogate",
+          "kriging",
+          "bayesian",
+          "physics-informed",
+          "大模型",
+          "智能体",
+          "机器学习"
+        ],
+        "exclude": [
+          "cancer",
+          "alzheimer"
+        ]
+      },
+      {
+        "id": "generative_design",
+        "name": "结构生成式设计与可靠性优化",
+        "enabled": true,
+        "core": true,
+        "extended": true,
+        "weight": 1,
+        "keywords": [
+          "generative design",
+          "topology optimization",
+          "inverse design",
+          "structural design",
+          "structural optimization",
+          "constitutive",
+          "scientific machine learning",
+          "finite element",
+          "mechanical metamaterials",
+          "structural reliability optimization",
+          "生成式设计",
+          "拓扑优化",
+          "本构"
+        ],
+        "require_any": [
+          "machine learning",
+          "large language model",
+          "deep learning",
+          "neural network",
+          "artificial intelligence",
+          "AI",
+          "LLM",
+          "agentic",
+          "multi-agent",
+          "generative",
+          "surrogate",
+          "kriging",
+          "bayesian",
+          "physics-informed",
+          "大模型",
+          "智能体",
+          "机器学习"
+        ],
+        "exclude": []
+      },
+      {
+        "id": "fatigue_reliability",
+        "name": "结构疲劳与可靠性",
+        "enabled": true,
+        "core": true,
+        "extended": true,
+        "weight": 1,
+        "keywords": [
+          "structural fatigue",
+          "fatigue life",
+          "fatigue crack",
+          "fracture mechanics",
+          "damage tolerance",
+          "probabilistic fatigue",
+          "structural reliability",
+          "fatigue strength",
+          "fatigue",
+          "结构疲劳",
+          "疲劳寿命",
+          "疲劳可靠性"
+        ],
+        "require_any": [
+          "machine learning",
+          "reliability",
+          "probabilistic",
+          "large language model",
+          "deep learning",
+          "neural network",
+          "AI",
+          "LLM",
+          "agentic",
+          "multi-agent",
+          "surrogate",
+          "kriging",
+          "bayesian",
+          "physics-informed",
+          "大模型",
+          "机器学习",
+          "可靠性"
+        ],
+        "exclude": [
+          "patient",
+          "cancer",
+          "alzheimer"
+        ]
+      },
+      {
+        "id": "direction_7a61b97a",
+        "name": "大语言模型",
+        "enabled": true,
+        "core": true,
+        "extended": true,
+        "weight": 1,
+        "keywords": [
+          "LLM",
+          "多模态",
+          "RAG"
+        ],
+        "require_any": [],
+        "exclude": []
+      }
+    ]
+  },
+  "research_profile_revision": "fd3cca26ed1b37e4db59e1f05d796f683d9820e2521acc87e8cba149d9b67fea",
+  "selection_policy": {
+    "priority": "CNS 正刊与子刊同档优先，其次其他相关期刊与已核验主会论文",
+    "direction_allocation": "允许方向不均；归属最高权重的匹配方向；同篇论文不重复推荐",
+    "within_venue_priority": "发表日期 → 大模型与智能体 → 方向权重",
+    "core_requires_chinese_analysis": false,
+    "extended_requires_chinese_analysis": false,
+    "cns_lookback_days": 365,
+    "history": "new_or_evidence_backed",
+    "historical_slots": 1
+  },
+  "heat_status": {
+    "checked_at": "2026-12-15T10:36:58.797258+00:00",
+    "fresh": 265,
+    "failed": 95,
+    "unavailable": 116
+  },
+  "analysis_status": {
+    "ready_core": 0,
+    "target_core": 6,
+    "ready_extended": 0,
+    "target_extended": 0,
+    "llm_configured": false,
+    "llm_attempts": 0,
+    "pending": 6
+  },
+  "edition": {
+    "id": "49519969340",
+    "date": "2026-12-15",
+    "number": 1,
+    "generated_at": "2026-12-15T10:50:06.984116+00:00",
+    "trigger": "scheduled",
+    "core_count": 6,
+    "extended_count": 0
+  }
+}
