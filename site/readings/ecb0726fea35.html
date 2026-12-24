@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="聚焦 AI 驱动的智能运维、结构生成式设计与疲劳可靠性，每日追踪科研论文，提供中文摘要与精读要点。">
+  <meta name="theme-color" content="#153e64">
+  <title>CRVE: Low-Risk, LLM-Free Query Expansion for Lexical Retrieval from Stored Corpus Contexts | 论文资料</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css?v=c966944617">
+  <link rel="stylesheet" href="../assets/paper-chat.css?v=c966944617">
+  <link rel="stylesheet" href="../assets/paper-library.css?v=c966944617">
+  <script src="../assets/site.js?v=c966944617" defer></script>
+  <script src="../assets/paper-library.js?v=c966944617" defer></script>
+  <script src="../assets/paper-chat.js?v=c966944617" defer></script>
+  <script src="../assets/daily-update.js?v=c966944617" defer></script>
+<link rel="stylesheet" href="../assets/reading-article.css?v=c966944617"><script src="../assets/reading-article.js?v=c966944617" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">跳至正文</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="wordmark" href="../"><span>腾达</span><span class="wordmark-divider" aria-hidden="true"></span>科研文献</a>
+      <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false">菜单 <span aria-hidden="true">☰</span></button>
+      <nav id="main-navigation" class="main-navigation" aria-label="主导航">
+        <a href="../" >每日推荐</a>
+        <a href="../search.html" data-local-only >手动检索</a>
+        <a href="../leads.html" >科研线索</a>
+        <a href="../ai.html" >AI 前沿</a>
+        <a href="../library.html" data-local-only >我的文献</a>
+        <a href="../archive/" >历史归档</a>
+        <a href="../setup.html" data-local-only >设置</a>
+      </nav>
+    </div>
+  </header>
+  <div class="site-shell">
+    <main id="main-content" class="main-content" tabindex="-1">
+      <article class="reading-article" data-paper-id="ecb0726fea35" data-analysis-basis="" data-article-version=""><a class="article-back" href="../">返回每日推荐</a><header class="article-header"><p class="article-type">论文资料</p><h1>CRVE: Low-Risk, LLM-Free Query Expansion for Lexical Retrieval from Stored Corpus Contexts</h1><p class="article-byline">Dong Hoang Van, Jia-Lu Shen, Md. Monjurul Karim, Qiang Qu<br>Machine Learning and Knowledge Extraction</p><p class="article-updated">已取得公开摘要，图文解读尚未完成</p><div class="article-links"><a href="https://www.semanticscholar.org/paper/7a49e963ee408a11efdab53a560eb8936f717d72" target="_blank" rel="noopener noreferrer">阅读原文</a><a href="https://www.mdpi.com/2504-4990/8/12/461/pdf" target="_blank" rel="noopener noreferrer">开放获取</a><a href="https://doi.org/10.3390/make8120461" target="_blank" rel="noopener noreferrer">DOI</a><button type="button" class="text-button copy-citation" data-citation="Dong Hoang Van, Jia-Lu Shen, Md. Monjurul Karim, Qiang Qu. CRVE: Low-Risk, LLM-Free Query Expansion for Lexical Retrieval from Stored Corpus Contexts. Machine Learning and Knowledge Extraction. https://www.semanticscholar.org/paper/7a49e963ee408a11efdab53a560eb8936f717d72">复制引用</button><a class="coverage-search" href="https://weixin.sogou.com/weixin?type=2&amp;query=CRVE%3A+Low-Risk%2C+LLM-Free+Query+Expansion+for+Lexical+Retrieval+from+Stored+Corpus+Contexts" target="_blank" rel="noopener noreferrer" title="用论文题名搜索公众号文章，检索结果尚未核验。" aria-label="搜索公众号：CRVE: Low-Risk, LLM-Free Query Expansion for Lexical Retrieval from Stored Corpus Contexts">搜索公众号</a><button type="button" class="text-button codex-entry" data-local-only data-paper-id="ecb0726fea35" data-paper-title="CRVE: Low-Risk, LLM-Free Query Expansion for Lexical Retrieval from Stored Corpus Contexts">Codex 对话</button></div></header><p class="article-upgrade">已取得公开摘要，图文解读尚未完成。取得完整资料并通过核验后，这个地址会更新为图文解读。</p><section class="article-material"><h2>公开摘要</h2><p>Lexical retrievers such as BM25 suffer from vocabulary mismatch, yet query expansion often degrades retrieval through feedback drift, context-free statistics, or costly large language model (LLM) generation. We propose Context-Ranked Vocabulary Expansion (CRVE), which selects up to five moderately rare index terms at a small fixed weight by matching a single query encoding against representative chunks stored offline from the target collection. Across 25 BEIR and BRIGHT collections, CRVE raises normalized discounted cumulative gain at rank 10 (nDCG@10) by 3.7% over BM25 and 4.2% over DPH (a parameter-free probabilistic retriever) on 20 collections under one million (1M) documents, and by 1.4% over BM25 on five larger collections. Over BM25, CRVE sharply reduces collection-level regressions, lowering nDCG@10 by more than 0.005 on only 1 of 25 collections, compared with 9 to 19 for the non-generative baselines and 0 for the LLM baseline (LLM-Q2E), without query-time text generation. Against one 4B LLM with one zero-shot keyword prompt, neither method shows a clear advantage under 1M documents over BM25 (or across all queries on either base), while LLM-Q2E leads on larger collections. CRVE leaves the existing inverted index unchanged but builds an auxiliary context store that must be rebuilt when collections change (median 55 s and 133 MiB under 1M; 13.8 min and 297 MiB lower bounds over 1M, excluding term-pool selection). Median query latency is 35.8 ms (+9.9 ms over BM25) on five representative collections, with no query-time graphics processing unit (GPU).</p></section><footer class="article-end"><p>本页保留当前可获得的论文资料；完整资料取得后，将在同一地址更新经过核验的解读。</p></footer></article><dialog class="article-figure-dialog"><form method="dialog"><button type="submit">关闭大图</button></form><img alt="论文图示放大查看"></dialog>
+      <footer class="site-footer"><p>每日更新，持续关注 AI 与工程可靠性。</p><div><a href="https://tengda-xmu.github.io/">腾达 · 厦门大学</a><a href="https://github.com/tengda-xmu/daily-papers" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
+    </main>
+  </div>
+  <p class="toast" id="toast" role="status" hidden></p>
+  <a class="back-to-top" href="#top" aria-label="返回页面顶部" hidden>回到顶部 ↑</a>
+</body>
+</html>
